@@ -1,24 +1,14 @@
 {
   "site": "https://alteraorbe.es",
   "totals": {
-    "ok": 113,
-    "redirected": 33,
-    "moved": 13,
-    "dead": 16,
+    "ok": 147,
+    "redirected": 1,
+    "moved": 0,
+    "dead": 0,
     "unverifiable": 12,
-    "total": 187
+    "total": 160
   },
   "urls": [
-    {
-      "url": "http://abreojos.net/",
-      "status": "redirected",
-      "reason": "redirected to https://abreojos.net/",
-      "httpStatus": 200,
-      "finalUrl": "https://abreojos.net/",
-      "pages": [
-        "/news/new-woomh-releases-by-ran-kirlian/"
-      ]
-    },
     {
       "url": "http://aultimafronteiraradio.blogspot.com/",
       "status": "ok",
@@ -26,16 +16,6 @@
       "httpStatus": 200,
       "pages": [
         "/links/"
-      ]
-    },
-    {
-      "url": "http://bruno-sanfilippo.com/",
-      "status": "redirected",
-      "reason": "redirected to https://bruno-sanfilippo.com/",
-      "httpStatus": 200,
-      "finalUrl": "https://bruno-sanfilippo.com/",
-      "pages": [
-        "/news/bioma-bloom-a-catalyst/"
       ]
     },
     {
@@ -48,103 +28,12 @@
       ]
     },
     {
-      "url": "http://en.wikipedia.org/wiki/Carl_Sagan",
-      "status": "redirected",
-      "reason": "redirected to https://en.wikipedia.org/wiki/Carl_Sagan",
+      "url": "http://newagereporter.com/",
+      "status": "ok",
+      "reason": "HTTP 200",
       "httpStatus": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/Carl_Sagan",
-      "pages": [
-        "/news/rk-oophoi-a-jaja/"
-      ]
-    },
-    {
-      "url": "http://es.youtube.com/user/ad21musicdotcom",
-      "status": "moved",
-      "reason": "redirected to another site: https://www.youtube.com/user/ad21musicdotcom?gl=ES&cbrd=1&ucbcb=1",
-      "httpStatus": 200,
-      "finalUrl": "https://www.youtube.com/user/ad21musicdotcom?gl=ES&cbrd=1&ucbcb=1",
       "pages": [
         "/links/"
-      ]
-    },
-    {
-      "url": "http://hypnagoguereviews.wordpress.com/",
-      "status": "moved",
-      "reason": "redirected to another site: https://hypnagogue.net/",
-      "httpStatus": 200,
-      "finalUrl": "https://hypnagogue.net/",
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
-      "url": "http://musicsojourn.com/Playlists/Ambient_Caverns/index.htm",
-      "status": "moved",
-      "reason": "redirected to the site's home page (likely soft 404): http://www.musicsojourn.com/index.html",
-      "httpStatus": 200,
-      "finalUrl": "http://www.musicsojourn.com/index.html",
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
-      "url": "http://progressionmagazine.com/",
-      "status": "dead",
-      "reason": "HTTP 404",
-      "httpStatus": 404,
-      "finalUrl": "http://www.progressionmagazine.com/",
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
-      "url": "http://rankirlian.bandcamp.com/album/isolated-landscapes",
-      "status": "redirected",
-      "reason": "redirected to https://rankirlian.bandcamp.com/album/isolated-landscapes",
-      "httpStatus": 200,
-      "finalUrl": "https://rankirlian.bandcamp.com/album/isolated-landscapes",
-      "pages": [
-        "/artists/ran-kirlian/"
-      ]
-    },
-    {
-      "url": "http://rankirlian.bandcamp.com/album/limbo",
-      "status": "redirected",
-      "reason": "redirected to https://rankirlian.bandcamp.com/album/limbo",
-      "httpStatus": 200,
-      "finalUrl": "https://rankirlian.bandcamp.com/album/limbo",
-      "pages": [
-        "/artists/ran-kirlian/"
-      ]
-    },
-    {
-      "url": "http://rankirlian.bandcamp.com/album/melting-point",
-      "status": "redirected",
-      "reason": "redirected to https://rankirlian.bandcamp.com/album/melting-point",
-      "httpStatus": 200,
-      "finalUrl": "https://rankirlian.bandcamp.com/album/melting-point",
-      "pages": [
-        "/artists/ran-kirlian/"
-      ]
-    },
-    {
-      "url": "http://rankirlian.bandcamp.com/album/obscurity",
-      "status": "redirected",
-      "reason": "redirected to https://rankirlian.bandcamp.com/album/obscurity",
-      "httpStatus": 200,
-      "finalUrl": "https://rankirlian.bandcamp.com/album/obscurity",
-      "pages": [
-        "/artists/ran-kirlian/"
-      ]
-    },
-    {
-      "url": "http://rankirlian.bandcamp.com/album/shore-of-darkness",
-      "status": "redirected",
-      "reason": "redirected to https://rankirlian.bandcamp.com/album/shore-of-darkness",
-      "httpStatus": 200,
-      "finalUrl": "https://rankirlian.bandcamp.com/album/shore-of-darkness",
-      "pages": [
-        "/artists/ran-kirlian/"
       ]
     },
     {
@@ -166,15 +55,6 @@
       ]
     },
     {
-      "url": "http://relaxedmachinery.ning.com/profile/JoxanRuiz",
-      "status": "dead",
-      "reason": "HTTP 404",
-      "httpStatus": 404,
-      "pages": [
-        "/artists/joxan-ruiz/"
-      ]
-    },
-    {
       "url": "http://secretmusicwvkr.blogspot.com/",
       "status": "ok",
       "reason": "HTTP 200",
@@ -184,59 +64,10 @@
       ]
     },
     {
-      "url": "http://somafm.com/play/dronezone",
-      "status": "redirected",
-      "reason": "redirected to http://somafm.com/dronezone.pls",
+      "url": "http://somafm.com/dronezone.pls",
+      "status": "ok",
+      "reason": "HTTP 200",
       "httpStatus": 200,
-      "finalUrl": "http://somafm.com/dronezone.pls",
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
-      "url": "http://soundcloud.com/joxan-ruiz",
-      "status": "redirected",
-      "reason": "redirected to https://soundcloud.com/joxan-ruiz",
-      "httpStatus": 200,
-      "finalUrl": "https://soundcloud.com/joxan-ruiz",
-      "pages": [
-        "/artists/joxan-ruiz/"
-      ]
-    },
-    {
-      "url": "http://soundcloud.com/ran-kirlian/sets/ran-kirlian-landru",
-      "status": "redirected",
-      "reason": "redirected to https://soundcloud.com/ran-kirlian/sets/ran-kirlian-landru",
-      "httpStatus": 200,
-      "finalUrl": "https://soundcloud.com/ran-kirlian/sets/ran-kirlian-landru",
-      "pages": [
-        "/news/new-releases-waterfront/"
-      ]
-    },
-    {
-      "url": "http://vegasaur.com/?fbclid=IwAR1lHy8SFFUEMSm_ItmMSbNf_KZjipQzEipaheu0OE9XpiLryRfDiptXkfg",
-      "status": "redirected",
-      "reason": "redirected to https://vegasaur.com/?fbclid=IwAR1lHy8SFFUEMSm_ItmMSbNf_KZjipQzEipaheu0OE9XpiLryRfDiptXkfg",
-      "httpStatus": 200,
-      "finalUrl": "https://vegasaur.com/?fbclid=IwAR1lHy8SFFUEMSm_ItmMSbNf_KZjipQzEipaheu0OE9XpiLryRfDiptXkfg",
-      "pages": [
-        "/news/ran-kirlian-the-woomh-files-video-mix/"
-      ]
-    },
-    {
-      "url": "http://www.ambientmusicguide.com/",
-      "status": "dead",
-      "reason": "DNS lookup failed (ENOTFOUND)",
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
-      "url": "http://www.ara.lu/leit/silentrunning/gast.htm",
-      "status": "dead",
-      "reason": "HTTP 404",
-      "httpStatus": 404,
-      "finalUrl": "https://www.radioara.org/leit/silentrunning/gast.htm",
       "pages": [
         "/links/"
       ]
@@ -247,102 +78,6 @@
       "reason": "HTTP 403 with a bot challenge or \"temporarily unavailable\" page",
       "httpStatus": 403,
       "finalUrl": "https://www.astreauxworld.com/",
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
-      "url": "http://www.bruno-sanfilippo.com/",
-      "status": "redirected",
-      "reason": "redirected to https://bruno-sanfilippo.com/",
-      "httpStatus": 200,
-      "finalUrl": "https://bruno-sanfilippo.com/",
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
-      "url": "http://www.cdbaby.com/Artist/BrunoSanfilippo",
-      "status": "dead",
-      "reason": "HTTP 404",
-      "httpStatus": 404,
-      "finalUrl": "http://cdbaby.com/Artist/BrunoSanfilippo",
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
-      "url": "http://www.cdbaby.com/Artist/MaxCorbacho",
-      "status": "dead",
-      "reason": "HTTP 404",
-      "httpStatus": 404,
-      "finalUrl": "http://cdbaby.com/Artist/MaxCorbacho",
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
-      "url": "http://www.chronotope-project.com/",
-      "status": "redirected",
-      "reason": "redirected to https://chronotope-project.com/",
-      "httpStatus": 200,
-      "finalUrl": "https://chronotope-project.com/",
-      "pages": [
-        "/news/steve-brand-and-chronotope-project-new-releases/"
-      ]
-    },
-    {
-      "url": "http://www.cyan-music.com/artists/jaja.html",
-      "status": "dead",
-      "reason": "HTTP 404",
-      "httpStatus": 404,
-      "pages": [
-        "/news/rk-oophoi-a-jaja/"
-      ]
-    },
-    {
-      "url": "http://www.ei-mag.com/",
-      "status": "redirected",
-      "reason": "redirected to https://www.ei-mag.com/",
-      "httpStatus": 200,
-      "finalUrl": "https://www.ei-mag.com/",
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
-      "url": "http://www.eldoradio.uni-dortmund.de/codo/artists.HTML",
-      "status": "dead",
-      "reason": "DNS lookup failed (ENOTFOUND)",
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
-      "url": "http://www.electro-music.com/",
-      "status": "moved",
-      "reason": "redirected to another site: https://electro-music.org/",
-      "httpStatus": 200,
-      "finalUrl": "https://electro-music.org/",
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
-      "url": "http://www.electroambientspace.com/",
-      "status": "redirected",
-      "reason": "redirected to https://electroambientspace.com/",
-      "httpStatus": 200,
-      "finalUrl": "https://electroambientspace.com/",
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
-      "url": "http://www.enelaire.org/en/index.htm",
-      "status": "dead",
-      "reason": "HTTP 404",
-      "httpStatus": 404,
       "pages": [
         "/links/"
       ]
@@ -539,16 +274,6 @@
       ]
     },
     {
-      "url": "http://www.hos.com/",
-      "status": "redirected",
-      "reason": "redirected to https://www.hos.com/",
-      "httpStatus": 200,
-      "finalUrl": "https://www.hos.com/",
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
       "url": "http://www.isidroartmosphere.com/img/pintura/pintura.htm",
       "status": "ok",
       "reason": "HTTP 200",
@@ -577,86 +302,6 @@
       ]
     },
     {
-      "url": "http://www.lastfm.es/music/Bruno+Sanfilippo",
-      "status": "moved",
-      "reason": "redirected to another site: https://www.last.fm/es/music/Bruno+Sanfilippo",
-      "httpStatus": 200,
-      "finalUrl": "https://www.last.fm/es/music/Bruno+Sanfilippo",
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
-      "url": "http://www.lastfm.es/music/Max+Corbacho",
-      "status": "moved",
-      "reason": "redirected to another site: https://www.last.fm/es/music/Max+Corbacho",
-      "httpStatus": 200,
-      "finalUrl": "https://www.last.fm/es/music/Max+Corbacho",
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
-      "url": "http://www.lastfm.es/music/Ran+Kirlian",
-      "status": "moved",
-      "reason": "redirected to another site: https://www.last.fm/es/music/Ran+Kirlian",
-      "httpStatus": 200,
-      "finalUrl": "https://www.last.fm/es/music/Ran+Kirlian",
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
-      "url": "http://www.live365.com/stations/atombob",
-      "status": "moved",
-      "reason": "redirected to the site's home page (likely soft 404): https://live365.com/",
-      "httpStatus": 200,
-      "finalUrl": "https://live365.com/",
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
-      "url": "http://www.live365.com/stations/ferngerms%20%20",
-      "status": "moved",
-      "reason": "redirected to the site's home page (likely soft 404): https://live365.com/",
-      "httpStatus": 200,
-      "finalUrl": "https://live365.com/",
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
-      "url": "http://www.live365.com/stations/marastorment",
-      "status": "moved",
-      "reason": "redirected to the site's home page (likely soft 404): https://live365.com/",
-      "httpStatus": 200,
-      "finalUrl": "https://live365.com/",
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
-      "url": "http://www.live365.com/stations/stoneclaveradio",
-      "status": "moved",
-      "reason": "redirected to the site's home page (likely soft 404): https://live365.com/",
-      "httpStatus": 200,
-      "finalUrl": "https://live365.com/",
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
-      "url": "http://www.lostfrontier.org/2006/English/frames.html",
-      "status": "dead",
-      "reason": "HTTP 404",
-      "httpStatus": 404,
-      "finalUrl": "https://www.lostfrontier.org/2006/English/frames.html",
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
       "url": "http://www.loungingsound.com/",
       "status": "ok",
       "reason": "HTTP 200",
@@ -666,107 +311,10 @@
       ]
     },
     {
-      "url": "http://www.maxcorbacho.com/",
-      "status": "redirected",
-      "reason": "redirected to https://maxcorbacho.com/",
-      "httpStatus": 200,
-      "finalUrl": "https://maxcorbacho.com/",
-      "pages": [
-        "/links/",
-        "/releases/ran-kirlian-formations/"
-      ]
-    },
-    {
-      "url": "http://www.morpheusmusic.co.uk/html/menu.htm",
-      "status": "dead",
-      "reason": "HTTP 404",
-      "httpStatus": 404,
-      "finalUrl": "https://www.morpheusmusic.co.uk/html/menu.htm",
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
-      "url": "http://www.musicasalolejos.com/img/castro_pintura/castro_pintura.htm",
-      "status": "dead",
-      "reason": "DNS lookup failed (ENOTFOUND)",
-      "pages": [
-        "/artists/isidro-castro/"
-      ]
-    },
-    {
-      "url": "http://www.musicasalolejos.com/mindglide_disco.htm",
-      "status": "dead",
-      "reason": "DNS lookup failed (ENOTFOUND)",
-      "pages": [
-        "/artists/mindglide/"
-      ]
-    },
-    {
-      "url": "http://www.myspace.com/ad21music",
-      "status": "dead",
-      "reason": "HTTP 404",
-      "httpStatus": 404,
-      "finalUrl": "https://myspace.com/ad21music",
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
-      "url": "http://www.myspace.com/brunosanfilippo",
-      "status": "redirected",
-      "reason": "redirected to https://myspace.com/brunosanfilippo",
-      "httpStatus": 200,
-      "finalUrl": "https://myspace.com/brunosanfilippo",
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
-      "url": "http://www.myspace.com/maxcorbacho",
-      "status": "redirected",
-      "reason": "redirected to https://myspace.com/maxcorbacho",
-      "httpStatus": 200,
-      "finalUrl": "https://myspace.com/maxcorbacho",
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
-      "url": "http://www.myspace.com/rankirlian",
-      "status": "redirected",
-      "reason": "redirected to https://myspace.com/rankirlian",
-      "httpStatus": 200,
-      "finalUrl": "https://myspace.com/rankirlian",
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
       "url": "http://www.ne.jp/asahi/mieko/dragon/",
       "status": "ok",
       "reason": "HTTP 200",
       "httpStatus": 200,
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
-      "url": "http://www.newagereporter.com/",
-      "status": "redirected",
-      "reason": "redirected to http://newagereporter.com/",
-      "httpStatus": 200,
-      "finalUrl": "http://newagereporter.com/",
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
-      "url": "http://www.nightscapes.com/index.html",
-      "status": "dead",
-      "reason": "HTTP 404",
-      "httpStatus": 404,
-      "finalUrl": "https://nightscapes.com/index.html",
       "pages": [
         "/links/"
       ]
@@ -799,90 +347,10 @@
       ]
     },
     {
-      "url": "http://www.sonicimmersion.org",
-      "status": "redirected",
-      "reason": "redirected to https://www.sonicimmersion.org/",
-      "httpStatus": 200,
-      "finalUrl": "https://www.sonicimmersion.org/",
-      "pages": [
-        "/news/sonic-immersion-review1/"
-      ]
-    },
-    {
-      "url": "http://www.sonicimmersion.org/index.php",
-      "status": "redirected",
-      "reason": "redirected to https://www.sonicimmersion.org/",
-      "httpStatus": 200,
-      "finalUrl": "https://www.sonicimmersion.org/",
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
-      "url": "http://www.sonicimmersion.org/oophoi-ran-kirlian-the-physics-of-heaven/",
-      "status": "redirected",
-      "reason": "redirected to https://www.sonicimmersion.org/oophoi-ran-kirlian-the-physics-of-heaven/",
-      "httpStatus": 200,
-      "finalUrl": "https://www.sonicimmersion.org/oophoi-ran-kirlian-the-physics-of-heaven/",
-      "pages": [
-        "/news/sonic-immersion-review1/"
-      ]
-    },
-    {
-      "url": "http://www.sonicimmersion.org/ran-kirlian-distant-signals/",
-      "status": "redirected",
-      "reason": "redirected to https://www.sonicimmersion.org/ran-kirlian-distant-signals/",
-      "httpStatus": 200,
-      "finalUrl": "https://www.sonicimmersion.org/ran-kirlian-distant-signals/",
-      "pages": [
-        "/releases/ran-kirlian-distant-signals/"
-      ]
-    },
-    {
-      "url": "http://www.sonicimmersion.org/ran-kirlian-jaja-cosmos-vol-1/",
-      "status": "redirected",
-      "reason": "redirected to https://www.sonicimmersion.org/ran-kirlian-jaja-cosmos-vol-1/",
-      "httpStatus": 200,
-      "finalUrl": "https://www.sonicimmersion.org/ran-kirlian-jaja-cosmos-vol-1/",
-      "pages": [
-        "/releases/ran-kirlian-jaja-cosmos-i/"
-      ]
-    },
-    {
       "url": "http://www.starsend.org/",
       "status": "ok",
       "reason": "HTTP 200",
       "httpStatus": 200,
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
-      "url": "http://www.stillstream.com/",
-      "status": "redirected",
-      "reason": "redirected to https://stillstream.com/",
-      "httpStatus": 200,
-      "finalUrl": "https://stillstream.com/",
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
-      "url": "http://www.synthtopia.com/",
-      "status": "redirected",
-      "reason": "redirected to https://www.synthtopia.com/",
-      "httpStatus": 200,
-      "finalUrl": "https://www.synthtopia.com/",
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
-      "url": "http://www.thecosmicisland.com/index.htm",
-      "status": "redirected",
-      "reason": "redirected to https://www.thecosmicisland.com/index.htm",
-      "httpStatus": 200,
-      "finalUrl": "https://www.thecosmicisland.com/index.htm",
       "pages": [
         "/links/"
       ]
@@ -897,31 +365,21 @@
       ]
     },
     {
-      "url": "http://www.wdiyfm.org/programs/gt/index.html",
-      "status": "dead",
-      "reason": "HTTP 502 (after 2 attempts)",
-      "httpStatus": 502,
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
-      "url": "http://www.windandwire.com",
-      "status": "moved",
-      "reason": "redirected to another site: http://windandwire.blogspot.com/",
-      "httpStatus": 200,
-      "finalUrl": "http://windandwire.blogspot.com/",
-      "pages": [
-        "/links/"
-      ]
-    },
-    {
       "url": "https://aatma.bandcamp.com/album/en-seier-2",
       "status": "ok",
       "reason": "HTTP 200",
       "httpStatus": 200,
       "pages": [
         "/news/new-releases-waterfront/"
+      ]
+    },
+    {
+      "url": "https://abreojos.net/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/new-woomh-releases-by-ran-kirlian/"
       ]
     },
     {
@@ -952,6 +410,25 @@
       ]
     },
     {
+      "url": "https://bruno-sanfilippo.com/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/",
+        "/news/bioma-bloom-a-catalyst/"
+      ]
+    },
+    {
+      "url": "https://chronotope-project.com/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/steve-brand-and-chronotope-project-new-releases/"
+      ]
+    },
+    {
       "url": "https://chronotopeproject.bandcamp.com/album/chrysalis",
       "status": "ok",
       "reason": "HTTP 200",
@@ -979,6 +456,24 @@
       ]
     },
     {
+      "url": "https://electro-music.org/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "https://electroambientspace.com/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
       "url": "https://en.wikipedia.org/wiki/Arthur_C._Clarke",
       "status": "ok",
       "reason": "HTTP 200",
@@ -997,11 +492,19 @@
       ]
     },
     {
-      "url": "https://en.wikipedia.org/wiki/Ixtab%20",
-      "status": "redirected",
-      "reason": "redirected to https://en.wikipedia.org/wiki/Ixtab",
+      "url": "https://en.wikipedia.org/wiki/Carl_Sagan",
+      "status": "ok",
+      "reason": "HTTP 200",
       "httpStatus": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/Ixtab",
+      "pages": [
+        "/news/rk-oophoi-a-jaja/"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Ixtab",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
       "pages": [
         "/releases/ran-kirlian-ixtab/"
       ]
@@ -1049,6 +552,15 @@
       "httpStatus": 200,
       "pages": [
         "/news/rm-march2/"
+      ]
+    },
+    {
+      "url": "https://hypnagogue.net/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
       ]
     },
     {
@@ -1192,9 +704,11 @@
       "reason": "HTTP 200",
       "httpStatus": 200,
       "pages": [
+        "/links/",
         "/news/bioma-bloom-a-catalyst/",
         "/news/max-ocean/",
         "/news/synergy-1/",
+        "/releases/ran-kirlian-formations/",
         "/releases/synergy-1-an-altera-orbe-compilation/"
       ]
     },
@@ -1255,6 +769,33 @@
       "pages": [
         "/artists/mindglide/",
         "/news/mindglide-bandcamp-website/"
+      ]
+    },
+    {
+      "url": "https://myspace.com/brunosanfilippo",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "https://myspace.com/maxcorbacho",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "https://myspace.com/rankirlian",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
       ]
     },
     {
@@ -1403,6 +944,15 @@
       ]
     },
     {
+      "url": "https://rankirlian.bandcamp.com/album/isolated-landscapes",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/"
+      ]
+    },
+    {
       "url": "https://rankirlian.bandcamp.com/album/ixtab",
       "status": "ok",
       "reason": "HTTP 200",
@@ -1422,6 +972,15 @@
         "/artists/ran-kirlian/",
         "/news/ran-kirlian-la-cueva-de-las-almas-perdidas/",
         "/releases/ran-kirlian-la-cueva-de-las-almas-perdidas/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/limbo",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/"
       ]
     },
     {
@@ -1477,6 +1036,15 @@
       ]
     },
     {
+      "url": "https://rankirlian.bandcamp.com/album/melting-point",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/"
+      ]
+    },
+    {
       "url": "https://rankirlian.bandcamp.com/album/mystical-veils",
       "status": "ok",
       "reason": "HTTP 200",
@@ -1495,6 +1063,15 @@
         "/artists/ran-kirlian/",
         "/news/new-woomh-releases-by-ran-kirlian/",
         "/releases/ran-kirlian-nested-dreams/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/obscurity",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/"
       ]
     },
     {
@@ -1529,6 +1106,15 @@
         "/artists/ran-kirlian/",
         "/news/altera-orbe-opening/",
         "/releases/ran-kirlian-selected-works-ii/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/shore-of-darkness",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/"
       ]
     },
     {
@@ -1767,12 +1353,30 @@
       ]
     },
     {
+      "url": "https://soundcloud.com/joxan-ruiz",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/joxan-ruiz/"
+      ]
+    },
+    {
       "url": "https://soundcloud.com/mindglide",
       "status": "ok",
       "reason": "HTTP 200",
       "httpStatus": 200,
       "pages": [
         "/artists/mindglide/"
+      ]
+    },
+    {
+      "url": "https://soundcloud.com/ran-kirlian/sets/ran-kirlian-landru",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/new-releases-waterfront/"
       ]
     },
     {
@@ -1785,22 +1389,13 @@
       ]
     },
     {
-      "url": "https://steve-brand.bandcamp.com",
-      "status": "redirected",
-      "reason": "redirected to https://steve-brand.bandcamp.com/",
-      "httpStatus": 200,
-      "finalUrl": "https://steve-brand.bandcamp.com/",
-      "pages": [
-        "/news/mindglide-steve-brand-a-zero-ohms/"
-      ]
-    },
-    {
       "url": "https://steve-brand.bandcamp.com/",
       "status": "ok",
       "reason": "HTTP 200",
       "httpStatus": 200,
       "pages": [
         "/news/bioma-bloom-a-catalyst/",
+        "/news/mindglide-steve-brand-a-zero-ohms/",
         "/news/steve-brand-and-chronotope-project-new-releases/"
       ]
     },
@@ -1906,13 +1501,12 @@
       ]
     },
     {
-      "url": "https://store.cdbaby.com/cd/bobohrum2",
-      "status": "moved",
-      "reason": "redirected to another site: https://auth.cdbaby.com/account/login?returnUrl=%2Fconnect%2Fauthorize%2Fcallback%3Fclient_id%3D19B2F537-C17C-453E-A1B6-51A4CB2C35B8%26redirect_uri%3Dhttps%253A%252F%252Fdownloads.cdbaby.com%252Fsignin-oidc%26response_mode%3Dform_post%26response_type%3Dcode%2520id_token%26scope%3Dopenid%2520profile%2520email%2520cdbAPI%2520cdbAuthApi%2520cdbStore%26state%3DOpenIdConnect.AuthenticationProperties%253D5oW4WAscwMtPEyS0RBQm9E4KF2M-6NYTKX7D7WVuFp2s3R2e4hn5yec_lItCq--oJCvAbJJLz7a80p-Ly34W09CfJput542Fm4_RuTVoEBd71isA2QibGR6LjxpdLHVdZjSYdtl6DAYe8POBqXO1ExwUdtIRf3kLMLuVQ7HeL3xTCl3savD1IP-IOI0W9WPXcZGHPniyOAFGq2ccuYa8wbPRFrk8ZyXIErh3Zj2YK38%26nonce%3D639291380266266132.OTQ1MWU4YjUtNjA3Yi00ZGEwLTliNDItNGFkMGViNmI3MmZjZmJjMWJjM2MtYWQwYy00ZWQ0LWFmMjYtYWJlNTY1ZDNkNTAz%26acr_values%3D%257B%2522Key%2522%253A%2522sir%2522,%2522Value%2522%253A%2522%252Faccount%2522%257D%26x-client-SKU%3DID_NET451%26x-client-ver%3D5.2.1.0",
+      "url": "https://stillstream.com/",
+      "status": "ok",
+      "reason": "HTTP 200",
       "httpStatus": 200,
-      "finalUrl": "https://auth.cdbaby.com/account/login?returnUrl=%2Fconnect%2Fauthorize%2Fcallback%3Fclient_id%3D19B2F537-C17C-453E-A1B6-51A4CB2C35B8%26redirect_uri%3Dhttps%253A%252F%252Fdownloads.cdbaby.com%252Fsignin-oidc%26response_mode%3Dform_post%26response_type%3Dcode%2520id_token%26scope%3Dopenid%2520profile%2520email%2520cdbAPI%2520cdbAuthApi%2520cdbStore%26state%3DOpenIdConnect.AuthenticationProperties%253D5oW4WAscwMtPEyS0RBQm9E4KF2M-6NYTKX7D7WVuFp2s3R2e4hn5yec_lItCq--oJCvAbJJLz7a80p-Ly34W09CfJput542Fm4_RuTVoEBd71isA2QibGR6LjxpdLHVdZjSYdtl6DAYe8POBqXO1ExwUdtIRf3kLMLuVQ7HeL3xTCl3savD1IP-IOI0W9WPXcZGHPniyOAFGq2ccuYa8wbPRFrk8ZyXIErh3Zj2YK38%26nonce%3D639291380266266132.OTQ1MWU4YjUtNjA3Yi00ZGEwLTliNDItNGFkMGViNmI3MmZjZmJjMWJjM2MtYWQwYy00ZWQ0LWFmMjYtYWJlNTY1ZDNkNTAz%26acr_values%3D%257B%2522Key%2522%253A%2522sir%2522,%2522Value%2522%253A%2522%252Faccount%2522%257D%26x-client-SKU%3DID_NET451%26x-client-ver%3D5.2.1.0",
       "pages": [
-        "/news/rm-releases/"
+        "/links/"
       ]
     },
     {
@@ -2087,22 +1681,13 @@
       ]
     },
     {
-      "url": "https://vauxiaerrante.bandcamp.com",
-      "status": "redirected",
-      "reason": "redirected to https://vauxiaerrante.bandcamp.com/",
-      "httpStatus": 200,
-      "finalUrl": "https://vauxiaerrante.bandcamp.com/",
-      "pages": [
-        "/news/new-releases-from-vauxia-errante-and-ran-kirlian/"
-      ]
-    },
-    {
       "url": "https://vauxiaerrante.bandcamp.com/",
       "status": "ok",
       "reason": "HTTP 200",
       "httpStatus": 200,
       "pages": [
         "/artists/vauxia-errante/",
+        "/news/new-releases-from-vauxia-errante-and-ran-kirlian/",
         "/news/synergy-1/",
         "/releases/synergy-1-an-altera-orbe-compilation/"
       ]
@@ -2148,6 +1733,15 @@
         "/artists/vauxia-errante/",
         "/news/new-releases-from-vauxia-errante-and-ran-kirlian/",
         "/releases/vauxia-errante-primigenia/"
+      ]
+    },
+    {
+      "url": "https://vegasaur.com/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/ran-kirlian-the-woomh-files-video-mix/"
       ]
     },
     {
@@ -2250,12 +1844,66 @@
       ]
     },
     {
+      "url": "https://windandwire.blogspot.com/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
       "url": "https://www.discogs.com/es/Joxan-Ruiz-Gaze/master/489323",
       "status": "unverifiable",
       "reason": "HTTP 403 with a bot challenge or \"temporarily unavailable\" page",
       "httpStatus": 403,
       "pages": [
         "/news/gaze-by-joxan-ruiz-reviewed/"
+      ]
+    },
+    {
+      "url": "https://www.ei-mag.com/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "https://www.hos.com/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "https://www.last.fm/es/music/Bruno+Sanfilippo",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "https://www.last.fm/es/music/Max+Corbacho",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "https://www.last.fm/es/music/Ran+Kirlian",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
       ]
     },
     {
@@ -2276,6 +1924,61 @@
       "pages": [
         "/news/synergy-1/",
         "/releases/synergy-1-an-altera-orbe-compilation/"
+      ]
+    },
+    {
+      "url": "https://www.sonicimmersion.org/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/",
+        "/news/sonic-immersion-review1/"
+      ]
+    },
+    {
+      "url": "https://www.sonicimmersion.org/oophoi-ran-kirlian-the-physics-of-heaven/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/sonic-immersion-review1/"
+      ]
+    },
+    {
+      "url": "https://www.sonicimmersion.org/ran-kirlian-distant-signals/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/releases/ran-kirlian-distant-signals/"
+      ]
+    },
+    {
+      "url": "https://www.sonicimmersion.org/ran-kirlian-jaja-cosmos-vol-1/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/releases/ran-kirlian-jaja-cosmos-i/"
+      ]
+    },
+    {
+      "url": "https://www.synthtopia.com/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "https://www.thecosmicisland.com/index.htm",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
       ]
     },
     {
@@ -2303,6 +2006,16 @@
       "httpStatus": 200,
       "pages": [
         "/news/ran-kirlian-white-angel/"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/user/ad21musicdotcom",
+      "status": "redirected",
+      "reason": "redirected to https://www.youtube.com/user/ad21musicdotcom?cbrd=1&ucbcb=1",
+      "httpStatus": 200,
+      "finalUrl": "https://www.youtube.com/user/ad21musicdotcom?cbrd=1&ucbcb=1",
+      "pages": [
+        "/links/"
       ]
     },
     {
