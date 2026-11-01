@@ -13,7 +13,7 @@ cover: "../../assets/news/2013/09/RADIANCE___Mindg_523c06f105c3b.jpg"
 legacyUrl: "/2013/09/19/mindglide-steve-brand-a-zero-ohms/"
 ---
 
-we have the great pleasure to introduce some of the new productions that we have prepared for this summer: **Space Between**, the newest space-ambient album from spanish composer [**Joxan Ruiz**](/artists/joxan-ruiz/), and [**Steve Brand**](https://steve-brand.bandcamp.com) latest album: **The Great Hoop**. Also we present you a very special work by our friend Steve Brand: **Trust and Remember**, an exclusive Woomh EP.
+we have the great pleasure to introduce some of the new productions that we have prepared for this summer: **Space Between**, the newest space-ambient album from spanish composer [**Joxan Ruiz**](/artists/joxan-ruiz/), and [**Steve Brand**](https://steve-brand.bandcamp.com/) latest album: **The Great Hoop**. Also we present you a very special work by our friend Steve Brand: **Trust and Remember**, an exclusive Woomh EP.
 
 ##### [![](../../assets/news/2013/09/RADIANCE___Mindg_523c06f105c3b.jpg)](/releases/mindglide-radiance/)[Mindglide - RADIANCE](/releases/mindglide-radiance/)
 

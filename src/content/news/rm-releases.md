@@ -24,7 +24,7 @@ We are really proud to present some of the latest releases from one of our music
 
 Worlds, Afterworlds is the debut of Richard Roberts (Zero Ohms) on the Relaxed Machinery label. The five pieces on Worlds, Afterworlds are created with bass flute, wind-synth and field recordings. In an amusing yin-yang progression, the pieces get shorter (and the titles longer) as the album moves forward.
 
-##### [![](../../assets/news/2012/04/NL-subliminal.jpg)Bob Ohrum | Subliminal Listening](https://store.cdbaby.com/cd/bobohrum2)
+##### ![](../../assets/news/2012/04/NL-subliminal.jpg)Bob Ohrum | Subliminal Listening
 
 Subliminal Listening was written and recorded in August 2005. This album was created by capturing various field recordings, and then creating music to accompany them… Aside from reverb, these live field recordings have not been altered in any way. This results in a collection of soundscapes that are very organic in nature…
 

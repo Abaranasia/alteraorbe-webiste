@@ -64,4 +64,4 @@ _The first sketches of “Distant Signals” -planned as a personal soundtrack f
 
 _If you love immersing into vast, darker-shaded and breathing textural landscapes with distinct organic edges I’m confident the morphing 77-minute result will tick various boxes for you. The dense veil of compelling atmospherics is lifted briefly on the second half of “Ooprema” and the final track “Ergesia”._
 
-**Bert Strolenberg at** [**Sonic Immersion**](http://www.sonicimmersion.org/ran-kirlian-distant-signals/) **(2018)**
+**Bert Strolenberg at** [**Sonic Immersion**](https://www.sonicimmersion.org/ran-kirlian-distant-signals/) **(2018)**

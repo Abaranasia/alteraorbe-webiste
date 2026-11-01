@@ -26,7 +26,7 @@ This minialbum also includes music from unreleased projects that finally found i
 
 Dark-ambient/noise-drone minialbum based on live recordings and inspired by the figure of the Mayan goddess Ixtab.
 
-This album goes far beyond the drone-ambient styles and explores raw landscapes with more aggresive sounds and distortion, a bit influenced by the early work of the Australian multimedia artist [Abre Ojos](http://abreojos.net/).
+This album goes far beyond the drone-ambient styles and explores raw landscapes with more aggresive sounds and distortion, a bit influenced by the early work of the Australian multimedia artist [Abre Ojos](https://abreojos.net/).
 
 [Available at Ran Kirlian's Bandcamp](https://rankirlian.bandcamp.com/album/ixtab)
 

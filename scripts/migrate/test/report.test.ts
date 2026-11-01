@@ -23,11 +23,32 @@ const empty: Report = {
   overridesApplied: [],
   unknownOverrides: [],
   unmatchedArtists: [],
-  requiredDownloads: [],
   skippedMenuItems: [],
+  linkReplacementsApplied: [],
+  deadLinksRemoved: [],
+  unusedLinkOverrides: [],
 };
 
-test('renderReport: year table, suggestions, overrides, unmatched artists and downloads', () => {
+test('renderReport: link replacements and dead links grouped by URL, unused entries flagged', () => {
+  const md = renderReport({
+    ...empty,
+    linkReplacementsApplied: [
+      { where: 'links.json', use: 'blogroll', from: 'http://a.com/', to: 'https://a.com/' },
+      { where: 'news/x', use: 'link', from: 'http://a.com/', to: 'https://a.com/' },
+    ],
+    deadLinksRemoved: [
+      { where: 'artists/c', use: 'artist link', url: 'http://c.com/' },
+      { where: 'news/y', use: 'embed', url: 'http://c.com/' },
+    ],
+    unusedLinkOverrides: ['http://stale.com/'],
+  });
+  assert.match(md, /## Link replacements applied\n\n- http:\/\/a\.com\/ → https:\/\/a\.com\/: links\.json \(blogroll\), news\/x \(link\)\n/);
+  assert.match(md, /## Dead links removed\n\n- http:\/\/c\.com\/: artists\/c \(artist link\), news\/y \(embed\)\n/);
+  assert.match(md, /- WARNING: http:\/\/stale\.com\/ is in overrides\.json but matched no link/);
+  assert.match(renderReport(empty), /## Dead links removed\n\nNone\./);
+});
+
+test('renderReport: year table, suggestions, overrides and unmatched artists', () => {
   const md = renderReport({
     ...empty,
     releaseYears: [
@@ -39,7 +60,6 @@ test('renderReport: year table, suggestions, overrides, unmatched artists and do
     overridesApplied: [{ catalogNumber: 'AOREP101', field: 'bandcampUrl', from: 'old', to: 'new' }],
     unknownOverrides: ['AOR0999'],
     unmatchedArtists: [{ name: 'Steve Brand', releases: ['AOREP006'] }],
-    requiredDownloads: [{ fileName: 'S 1.zip', publicPath: 'public/download/S 1.zip', where: 'releases/s' }],
   });
   assert.match(md, /\| AOR0001 \| 2007 \| text: "A was released in 2007\." \|/);
   assert.match(md, /\| AOR0002 \| 2011 \| override \|/);
@@ -49,7 +69,7 @@ test('renderReport: year table, suggestions, overrides, unmatched artists and do
   assert.match(md, /- AOREP101 bandcampUrl: old → new/);
   assert.match(md, /AOR0999/);
   assert.match(md, /- Steve Brand: AOREP006/);
-  assert.match(md, /- `public\/download\/S 1\.zip` \(releases\/s\)/);
+  assert.doesNotMatch(md, /Required download files/);
 });
 
 test('renderReport: counts table and empty sections say None', () => {

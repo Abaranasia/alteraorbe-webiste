@@ -49,8 +49,8 @@ Ran Kirlian albums on Bandcamp
 **Other music**
 
 - Initial Flow - \[2002\]
-- [Melting Point](http://rankirlian.bandcamp.com/album/melting-point) - \[2001\] Bandcamp
-- [Limbo](http://rankirlian.bandcamp.com/album/limbo) \- \[2001\] Bandcamp
-- [Isolated Landscape](http://rankirlian.bandcamp.com/album/isolated-landscapes) - \[2001\] Bandcamp
-- [Obscurity](http://rankirlian.bandcamp.com/album/obscurity) - \[2000\] Bandcamp
-- [Shore of Darkness](http://rankirlian.bandcamp.com/album/shore-of-darkness) - \[2000\] Bandcamp
+- [Melting Point](https://rankirlian.bandcamp.com/album/melting-point) - \[2001\] Bandcamp
+- [Limbo](https://rankirlian.bandcamp.com/album/limbo) \- \[2001\] Bandcamp
+- [Isolated Landscape](https://rankirlian.bandcamp.com/album/isolated-landscapes) - \[2001\] Bandcamp
+- [Obscurity](https://rankirlian.bandcamp.com/album/obscurity) - \[2000\] Bandcamp
+- [Shore of Darkness](https://rankirlian.bandcamp.com/album/shore-of-darkness) - \[2000\] Bandcamp

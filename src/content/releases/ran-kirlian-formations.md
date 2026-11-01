@@ -43,7 +43,7 @@ tags:
 legacyUrl: "/2019/08/17/ran-kirlian-formations-aor0010/"
 ---
 
-Formations defines a journey to the core of Ran Kirlian's tribal-ambient landscapes prevously visited on albums like **Sleeper**, **Melting Point** and **Limbo**. With a continuous flow of expansive and complex soundscapes accompanied by subtle melodies and tribal grooves, this album conforms an excellent immersive process in to the electro-acoustic tribal flavours of Ran Kirlian musical career. Most of the music of Formations is based on live improvisations subjected to a large evolutionary process, including the high privilege of counting with the ambient master **[Max Corbacho](http://www.maxcorbacho.com/)** on the final mastering process.
+Formations defines a journey to the core of Ran Kirlian's tribal-ambient landscapes prevously visited on albums like **Sleeper**, **Melting Point** and **Limbo**. With a continuous flow of expansive and complex soundscapes accompanied by subtle melodies and tribal grooves, this album conforms an excellent immersive process in to the electro-acoustic tribal flavours of Ran Kirlian musical career. Most of the music of Formations is based on live improvisations subjected to a large evolutionary process, including the high privilege of counting with the ambient master **[Max Corbacho](https://maxcorbacho.com/)** on the final mastering process.
 
 All music composed, performed, recorded and mixed by Ran Kirlian at The Blue\_Room between 2009 and 2011. Mastered by Max Corbacho in Barcelona, 2012.
 

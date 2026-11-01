@@ -38,6 +38,7 @@ tracks:
     title: "Joxan Ruiz: Space Between - Previously Unreleased, 2012"
     duration: "9:40"
 totalTime: "77:40"
+bandcampUrl: "https://alteraorbe.bandcamp.com/album/synergy-1-an-altera-orbe-compilation"
 tags:
   - "album"
   - "Altera Orbe"
@@ -64,5 +65,3 @@ Mixed by Ran Kirlian at The Blue\_Room, Dec 2012
 Cover artwork and fractal images by Landru, 2012
 
 All music composed, recorded and performed by their authors & published by AlteraOrbe
-
-[Download Synergy 1](/download/Altera%20Orbe%20-%20Synergy%201.zip)

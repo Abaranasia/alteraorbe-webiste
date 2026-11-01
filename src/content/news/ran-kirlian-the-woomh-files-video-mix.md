@@ -17,6 +17,6 @@ Ran Kirlian also recorded a little video collecting excepts of the tracks includ
 <iframe width="560" height="315" src="https://www.youtube.com/embed/TjmWftCWU-M" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
 
 Video editior: Sony Vegas  
-Particulas effect created by Alexander Demyanov on [http://vegasaur.com](http://vegasaur.com/?fbclid=IwAR1lHy8SFFUEMSm_ItmMSbNf_KZjipQzEipaheu0OE9XpiLryRfDiptXkfg)  
+Particulas effect created by Alexander Demyanov on [http://vegasaur.com](https://vegasaur.com/)  
 Artwork and video footage by Ran Kirlian  
 All music composed, recorded and produced by Ran Kirlian between 2009 and 2019

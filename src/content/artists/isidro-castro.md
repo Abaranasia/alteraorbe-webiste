@@ -2,8 +2,6 @@
 name: "Isidro Castro"
 photo: "../../assets/artists/2019/07/artist_isidro.jpg"
 links:
-  - label: "I"
-    url: "http://www.musicasalolejos.com/img/castro_pintura/castro_pintura.htm"
   - label: "sidro Castro website"
     url: "http://www.isidroartmosphere.com/img/pintura/pintura.htm"
 legacyUrl: "/2019/07/29/isidro-castro/"

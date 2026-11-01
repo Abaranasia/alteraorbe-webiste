@@ -2,6 +2,7 @@
  * Hand-maintained corrections (see scripts/migrate/overrides.json).
  * Overrides always win over values extracted from the dump.
  */
+import { urlKey } from './link-policy.ts';
 
 export type ReleaseOverride = {
   /** Correct Bandcamp album URL, or null to force "no link". */
@@ -17,9 +18,16 @@ export type Overrides = {
   artistNameAliases: Record<string, string>;
   /** Keyed by catalog number, e.g. "AOREP101". */
   releases: Record<string, ReleaseOverride>;
+  /** Old external URL -> new URL, applied wherever the old URL appears. */
+  linkReplacements: Record<string, string>;
+  /** External URLs to unlink everywhere (anchor text kept, list entries and embeds dropped). */
+  deadLinks: string[];
 };
 
-export const EMPTY_OVERRIDES: Overrides = { artistNameAliases: {}, releases: {} };
+export const EMPTY_OVERRIDES: Overrides = { artistNameAliases: {}, releases: {}, linkReplacements: {}, deadLinks: [] };
+
+const HTTP_URL = /^https?:\/\/[^/\s]+/i;
+const DEAD_LINK_FIELDS = new Set(['url', 'note']);
 
 const RELEASE_FIELDS = new Set(['bandcampUrl', 'year', 'note']);
 const CATALOG_NUMBER = /^AOR(?:EP|S)?\d+$/;
@@ -72,7 +80,53 @@ export function parseOverrides(raw: unknown): Overrides {
     }
     releases[catalogNumber] = entry;
   }
-  return { artistNameAliases, releases };
+  const { linkReplacements, deadLinks } = parseLinkOverrides(raw, isDoc);
+  return { artistNameAliases, releases, linkReplacements, deadLinks };
+}
+
+function parseLinkOverrides(
+  raw: Record<string, unknown>,
+  isDoc: (key: string) => boolean,
+): Pick<Overrides, 'linkReplacements' | 'deadLinks'> {
+  const linkReplacements: Record<string, string> = {};
+  const rawReplacements = raw.linkReplacements ?? {};
+  if (!isRecord(rawReplacements)) throw new Error('overrides: linkReplacements must be an object');
+  for (const [from, to] of Object.entries(rawReplacements)) {
+    if (isDoc(from)) continue;
+    if (!HTTP_URL.test(from) || typeof to !== 'string' || !HTTP_URL.test(to)) {
+      throw new Error(`overrides: linkReplacements["${from}"] must map an http(s) URL to an http(s) URL`);
+    }
+    linkReplacements[from] = to;
+  }
+
+  const rawDead = raw.deadLinks ?? [];
+  if (!Array.isArray(rawDead)) throw new Error('overrides: deadLinks must be an array');
+  const deadLinks: string[] = [];
+  rawDead.forEach((value: unknown, index) => {
+    let url: unknown = value;
+    if (isRecord(value)) {
+      const unknown = Object.keys(value).filter((k) => !isDoc(k) && !DEAD_LINK_FIELDS.has(k));
+      if (unknown.length) throw new Error(`overrides: deadLinks[${index}].${unknown[0]} is not a known field (url, note)`);
+      if (value.note !== undefined && typeof value.note !== 'string') throw new Error(`overrides: deadLinks[${index}].note must be a string`);
+      url = value.url;
+    }
+    if (typeof url !== 'string' || !HTTP_URL.test(url)) {
+      throw new Error(`overrides: deadLinks[${index}] must be an http(s) URL or { "url": ..., "note": ... }`);
+    }
+    if (deadLinks.some((d) => urlKey(d) === urlKey(url))) throw new Error(`overrides: "${url}" is listed twice in deadLinks`);
+    deadLinks.push(url);
+  });
+
+  const dead = new Set(deadLinks.map(urlKey));
+  const replaced = new Set(Object.keys(linkReplacements).map(urlKey));
+  for (const [from, to] of Object.entries(linkReplacements)) {
+    if (dead.has(urlKey(from))) throw new Error(`overrides: "${from}" is both in linkReplacements and deadLinks`);
+    if (dead.has(urlKey(to))) throw new Error(`overrides: linkReplacements["${from}"] points at a URL listed in deadLinks`);
+    if (urlKey(to) !== urlKey(from) && replaced.has(urlKey(to))) {
+      throw new Error(`overrides: linkReplacements["${from}"] -> "${to}" would chain; map "${from}" to the final URL`);
+    }
+  }
+  return { linkReplacements, deadLinks };
 }
 
 export function aliasName(name: string, aliases: Record<string, string>): string {

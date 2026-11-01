@@ -11,7 +11,7 @@ cover: "../../assets/news/2019/08/OVER_SOUL.jpg"
 legacyUrl: "/2013/12/01/steve-brand-and-chronotope-project-new-releases/"
 ---
 
-We feel proud of presenting the newest works of two great masterworks from our Relaxed Machinery fellows **[Steve Brand](https://steve-brand.bandcamp.com/)** and **[Chronotope Project](http://www.chronotope-project.com/)** (Jeffrey Ericson Allen):
+We feel proud of presenting the newest works of two great masterworks from our Relaxed Machinery fellows **[Steve Brand](https://steve-brand.bandcamp.com/)** and **[Chronotope Project](https://chronotope-project.com/)** (Jeffrey Ericson Allen):
 
 ##### [Steve Brand - Over-Soul](https://steve-brand.bandcamp.com/album/over-soul)
 

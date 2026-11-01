@@ -54,4 +54,4 @@ _The album contains 80-minutes of profound atmospherics featuring four massive, 
 
 _The physical edition of the release is limited to just 50 copies._
 
-**Bert Strolenberg at [Sonic Immersion](http://www.sonicimmersion.org/ran-kirlian-jaja-cosmos-vol-1/) ( Jul, 2013)**
+**Bert Strolenberg at [Sonic Immersion](https://www.sonicimmersion.org/ran-kirlian-jaja-cosmos-vol-1/) ( Jul, 2013)**

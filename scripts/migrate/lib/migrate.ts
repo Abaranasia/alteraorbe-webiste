@@ -22,6 +22,7 @@ import { extractArtistLinks } from './artist.ts';
 import { assetPathFor, relativeRef, resolveImage, urlToArchivePath } from './images.ts';
 import { classifyHref, rewriteHtmlUrls } from './links.ts';
 import { buildRedirects, pagePermalink, postPermalink, type RedirectConflict, type RedirectEntry } from './redirects.ts';
+import { createLinkPolicy, type LinkLog, type LinkPolicy } from './link-policy.ts';
 
 export const DEFAULT_PREFIX = '44Fwp_';
 
@@ -69,10 +70,14 @@ export type Report = {
   unknownOverrides: string[];
   /** Release artist names with no matching artist file (guests, typos or missing aliases). */
   unmatchedArtists: { name: string; releases: string[] }[];
-  /** Files the site must serve from public/ for restored download links. */
-  requiredDownloads: { fileName: string; publicPath: string; where: string }[];
   /** Social menu entries left out of social.json (e.g. links to dropped pages). */
   skippedMenuItems: { id: number; label: string; reason: string }[];
+  /** `linkReplacements` overrides applied, one row per place. */
+  linkReplacementsApplied: LinkLog['replaced'];
+  /** `deadLinks` overrides applied, one row per place. */
+  deadLinksRemoved: LinkLog['removed'];
+  /** `linkReplacements` / `deadLinks` entries that matched no URL. */
+  unusedLinkOverrides: string[];
 };
 
 export type ReleaseYearRow = {
@@ -155,11 +160,14 @@ export function migrate(options: MigrateOptions): MigrationResult {
     overridesApplied: [],
     unknownOverrides: [],
     unmatchedArtists: [],
-    requiredDownloads: [],
     skippedMenuItems: [],
+    linkReplacementsApplied: [],
+    deadLinksRemoved: [],
+    unusedLinkOverrides: [],
   };
   const overrides = options.overrides ?? EMPTY_OVERRIDES;
   const aliases = overrides.artistNameAliases;
+  const linkPolicy = createLinkPolicy(overrides, { replaced: report.linkReplacementsApplied, removed: report.deadLinksRemoved });
   const releaseInfos: ReleaseInfo[] = [];
 
   const { planned, redirectEntries } = plan(site, report);
@@ -202,16 +210,22 @@ export function migrate(options: MigrateOptions): MigrationResult {
       link: (href) => {
         const target = classifyHref(href, routes);
         if (target.kind === 'route') return { href: target.to };
-        if (target.kind === 'external') return {};
-        if (target.kind === 'download') {
-          if (!report.requiredDownloads.some((d) => d.fileName === target.fileName && d.where === where)) {
-            report.requiredDownloads.push({ fileName: target.fileName, publicPath: `public/download/${target.fileName}`, where });
-          }
-          return { href: target.to };
+        if (target.kind === 'external') {
+          const action = linkPolicy.check(href, where, 'link');
+          if (action.kind === 'replace') return { href: action.url };
+          // Dead links lose the anchor but keep their text.
+          return action.kind === 'dead' ? { unwrap: true } : {};
         }
+        // The old /download/ files are not carried over: drop the link (and a bare "Download X" line).
+        if (target.kind === 'download') return { remove: true };
         // Links to uploaded files or unknown legacy URLs cannot be served by the new site.
         report.unresolvedLinks.push({ where, href });
         return { unwrap: true };
+      },
+      embed: (src) => {
+        const action = linkPolicy.check(src, where, 'embed');
+        if (action.kind === 'replace') return { src: action.url };
+        return action.kind === 'dead' ? { remove: true } : {};
       },
     });
     return htmlToMarkdown(rewritten);
@@ -229,7 +243,7 @@ export function migrate(options: MigrateOptions): MigrationResult {
     let bodyHtml: string;
 
     if (entry.kind === 'release') {
-      const result = buildRelease(entry, html, tags, site, overrides, report, (src) =>
+      const result = buildRelease(entry, html, tags, site, overrides, linkPolicy, report, (src) =>
         resolveAsset(src, entry.collection, mdPath, where),
       );
       data = result.data;
@@ -245,7 +259,11 @@ export function migrate(options: MigrateOptions): MigrationResult {
       data = {
         name: textContent(entry.post.title),
         photo,
-        links: links.map((l) => ({ label: l.label, url: l.url })),
+        links: links.flatMap((l) => {
+          const action = linkPolicy.check(l.url, where, 'artist link');
+          if (action.kind === 'dead') return [];
+          return [{ label: l.label, url: action.kind === 'replace' ? action.url : l.url }];
+        }),
         legacyUrl: entry.legacyUrl,
       };
       bodyHtml = rest;
@@ -282,12 +300,16 @@ export function migrate(options: MigrateOptions): MigrationResult {
   }
 
   // Blogroll.
-  const linkGroups = buildLinkGroups(site, report);
+  const linkGroups = buildLinkGroups(site, linkPolicy, report);
   files.push({ path: 'src/data/links.json', content: `${JSON.stringify(linkGroups, null, 2)}\n` });
 
   // Social menu.
-  const social = buildSocialMenu(site, planned, report);
+  const social = buildSocialMenu(site, planned, linkPolicy, report);
   files.push({ path: 'src/data/social.json', content: `${JSON.stringify(social, null, 2)}\n` });
+
+  report.unusedLinkOverrides = linkPolicy.unused();
+  report.linkReplacementsApplied.sort((a, b) => byText(a.from, b.from) || byText(a.where, b.where));
+  report.deadLinksRemoved.sort((a, b) => byText(a.url, b.url) || byText(a.where, b.where));
 
   // Redirects.
   const redirects = buildRedirects(redirectEntries);
@@ -431,6 +453,7 @@ function buildRelease(
   tags: string[],
   site: WpSite,
   overrides: Overrides,
+  linkPolicy: LinkPolicy,
   report: Report,
   resolve: (src: string) => string | undefined,
 ): { data: Frontmatter; bodyHtml: string; issues: string[]; info?: ReleaseInfo } {
@@ -474,8 +497,14 @@ function buildRelease(
       });
     }
     bandcampUrl = override.bandcampUrl ?? undefined;
-  } else if (bandcamp.mismatch) {
-    issues.push(`Bandcamp link does not seem to match the title: ${bandcamp.url}`);
+  } else {
+    if (bandcamp.mismatch) issues.push(`Bandcamp link does not seem to match the title: ${bandcamp.url}`);
+    // An explicit per-release bandcampUrl override wins over the site-wide link overrides.
+    if (bandcampUrl) {
+      const action = linkPolicy.check(bandcampUrl, `releases/${entry.slug}`, 'bandcampUrl');
+      if (action.kind === 'dead') bandcampUrl = undefined;
+      if (action.kind === 'replace') bandcampUrl = action.url;
+    }
   }
 
   const bodyHtml = demoteLinkedHeadings(bandcamp.html);
@@ -626,7 +655,12 @@ function finishReleaseReport(
 
 const SOCIAL_MENU = 'social';
 
-function buildSocialMenu(site: WpSite, planned: Planned[], report: Report): { label: string; url: string }[] {
+function buildSocialMenu(
+  site: WpSite,
+  planned: Planned[],
+  linkPolicy: LinkPolicy,
+  report: Report,
+): { label: string; url: string }[] {
   const byId = new Map(planned.map((p) => [p.post.id, p]));
   const titleOf = (id: number): string => textContent(site.posts.find((p) => p.id === id)?.title ?? '');
   const items: { label: string; url: string }[] = [];
@@ -640,7 +674,9 @@ function buildSocialMenu(site: WpSite, planned: Planned[], report: Report): { la
       }
       items.push({ label, url: target.route });
     } else if (item.url) {
-      items.push({ label: textContent(item.title), url: item.url });
+      const action = linkPolicy.check(item.url, 'social.json', 'social');
+      if (action.kind === 'dead') continue;
+      items.push({ label: textContent(item.title), url: action.kind === 'replace' ? action.url : item.url });
     } else {
       report.skippedMenuItems.push({
         id: item.id,
@@ -660,20 +696,23 @@ type LinkGroup = {
   links: { name: string; url: string; description?: string }[];
 };
 
-function buildLinkGroups(site: WpSite, report: Report): LinkGroup[] {
+function buildLinkGroups(site: WpSite, linkPolicy: LinkPolicy, report: Report): LinkGroup[] {
   const groups = new Map<string, LinkGroup>();
   for (const link of site.links) {
     if (!link.visible) {
       report.hiddenLinks += 1;
       continue;
     }
+    const action = linkPolicy.check(link.url, 'links.json', 'blogroll');
+    if (action.kind === 'dead') continue;
+    const url = action.kind === 'replace' ? action.url : link.url;
     const categories = site.termsOf(link.id, 'link_category');
     const targets = categories.length ? categories : [{ name: 'Uncategorized', slug: 'uncategorized', taxonomy: 'link_category' }];
     for (const cat of targets) {
       const group = groups.get(cat.slug) ?? { category: textContent(cat.name), slug: cat.slug, links: [] };
       group.links.push({
         name: textContent(link.name),
-        url: link.url,
+        url,
         ...(link.description ? { description: textContent(link.description) } : {}),
       });
       groups.set(cat.slug, group);

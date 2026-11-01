@@ -239,14 +239,88 @@ test('release artists without an artist file are listed', () => {
   assert.deepEqual(result.report.unmatchedArtists, [{ name: 'Joxan Ruíz', releases: ['AOREP005'] }]);
 });
 
-test('download links are restored as root-relative public files and the button heading is demoted', () => {
+test('download links are removed: the anchor goes and a paragraph left with only its text is dropped', () => {
   const md = file('src/content/releases/joxan-ruiz-blue-radiance.md');
-  assert.ok(md.includes('[Download Blue Radiance](/download/Blue%20Radiance.zip)'));
+  assert.ok(!md.includes('/download/'));
+  assert.ok(!md.includes('Download Blue Radiance'));
   assert.ok(!md.includes('####'));
-  assert.deepEqual(result.report.requiredDownloads, [
-    { fileName: 'Blue Radiance.zip', publicPath: 'public/download/Blue Radiance.zip', where: 'releases/joxan-ruiz-blue-radiance' },
-  ]);
+  assert.ok(!('requiredDownloads' in result.report));
   assert.ok(!result.report.unresolvedLinks.some((l) => l.href.includes('download')));
+});
+
+// --- linkReplacements / deadLinks ------------------------------------------------
+
+const linked = run({
+  releases: {},
+  linkReplacements: {
+    'http://old.example/page': 'https://new.example/page',
+    'https://landru.bandcamp.com': 'https://landru.bandcamp.com/music',
+    'http://alpha.example/': 'https://alpha.example/',
+    'https://twitter.com/AlteraOrbe': 'https://x.com/AlteraOrbe',
+  },
+  deadLinks: [
+    'http://gone.example/x',
+    'https://w.soundcloud.com/player/?url=x',
+    'https://landru.bandcamp.com/album/exobiology',
+    'http://zeta.example/',
+    'http://www.facebook.com/AlteraOrbe',
+    'http://never-used.example/',
+  ],
+});
+const linkedFile = (path: string): string => {
+  const found = linked.files.find((f) => f.path === path);
+  assert.ok(found, `expected output file ${path}`);
+  return found.content;
+};
+
+test('deadLinks: body links are unwrapped (text kept) and dead embeds are dropped; replacements rewrite hrefs', () => {
+  const md = linkedFile('src/content/news/new-releases.md');
+  assert.ok(md.includes('Second line with a gone site and [a moved site](https://new.example/page).'), md);
+  assert.ok(!md.includes('gone.example'));
+  assert.ok(!md.includes('<iframe'));
+  assert.ok(md.includes('[Landru](/releases/landru-exobiology/)'));
+});
+
+test('deadLinks / linkReplacements apply to artist links, bandcampUrl, links.json and social.json', () => {
+  assert.match(linkedFile('src/content/artists/landru.md'), /url: "https:\/\/landru\.bandcamp\.com\/music"/);
+  assert.doesNotMatch(linkedFile('src/content/releases/landru-exobiology.md'), /bandcampUrl/);
+  assert.deepEqual(JSON.parse(linkedFile('src/data/links.json')), [
+    { category: 'Supporting Media', slug: 'supporting-media', links: [{ name: 'Alpha Mag', url: 'https://alpha.example/' }] },
+  ]);
+  assert.deepEqual(JSON.parse(linkedFile('src/data/social.json')), [
+    { label: 'Twitter', url: 'https://x.com/AlteraOrbe' },
+    { label: 'Landru', url: '/artists/landru/' },
+  ]);
+});
+
+test('deadLinks / linkReplacements are reported with their locations, and unused entries are flagged', () => {
+  const { deadLinksRemoved, linkReplacementsApplied, unusedLinkOverrides } = linked.report;
+  assert.deepEqual(
+    deadLinksRemoved.map((d) => `${d.url} | ${d.where} | ${d.use}`),
+    [
+      'http://gone.example/x | news/new-releases | link',
+      'http://www.facebook.com/AlteraOrbe | social.json | social',
+      'http://zeta.example/ | links.json | blogroll',
+      'https://landru.bandcamp.com/album/exobiology | releases/landru-exobiology | bandcampUrl',
+      'https://w.soundcloud.com/player/?url=x | news/new-releases | embed',
+    ],
+  );
+  assert.deepEqual(
+    linkReplacementsApplied.map((r) => `${r.from} -> ${r.to} | ${r.where} | ${r.use}`),
+    [
+      'http://alpha.example/ -> https://alpha.example/ | links.json | blogroll',
+      'http://old.example/page -> https://new.example/page | news/new-releases | link',
+      'https://landru.bandcamp.com/ -> https://landru.bandcamp.com/music | artists/landru | artist link',
+      'https://twitter.com/AlteraOrbe -> https://x.com/AlteraOrbe | social.json | social',
+    ],
+  );
+  assert.deepEqual(unusedLinkOverrides, ['http://never-used.example/']);
+});
+
+test('without link overrides nothing is replaced or removed', () => {
+  assert.deepEqual(result.report.deadLinksRemoved, []);
+  assert.deepEqual(result.report.linkReplacementsApplied, []);
+  assert.ok(file('src/content/news/new-releases.md').includes('[a gone site](http://gone.example/x)'));
 });
 
 test('social.json lists the published Social nav menu items in menu order', () => {

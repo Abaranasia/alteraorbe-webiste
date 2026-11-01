@@ -5,7 +5,7 @@
     "links": [
       {
         "name": "Bruno Sanfilippo",
-        "url": "http://www.bruno-sanfilippo.com/"
+        "url": "https://bruno-sanfilippo.com/"
       },
       {
         "name": "Bruno Sanfilippo on Facebook",
@@ -13,25 +13,11 @@
       },
       {
         "name": "Bruno Sanfilippo on Last.fm",
-        "url": "http://www.lastfm.es/music/Bruno+Sanfilippo"
+        "url": "https://www.last.fm/es/music/Bruno+Sanfilippo"
       },
       {
         "name": "Bruno Sanfilippo on MySpace",
-        "url": "http://www.myspace.com/brunosanfilippo"
-      }
-    ]
-  },
-  {
-    "category": "CD Retailers",
-    "slug": "cds-retailers",
-    "links": [
-      {
-        "name": "Bruno Sanfilippo on CDBaby",
-        "url": "http://www.cdbaby.com/Artist/BrunoSanfilippo"
-      },
-      {
-        "name": "Max Corbacho on CDBaby",
-        "url": "http://www.cdbaby.com/Artist/MaxCorbacho"
+        "url": "https://myspace.com/brunosanfilippo"
       }
     ]
   },
@@ -41,15 +27,15 @@
     "links": [
       {
         "name": "Max Corbacho",
-        "url": "http://www.maxcorbacho.com/"
+        "url": "https://maxcorbacho.com/"
       },
       {
         "name": "Max Corbacho on lastFm",
-        "url": "http://www.lastfm.es/music/Max+Corbacho"
+        "url": "https://www.last.fm/es/music/Max+Corbacho"
       },
       {
         "name": "Max Corbacho on MySpace",
-        "url": "http://www.myspace.com/maxcorbacho"
+        "url": "https://myspace.com/maxcorbacho"
       }
     ]
   },
@@ -59,15 +45,11 @@
     "links": [
       {
         "name": "ad21music on YouTube",
-        "url": "http://es.youtube.com/user/ad21musicdotcom"
+        "url": "https://www.youtube.com/user/ad21musicdotcom"
       },
       {
         "name": "Mieko Tanaka Art",
         "url": "http://www.ne.jp/asahi/mieko/dragon/"
-      },
-      {
-        "name": "MySpace ad21music",
-        "url": "http://www.myspace.com/ad21music"
       }
     ]
   },
@@ -92,11 +74,11 @@
       },
       {
         "name": "Ran Kirlian on LasFm",
-        "url": "http://www.lastfm.es/music/Ran+Kirlian"
+        "url": "https://www.last.fm/es/music/Ran+Kirlian"
       },
       {
         "name": "Ran Kirlian on MySpace",
-        "url": "http://www.myspace.com/rankirlian"
+        "url": "https://myspace.com/rankirlian"
       },
       {
         "name": "Ran Kirlian's Celiar Structures Blog",
@@ -109,44 +91,24 @@
     "slug": "supporting-media",
     "links": [
       {
-        "name": "Ambient Ping Radio",
-        "url": "http://www.live365.com/stations/marastorment",
-        "description": "Electronic ambient music Internet Radio."
-      },
-      {
-        "name": "AmbientMusicGuide",
-        "url": "http://www.ambientmusicguide.com/",
-        "description": "Ambient music Resources"
-      },
-      {
         "name": "Astreaux World",
         "url": "http://www.astreauxworld.com/",
         "description": "The quantum space \"out there\" and simutaneously \"in here\""
       },
       {
-        "name": "Codos Traumraisen",
-        "url": "http://www.eldoradio.uni-dortmund.de/codo/artists.HTML",
-        "description": "Electronic music radio powered by elDoradio from Germany."
-      },
-      {
         "name": "e/i Mag",
-        "url": "http://www.ei-mag.com/",
+        "url": "https://www.ei-mag.com/",
         "description": "Music electronic & otherwise"
       },
       {
         "name": "Electro - music",
-        "url": "http://www.electro-music.com/",
+        "url": "https://electro-music.org/",
         "description": "Experimental electro-acoustic and electronic music"
       },
       {
         "name": "ElectroambientSpace",
-        "url": "http://www.electroambientspace.com/",
+        "url": "https://electroambientspace.com/",
         "description": "The Discerning Guide to Instrumental Electronic Music."
-      },
-      {
-        "name": "En el aire",
-        "url": "http://www.enelaire.org/en/index.htm",
-        "description": "Net Radio from Spain"
       },
       {
         "name": "Expose",
@@ -154,64 +116,19 @@
         "description": "Specializing in the music the record industries choose to ignore"
       },
       {
-        "name": "Ferngerms Sleeps",
-        "url": "http://www.live365.com/stations/ferngerms%20%20",
-        "description": "Electronic ambient music Internet Radio."
-      },
-      {
-        "name": "Galactic Travels",
-        "url": "http://www.wdiyfm.org/programs/gt/index.html",
-        "description": "Commercial free and listener supported radio for the Greater Lehigh Valley area and the entire world."
-      },
-      {
         "name": "Hearts of Space",
-        "url": "http://www.hos.com/",
+        "url": "https://www.hos.com/",
         "description": "Music from the Hearts of Space, the world most important radio show featuring space music, ambient and contemplative music."
       },
       {
-        "name": "http://www.nightscapes.com/index.html",
-        "url": "http://www.nightscapes.com/index.html",
-        "description": "Radio and television host Anne Williams."
-      },
-      {
         "name": "Hypnagogue",
-        "url": "http://hypnagoguereviews.wordpress.com/",
+        "url": "https://hypnagogue.net/",
         "description": "One listener's opinion on ambient & electronic music"
-      },
-      {
-        "name": "Lostfrontier",
-        "url": "http://www.lostfrontier.org/2006/English/frames.html",
-        "description": "Net Radio from Spain."
       },
       {
         "name": "Lounging Sound",
         "url": "http://www.loungingsound.com/",
         "description": "Ambient Music net radio."
-      },
-      {
-        "name": "MorpheusMusic",
-        "url": "http://www.morpheusmusic.co.uk/html/menu.htm",
-        "description": "Ambient music & Electronic Music Resources UK"
-      },
-      {
-        "name": "Moving Through space Radio",
-        "url": "http://www.live365.com/stations/atombob",
-        "description": "Net radio, Progressive Electronica, Space music, Soulful Ambience, Atmospheric Soundscapes, Gravitational Vibes."
-      },
-      {
-        "name": "Musicsojourn",
-        "url": "http://musicsojourn.com/Playlists/Ambient_Caverns/index.htm",
-        "description": "Ambient Music Radio from USA."
-      },
-      {
-        "name": "Mystic Soundscapes",
-        "url": "http://www.live365.com/stations/stoneclaveradio",
-        "description": "Net radio. Radio Mystic plays a variety of new age, ambient, electronic and downtempo music."
-      },
-      {
-        "name": "Progression Magazine",
-        "url": "http://progressionmagazine.com/",
-        "description": "The Quarterly journal of Progressive music"
       },
       {
         "name": "Radio Waves",
@@ -224,18 +141,13 @@
         "description": "Electronic music radio show by Scott Raymond WVKR-FM."
       },
       {
-        "name": "Silent Running",
-        "url": "http://www.ara.lu/leit/silentrunning/gast.htm",
-        "description": "Treating electronic music and a bit of New Age from Netherland."
-      },
-      {
         "name": "Soma FM / Drone Zone",
-        "url": "http://somafm.com/play/dronezone",
+        "url": "http://somafm.com/dronezone.pls",
         "description": "Drone Zone: Served best chilled, safe with most medications. Atmospheric textures with minimal beats."
       },
       {
         "name": "Sonicimmersion",
-        "url": "http://www.sonicimmersion.org/index.php",
+        "url": "https://www.sonicimmersion.org/",
         "description": "Online magazine dedicated to Electronic Music. Reviews, articles and lots more from Bert Strolenberg."
       },
       {
@@ -245,17 +157,17 @@
       },
       {
         "name": "StillStream",
-        "url": "http://www.stillstream.com/",
+        "url": "https://stillstream.com/",
         "description": "Ambient radio station that is on the air 24 hours a day, 365 days a year."
       },
       {
         "name": "Synthtopia",
-        "url": "http://www.synthtopia.com/",
+        "url": "https://www.synthtopia.com/",
         "description": "Portal devoted to electronic music"
       },
       {
         "name": "The Cosmic Island",
-        "url": "http://www.thecosmicisland.com/index.htm",
+        "url": "https://www.thecosmicisland.com/index.htm",
         "description": "The Internet´s best mix of New Age and Ambient music."
       },
       {
@@ -270,12 +182,12 @@
       },
       {
         "name": "Wind and Wire",
-        "url": "http://www.windandwire.com",
+        "url": "https://windandwire.blogspot.com/",
         "description": "A website for the fan of Contemporary Instrumental"
       },
       {
         "name": "ZoneMusicReporter",
-        "url": "http://www.newagereporter.com/",
+        "url": "http://newagereporter.com/",
         "description": "Dedicated to the New Age Music industry"
       }
     ]

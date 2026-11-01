@@ -5,6 +5,13 @@ function section(title: string, lines: string[]): string {
   return `## ${title}\n\n${lines.length ? lines.join('\n') : 'None.'}\n`;
 }
 
+/** One line per key (in first-seen order) listing every place it applies to. */
+function groupByUrl(rows: { key: string; place: string }[]): string[] {
+  const places = new Map<string, string[]>();
+  for (const row of rows) places.set(row.key, [...(places.get(row.key) ?? []), row.place]);
+  return [...places].map(([key, list]) => `- ${key}: ${list.join(', ')}`);
+}
+
 export function renderReport(report: Report): string {
   const c = report.counts;
   const parts: string[] = [
@@ -73,10 +80,6 @@ export function renderReport(report: Report): string {
       report.unmatchedArtists.map((a) => `- ${a.name}: ${a.releases.join(', ')}`),
     ),
     section(
-      'Required download files (place them in public/download/)',
-      report.requiredDownloads.map((d) => `- \`${d.publicPath}\` (${d.where})`),
-    ),
-    section(
       'Release anomalies',
       report.releaseAnomalies.map(
         (a) => `### ${a.slug} — ${a.title}\n\n${a.issues.map((i) => `- ${i}`).join('\n')}\n`,
@@ -105,6 +108,18 @@ export function renderReport(report: Report): string {
       report.skippedMenuItems.map((m) => `- #${m.id} ${m.label}: ${m.reason}`),
     ),
     section('Blogroll', [`- Hidden links skipped: ${report.hiddenLinks}`]),
+    section(
+      'Link replacements applied',
+      groupByUrl(report.linkReplacementsApplied.map((r) => ({ key: `${r.from} → ${r.to}`, place: `${r.where} (${r.use})` }))),
+    ),
+    section(
+      'Dead links removed',
+      groupByUrl(report.deadLinksRemoved.map((d) => ({ key: d.url, place: `${d.where} (${d.use})` }))),
+    ),
+    section(
+      'Unused link overrides',
+      report.unusedLinkOverrides.map((url) => `- WARNING: ${url} is in overrides.json but matched no link`),
+    ),
     section('Notes', report.notes.map((n) => `- ${n}`)),
   ];
   return parts.join('\n');
