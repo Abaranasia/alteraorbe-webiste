@@ -7,8 +7,17 @@ import { buildSite, type WpPost, type WpSite } from './wp.ts';
 import { slugify, uniqueSlug } from './slug.ts';
 import { toMarkdownFile, type Frontmatter } from './frontmatter.ts';
 import { normalizeWpHtml, htmlToMarkdown } from './markdown.ts';
-import { textContent } from './html.ts';
-import { extractBandcamp, extractCover, extractTracklist, parseReleaseTitle, type Track } from './release.ts';
+import { getAttr, textContent } from './html.ts';
+import {
+  demoteLinkedHeadings,
+  extractBandcamp,
+  extractCover,
+  extractTracklist,
+  parseReleaseTitle,
+  type Track,
+} from './release.ts';
+import { EMPTY_OVERRIDES, aliasNames, type Overrides } from './overrides.ts';
+import { extractReleaseYear, sentencesOf, yearsInListItem, type YearResult } from './years.ts';
 import { extractArtistLinks } from './artist.ts';
 import { assetPathFor, relativeRef, resolveImage, urlToArchivePath } from './images.ts';
 import { classifyHref, rewriteHtmlUrls } from './links.ts';
@@ -21,6 +30,8 @@ export type MigrateOptions = {
   prefix?: string;
   /** Returns the on-disk (archive-relative) spelling of a file, or undefined if it does not exist. */
   lookupFile: (archivePath: string) => string | undefined;
+  /** Hand-maintained corrections; they win over extracted values. */
+  overrides?: Overrides;
 };
 
 export type OutputFile = { path: string; content: string };
@@ -49,7 +60,30 @@ export type Report = {
   hiddenLinks: number;
   variantResolutions: { where: string; from: string; to: string }[];
   notes: string[];
+  /** One row per release: where its year came from. */
+  releaseYears: ReleaseYearRow[];
+  /** Hints for releases without a year. Never applied automatically. */
+  yearSuggestions: { catalogNumber: string; slug: string; hints: YearHint[] }[];
+  overridesApplied: { catalogNumber: string; field: string; from: string | number | null; to: string | number | null }[];
+  /** Catalog numbers present in the overrides file but not in the dump. */
+  unknownOverrides: string[];
+  /** Release artist names with no matching artist file (guests, typos or missing aliases). */
+  unmatchedArtists: { name: string; releases: string[] }[];
+  /** Files the site must serve from public/ for restored download links. */
+  requiredDownloads: { fileName: string; publicPath: string; where: string }[];
+  /** Social menu entries left out of social.json (e.g. links to dropped pages). */
+  skippedMenuItems: { id: number; label: string; reason: string }[];
 };
+
+export type ReleaseYearRow = {
+  catalogNumber: string;
+  slug: string;
+  year: number | null;
+  source: 'text' | 'override' | 'missing';
+  sentence?: string;
+};
+
+export type YearHint = { year: number; source: string };
 
 export type MigrationResult = { files: OutputFile[]; copies: Copy[]; report: Report };
 
@@ -116,7 +150,17 @@ export function migrate(options: MigrateOptions): MigrationResult {
     hiddenLinks: 0,
     variantResolutions: [],
     notes: [],
+    releaseYears: [],
+    yearSuggestions: [],
+    overridesApplied: [],
+    unknownOverrides: [],
+    unmatchedArtists: [],
+    requiredDownloads: [],
+    skippedMenuItems: [],
   };
+  const overrides = options.overrides ?? EMPTY_OVERRIDES;
+  const aliases = overrides.artistNameAliases;
+  const releaseInfos: ReleaseInfo[] = [];
 
   const { planned, redirectEntries } = plan(site, report);
   const routes = new Map<string, string>();
@@ -159,6 +203,12 @@ export function migrate(options: MigrateOptions): MigrationResult {
         const target = classifyHref(href, routes);
         if (target.kind === 'route') return { href: target.to };
         if (target.kind === 'external') return {};
+        if (target.kind === 'download') {
+          if (!report.requiredDownloads.some((d) => d.fileName === target.fileName && d.where === where)) {
+            report.requiredDownloads.push({ fileName: target.fileName, publicPath: `public/download/${target.fileName}`, where });
+          }
+          return { href: target.to };
+        }
         // Links to uploaded files or unknown legacy URLs cannot be served by the new site.
         report.unresolvedLinks.push({ where, href });
         return { unwrap: true };
@@ -171,17 +221,20 @@ export function migrate(options: MigrateOptions): MigrationResult {
     const mdPath = `src/content/${entry.collection}/${entry.slug}.md`;
     const where = `${entry.collection}/${entry.slug}`;
     const html = normalizeWpHtml(entry.post.content);
-    const tags = site
-      .termsOf(entry.post.id, 'post_tag')
-      .map((t) => t.name)
-      .sort(byText);
+    const tags = aliasNames(
+      site.termsOf(entry.post.id, 'post_tag').map((t) => t.name),
+      aliases,
+    ).sort(byText);
     let data: Frontmatter;
     let bodyHtml: string;
 
     if (entry.kind === 'release') {
-      const result = buildRelease(entry, html, tags, site, (src) => resolveAsset(src, entry.collection, mdPath, where));
+      const result = buildRelease(entry, html, tags, site, overrides, report, (src) =>
+        resolveAsset(src, entry.collection, mdPath, where),
+      );
       data = result.data;
       bodyHtml = result.bodyHtml;
+      if (result.info) releaseInfos.push(result.info);
       if (result.issues.length) {
         report.releaseAnomalies.push({ slug: entry.slug, title: entry.post.title, issues: result.issues });
       }
@@ -219,6 +272,8 @@ export function migrate(options: MigrateOptions): MigrationResult {
     report.counts[entry.collection] += 1;
   }
 
+  finishReleaseReport(report, releaseInfos, planned, routes, overrides);
+
   // Site-wide assets.
   for (const asset of SITE_ASSETS) {
     const found = options.lookupFile(asset);
@@ -229,6 +284,10 @@ export function migrate(options: MigrateOptions): MigrationResult {
   // Blogroll.
   const linkGroups = buildLinkGroups(site, report);
   files.push({ path: 'src/data/links.json', content: `${JSON.stringify(linkGroups, null, 2)}\n` });
+
+  // Social menu.
+  const social = buildSocialMenu(site, planned, report);
+  files.push({ path: 'src/data/social.json', content: `${JSON.stringify(social, null, 2)}\n` });
 
   // Redirects.
   const redirects = buildRedirects(redirectEntries);
@@ -356,16 +415,29 @@ function pageRoute(slug: string): string {
 
 // --- Releases ----------------------------------------------------------------
 
+type ReleaseInfo = {
+  catalogNumber: string;
+  slug: string;
+  route: string;
+  artists: string[];
+  bandcampUrl?: string;
+  year: YearResult;
+  yearOverridden: boolean;
+};
+
 function buildRelease(
   entry: Planned,
   html: string,
   tags: string[],
   site: WpSite,
+  overrides: Overrides,
+  report: Report,
   resolve: (src: string) => string | undefined,
-): { data: Frontmatter; bodyHtml: string; issues: string[] } {
+): { data: Frontmatter; bodyHtml: string; issues: string[]; info?: ReleaseInfo } {
   const issues: string[] = [];
   const parsed = parseReleaseTitle(entry.post.title);
   if (!parsed) issues.push('Title does not match "Artist - Title [CATNO]"');
+  const override = parsed ? overrides.releases[parsed.catalogNumber] : undefined;
 
   const cover = extractCover(html);
   let coverSrc = cover.src;
@@ -388,29 +460,196 @@ function buildRelease(
   }
 
   const title = parsed?.title ?? textContent(entry.post.title);
+  // A missing Bandcamp link is intended (never released there, or retired), so it is not an issue.
   const bandcamp = extractBandcamp(afterTracks, title);
-  if (!bandcamp.url) issues.push('No Bandcamp link found');
+  let bandcampUrl = bandcamp.url;
   if (bandcamp.extra.length) issues.push(`Additional Bandcamp links not kept in frontmatter: ${bandcamp.extra.join(', ')}`);
-  if (bandcamp.mismatch) issues.push(`Bandcamp link does not seem to match the title: ${bandcamp.url}`);
+  if (parsed && override?.bandcampUrl !== undefined) {
+    if (override.bandcampUrl !== (bandcampUrl ?? null)) {
+      report.overridesApplied.push({
+        catalogNumber: parsed.catalogNumber,
+        field: 'bandcampUrl',
+        from: bandcampUrl ?? null,
+        to: override.bandcampUrl,
+      });
+    }
+    bandcampUrl = override.bandcampUrl ?? undefined;
+  } else if (bandcamp.mismatch) {
+    issues.push(`Bandcamp link does not seem to match the title: ${bandcamp.url}`);
+  }
 
-  if (/^[a-z]/.test(plainText(bandcamp.html))) {
+  const bodyHtml = demoteLinkedHeadings(bandcamp.html);
+  if (/^[a-z]/.test(plainText(bodyHtml))) {
     issues.push('Description starts mid-sentence (text is probably missing in the original post)');
   }
 
+  const yearResult = extractReleaseYear(sentencesOf(bodyHtml), title);
+  let year = yearResult.year;
+  const yearOverridden = override?.year !== undefined;
+  if (parsed && override?.year !== undefined) {
+    if (override.year !== year) {
+      report.overridesApplied.push({ catalogNumber: parsed.catalogNumber, field: 'year', from: year, to: override.year });
+    }
+    year = override.year;
+  }
+
+  const artists = aliasNames(parsed?.artists ?? [], overrides.artistNameAliases);
   const data: Frontmatter = {
     title,
     catalogNumber: parsed?.catalogNumber,
     series: parsed?.series,
-    artists: parsed?.artists ?? [],
-    date: dateOnly(entry.post.date),
+    artists,
+    year,
     cover: coverRef,
     tracks: tracks.map((t) => ({ ...t })),
     totalTime: tracklist?.totalTime,
-    bandcampUrl: bandcamp.url,
+    bandcampUrl,
     tags,
     legacyUrl: entry.legacyUrl,
   };
-  return { data, bodyHtml: bandcamp.html, issues };
+  const info: ReleaseInfo | undefined = parsed
+    ? {
+        catalogNumber: parsed.catalogNumber,
+        slug: entry.slug,
+        route: entry.route,
+        artists,
+        bandcampUrl,
+        year: { ...yearResult, year },
+        yearOverridden,
+      }
+    : undefined;
+  return { data, bodyHtml, issues, info };
+}
+
+// --- Release report: years, suggestions, artists, overrides -------------------
+
+const VARIOUS_ARTISTS = 'Various Artists';
+
+function hrefsOf(html: string): string[] {
+  return [...html.matchAll(/<a\b[^>]*>/gi)].map((m) => getAttr(m[0], 'href') ?? '').filter(Boolean);
+}
+
+function sameUrl(a: string, b: string): boolean {
+  const norm = (u: string): string => u.trim().toLowerCase().replace(/^http:/, 'https:').replace(/\/+$/, '');
+  return norm(a) === norm(b);
+}
+
+function yearHints(info: ReleaseInfo, artistPosts: Planned[], newsPosts: Planned[], routes: Map<string, string>): YearHint[] {
+  const hints: YearHint[] = [];
+  const add = (year: number, source: string): void => {
+    if (!hints.some((h) => h.year === year && h.source === source)) hints.push({ year, source });
+  };
+
+  // Own text that mentions a release but was deliberately not applied.
+  for (const rejected of info.year.rejected) {
+    for (const year of yearsInListItem(rejected.sentence)) {
+      add(year, `own text, not applied (${rejected.reason}): "${rejected.sentence}"`);
+    }
+  }
+
+  // Discography lists in artist bios, matched by catalog number or Bandcamp link.
+  const catalog = info.catalogNumber.toLowerCase();
+  for (const artist of artistPosts) {
+    for (const li of normalizeWpHtml(artist.post.content).matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)) {
+      const text = textContent(li[1]).replace(/\s+/g, ' ');
+      const byCatalog = text.toLowerCase().replace(/\s+/g, '').includes(catalog);
+      const byLink = info.bandcampUrl !== undefined && hrefsOf(li[1]).some((h) => sameUrl(h, info.bandcampUrl as string));
+      if (!byCatalog && !byLink) continue;
+      for (const year of yearsInListItem(text)) add(year, `artist bio "${textContent(artist.post.title)}": ${text}`);
+    }
+  }
+
+  // News posts that link to the release page or to its Bandcamp album.
+  for (const news of newsPosts) {
+    const links = hrefsOf(news.post.content).some((href) => {
+      const target = classifyHref(href, routes);
+      if (target.kind === 'route' && target.to === info.route) return true;
+      return info.bandcampUrl !== undefined && sameUrl(href, info.bandcampUrl);
+    });
+    if (links) {
+      add(
+        Number(news.post.date.slice(0, 4)),
+        `news "${textContent(news.post.title)}" (${dateOnly(news.post.date)}) links to this release`,
+      );
+    }
+  }
+  return hints;
+}
+
+function finishReleaseReport(
+  report: Report,
+  infos: ReleaseInfo[],
+  planned: Planned[],
+  routes: Map<string, string>,
+  overrides: Overrides,
+): void {
+  const sorted = [...infos].sort((a, b) => byText(a.catalogNumber, b.catalogNumber));
+  const artistPosts = planned.filter((p) => p.kind === 'artist');
+  const newsPosts = planned
+    .filter((p) => p.kind === 'news')
+    .sort((a, b) => byText(a.post.date, b.post.date) || a.post.id - b.post.id);
+
+  for (const info of sorted) {
+    const source = info.yearOverridden ? 'override' : info.year.year === null ? 'missing' : 'text';
+    const row: ReleaseYearRow = { catalogNumber: info.catalogNumber, slug: info.slug, year: info.year.year, source };
+    if (source === 'text' && info.year.sentence) row.sentence = info.year.sentence;
+    report.releaseYears.push(row);
+    if (info.year.year === null) {
+      report.yearSuggestions.push({
+        catalogNumber: info.catalogNumber,
+        slug: info.slug,
+        hints: yearHints(info, artistPosts, newsPosts, routes),
+      });
+    }
+  }
+
+  const artistNames = new Set(artistPosts.map((a) => textContent(a.post.title)));
+  const unmatched = new Map<string, string[]>();
+  for (const info of sorted) {
+    for (const name of info.artists) {
+      if (name === VARIOUS_ARTISTS || artistNames.has(name)) continue;
+      unmatched.set(name, [...(unmatched.get(name) ?? []), info.catalogNumber]);
+    }
+  }
+  report.unmatchedArtists = [...unmatched.entries()]
+    .sort(([a], [b]) => byText(a, b))
+    .map(([name, releases]) => ({ name, releases }));
+
+  const known = new Set(infos.map((i) => i.catalogNumber));
+  report.unknownOverrides = Object.keys(overrides.releases)
+    .filter((c) => !known.has(c))
+    .sort(byText);
+  report.overridesApplied.sort((a, b) => byText(a.catalogNumber, b.catalogNumber) || byText(a.field, b.field));
+}
+
+// --- Social menu -------------------------------------------------------------
+
+const SOCIAL_MENU = 'social';
+
+function buildSocialMenu(site: WpSite, planned: Planned[], report: Report): { label: string; url: string }[] {
+  const byId = new Map(planned.map((p) => [p.post.id, p]));
+  const titleOf = (id: number): string => textContent(site.posts.find((p) => p.id === id)?.title ?? '');
+  const items: { label: string; url: string }[] = [];
+  for (const item of site.menuItems(SOCIAL_MENU)) {
+    if (item.type === 'post_type') {
+      const label = textContent(item.title) || titleOf(item.objectId);
+      const target = byId.get(item.objectId);
+      if (!target) {
+        report.skippedMenuItems.push({ id: item.id, label, reason: `target #${item.objectId} was not migrated` });
+        continue;
+      }
+      items.push({ label, url: target.route });
+    } else if (item.url) {
+      items.push({ label: textContent(item.title), url: item.url });
+    } else {
+      report.skippedMenuItems.push({
+        id: item.id,
+        label: textContent(item.title),
+        reason: `unsupported "${item.type}" item without a URL`,
+      });
+    }
+  }
+  return items;
 }
 
 // --- Links -------------------------------------------------------------------

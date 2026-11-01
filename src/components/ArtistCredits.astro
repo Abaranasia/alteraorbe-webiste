@@ -1,0 +1,22 @@
+---
+/** Artist names joined "A, B & C"; label artists link to their page, guests stay plain text. */
+import type { ArtistCredit } from '../lib/artists';
+
+interface Props {
+  credits: ArtistCredit[];
+  /** Render links (false inside cards, which are already one big link). */
+  linked?: boolean;
+}
+
+const { credits, linked = true } = Astro.props;
+const separator = (i: number): string => (i === 0 ? '' : i === credits.length - 1 ? ' & ' : ', ');
+---
+
+{
+  credits.map((credit, i) => (
+    <>
+      {separator(i)}
+      {linked && credit.href ? <a href={credit.href}>{credit.name}</a> : credit.name}
+    </>
+  ))
+}

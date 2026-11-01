@@ -1,0 +1,114 @@
+---
+import social from '../data/social.json';
+import { NAV, SITE } from '../data/site';
+
+const year = new Date().getFullYear();
+const isExternal = (url: string): boolean => /^https?:\/\//.test(url);
+---
+
+<footer class="site-footer">
+  <div class="container inner">
+    <div>
+      <p class="name">{SITE.name}</p>
+      <p class="tagline">{SITE.tagline}</p>
+    </div>
+    <nav aria-label="Social">
+      <ul>
+        {
+          social.map((item) => (
+            <li>
+              <a href={item.url} rel={isExternal(item.url) ? 'me noopener' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        <li><a href="/rss.xml">RSS</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Footer">
+      <ul>
+        {
+          NAV.filter((item) => item.href !== '/').map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+        <li><a href="/search/">Search</a></li>
+        <li><a href="/tags/">Tags</a></li>
+      </ul>
+    </nav>
+    <p class="copyright">© {year} {SITE.name}. All music © their respective artists.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-3xl);
+    background: var(--night);
+    color: var(--on-night-muted);
+    padding-block: var(--space-xl);
+    font-size: var(--step--1);
+  }
+
+  .inner {
+    display: grid;
+    gap: var(--space-l);
+  }
+
+  .name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 600;
+    color: var(--on-night);
+    line-height: 1.1;
+  }
+
+  .tagline {
+    margin: 0;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-l);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    color: var(--on-night);
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--brand-highlight);
+    text-decoration: underline;
+  }
+
+  a:focus-visible {
+    outline-color: var(--brand-highlight);
+  }
+
+  .copyright {
+    margin: 0;
+    padding-top: var(--space-l);
+    border-top: 1px solid rgb(255 255 255 / 0.08);
+  }
+
+  @media (min-width: 48rem) {
+    .inner {
+      grid-template-columns: 1fr auto auto;
+      align-items: end;
+      column-gap: var(--space-2xl);
+    }
+    .copyright {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

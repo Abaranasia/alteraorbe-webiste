@@ -4,7 +4,7 @@ catalogNumber: "AOR0010"
 series: "AOR"
 artists:
   - "Ran Kirlian"
-date: "2019-08-17"
+year: 2012
 cover: "../../assets/releases/2019/08/Formations.jpg"
 tracks:
   - number: 1

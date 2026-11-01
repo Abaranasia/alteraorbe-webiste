@@ -5,7 +5,7 @@ series: "AOR"
 artists:
   - "Oöphoi"
   - "Ran Kirlian"
-date: "2019-08-17"
+year: 2013
 cover: "../../assets/releases/2019/08/the-physics-of-heaven.jpg"
 tracks:
   - number: 1

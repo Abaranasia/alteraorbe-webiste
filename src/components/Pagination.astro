@@ -1,0 +1,93 @@
+---
+import { pageUrl } from '../lib/pagination';
+
+interface Props {
+  current: number;
+  total: number;
+  base: string;
+  prevUrl: string | undefined;
+  nextUrl: string | undefined;
+}
+
+const { current, total, base, prevUrl, nextUrl } = Astro.props;
+const pages = Array.from({ length: total }, (_, i) => i + 1);
+---
+
+{
+  total > 1 && (
+    <nav class="pagination" aria-label="Pagination">
+      {prevUrl ? (
+        <a class="step" href={prevUrl} rel="prev">
+          ← Newer
+        </a>
+      ) : (
+        <span class="step" aria-hidden="true" />
+      )}
+      <ol>
+        {pages.map((n) => (
+          <li>
+            <a href={pageUrl(base, n)} aria-current={n === current ? 'page' : undefined}>
+              <span class="visually-hidden">Page </span>
+              {n}
+            </a>
+          </li>
+        ))}
+      </ol>
+      {nextUrl ? (
+        <a class="step" href={nextUrl} rel="next">
+          Older →
+        </a>
+      ) : (
+        <span class="step" aria-hidden="true" />
+      )}
+    </nav>
+  )
+}
+
+<style>
+  .pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+    margin-top: var(--space-xl);
+  }
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ol a {
+    display: grid;
+    place-items: center;
+    min-width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  ol a:hover {
+    background: var(--surface-2);
+  }
+
+  ol a[aria-current='page'] {
+    background: var(--brand);
+    color: #fff;
+  }
+
+  .step {
+    min-width: 6rem;
+    font-weight: 500;
+  }
+
+  .step:last-child {
+    text-align: right;
+  }
+</style>

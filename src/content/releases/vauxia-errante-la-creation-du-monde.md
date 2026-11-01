@@ -4,7 +4,7 @@ catalogNumber: "AOREP003"
 series: "AOREP"
 artists:
   - "Vauxia Errante"
-date: "2019-08-17"
+year: 2013
 cover: "../../assets/releases/2019/08/Vauxia-Creation2.jpg"
 tracks:
   - number: 1

@@ -2,6 +2,7 @@
  * One-off WordPress → Astro content migration.
  *
  *   pnpm migrate --source "<archive root>" [--sql <dump.sql>] [--prefix 44Fwp_] [--out .]
+ *                [--overrides scripts/migrate/overrides.json]
  *
  * Reads the dump and media from the archive (read-only), regenerates the generated
  * folders below and prints the report. Re-running produces identical output.
@@ -10,6 +11,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync,
 import { dirname, join } from 'node:path';
 import { parseCliArgs, findDumpFile } from './lib/cli-args.ts';
 import { migrate } from './lib/migrate.ts';
+import { parseOverrides } from './lib/overrides.ts';
 import { renderReport } from './lib/report.ts';
 
 /** Paths fully owned (and wiped on each run) by this script, relative to --out. */
@@ -25,6 +27,7 @@ const GENERATED_PATHS = [
   'src/assets/site',
   'src/data/links.json',
   'src/data/redirects.json',
+  'src/data/social.json',
 ];
 
 const REPORT_PATH = 'scripts/migrate/report.md';
@@ -62,7 +65,8 @@ function main(): void {
   const sqlPath = args.sql ?? findDumpFile(args.source, (dir) => (existsSync(dir) ? readdirSync(dir) : []));
   const sql = readFileSync(sqlPath, 'utf8');
 
-  const result = migrate({ sql, prefix: args.prefix, lookupFile: createLookup(args.source) });
+  const overrides = parseOverrides(JSON.parse(readFileSync(args.overrides, 'utf8')));
+  const result = migrate({ sql, prefix: args.prefix, lookupFile: createLookup(args.source), overrides });
 
   for (const path of GENERATED_PATHS) rmSync(join(args.out, path), { recursive: true, force: true });
 

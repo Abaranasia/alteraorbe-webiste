@@ -1,0 +1,37 @@
+---
+/** Title band at the top of inner pages. */
+interface Props {
+  title: string;
+  eyebrow?: string;
+}
+
+const { title, eyebrow } = Astro.props;
+---
+
+<header class="page-header">
+  <div class="container">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{title}</h1>
+    <slot />
+  </div>
+</header>
+
+<style>
+  .page-header {
+    padding-block: var(--space-2xl) var(--space-xl);
+    background:
+      radial-gradient(60rem 20rem at 85% -20%, color-mix(in srgb, var(--brand) 14%, transparent), transparent 70%),
+      var(--bg);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: var(--space-xl);
+  }
+
+  h1 {
+    margin: 0;
+  }
+
+  .page-header :global(.lede) {
+    margin: var(--space-m) 0 0;
+    max-width: var(--prose-width);
+  }
+</style>

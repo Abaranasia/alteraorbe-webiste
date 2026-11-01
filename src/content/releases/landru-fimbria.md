@@ -4,7 +4,7 @@ catalogNumber: "AOR0007"
 series: "AOR"
 artists:
   - "Landru"
-date: "2019-08-16"
+year: 2012
 cover: "../../assets/releases/2019/08/Fimbria.jpg"
 tracks:
   - number: 1

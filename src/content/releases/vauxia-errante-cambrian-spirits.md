@@ -4,7 +4,7 @@ catalogNumber: "AOR0009"
 series: "AOR"
 artists:
   - "Vauxia Errante"
-date: "2019-08-16"
+year: 2012
 cover: "../../assets/releases/2019/08/CAMBRIAN_SPIRITS.jpg"
 tracks:
   - number: 1

@@ -5,7 +5,7 @@ series: "AOR"
 artists:
   - "Ran Kirlian"
   - "Landru"
-date: "2019-08-16"
+year: 2012
 cover: "../../assets/releases/2019/08/Waterfront.jpg"
 tracks:
   - number: 1

@@ -4,7 +4,7 @@ catalogNumber: "AOR0013"
 series: "AOR"
 artists:
   - "Landru"
-date: "2019-08-16"
+year: 2013
 cover: "../../assets/releases/2019/08/Scotoma.jpg"
 tracks:
   - number: 1

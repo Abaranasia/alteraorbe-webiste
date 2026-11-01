@@ -4,7 +4,7 @@ catalogNumber: "AOREP001"
 series: "AOREP"
 artists:
   - "Ran Kirlian"
-date: "2019-08-18"
+year: 2012
 cover: "../../assets/releases/2019/08/Mystical-Veils.jpg"
 tracks:
   - number: 1

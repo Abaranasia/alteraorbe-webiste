@@ -1,0 +1,35 @@
+---
+/** Shared body of /news/ and /news/page/<n>/. */
+import type { Page } from '../lib/pagination';
+import type { NewsPost } from '../lib/content';
+import NewsCard from './NewsCard.astro';
+import PageHeader from './PageHeader.astro';
+import Pagination from './Pagination.astro';
+
+interface Props {
+  page: Page<NewsPost>;
+  base: string;
+  title: string;
+}
+
+const { page, base, title } = Astro.props;
+---
+
+<PageHeader title={title} eyebrow={page.total > 1 ? `Page ${page.current} of ${page.total}` : undefined}>
+  <p class="lede">Releases, reviews and label news since 2012.</p>
+</PageHeader>
+
+<div class="container">
+  <div class="list">
+    {page.items.map((post) => <NewsCard post={post} />)}
+  </div>
+  <Pagination current={page.current} total={page.total} base={base} prevUrl={page.prevUrl} nextUrl={page.nextUrl} />
+</div>
+
+<style>
+  .list {
+    display: grid;
+    gap: var(--space-l);
+    max-width: 52rem;
+  }
+</style>

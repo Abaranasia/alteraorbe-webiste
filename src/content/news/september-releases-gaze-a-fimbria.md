@@ -5,7 +5,7 @@ tags:
   - "album"
   - "ambient"
   - "atmospheres"
-  - "Joxan Ruiz"
+  - "Joxan Ruíz"
   - "Landru"
   - "space ambient"
   - "tribal ambient"

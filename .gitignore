@@ -24,3 +24,5 @@ Thumbs.db
 # Never commit WordPress source material (contains credentials and personal data)
 *.sql
 wp-config*.php
+# ...except the synthetic test fixture (no real data), required by the migration tests
+!scripts/migrate/test/fixtures/*.sql

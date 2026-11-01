@@ -5,7 +5,7 @@ series: "AOR"
 artists:
   - "Ran Kirlian"
   - "Jaja"
-date: "2019-08-17"
+year: 2013
 cover: "../../assets/releases/2019/08/Cosmos.jpg"
 tracks:
   - number: 1

@@ -1,0 +1,90 @@
+{
+  "$comment": [
+    "Hand-maintained corrections for the WordPress migration. Values here always win over values extracted from the dump.",
+    "Re-run `pnpm migrate --source <archive>` after editing; the report lists every override applied.",
+    "artistNameAliases: spelling variant -> canonical artist name (must equal the artist file `name`). Applied to release artists and to tags.",
+    "releases: keyed by catalog number (AOR0001, AOREP101, AORS001). Allowed fields:",
+    "  year: 4-digit number, or null to force 'unknown'.",
+    "  bandcampUrl: https Bandcamp album URL, or null to force 'no link'.",
+    "  note: free text explaining the correction (not written to the site).",
+    "Unknown fields are rejected to catch typos. Keys starting with $ or // are ignored."
+  ],
+  "artistNameAliases": {
+    "Joxan Ruiz": "Joxan Ruíz"
+  },
+  "releases": {
+    "AOR0006": {
+      "year": 2012,
+      "note": "Year cross-checked: artist bio discography and earliest news post announcing the release agree."
+    },
+    "AOR0008": {
+      "year": 2012,
+      "note": "Year cross-checked: artist bio discography and earliest news post announcing the release agree."
+    },
+    "AOR0009": {
+      "year": 2012,
+      "note": "Year cross-checked: artist bio discography and earliest news post announcing the release agree."
+    },
+    "AOR0010": {
+      "year": 2012,
+      "note": "Year cross-checked: artist bio discography and earliest news post announcing the release agree."
+    },
+    "AOR0011": {
+      "year": 2012,
+      "note": "Year cross-checked: artist bio discography and earliest news post announcing the release agree."
+    },
+    "AOR0013": {
+      "year": 2013,
+      "note": "Year cross-checked: artist bio discography and earliest news post announcing the release agree."
+    },
+    "AOR0015": {
+      "year": 2013,
+      "note": "Year cross-checked: artist bio discography and earliest news post announcing the release agree."
+    },
+    "AOR0016": {
+      "year": 2013,
+      "note": "Year cross-checked: artist bio discography and earliest news post announcing the release agree."
+    },
+    "AOR0017": {
+      "year": 2013,
+      "note": "Year cross-checked: artist bio discography and earliest news post announcing the release agree."
+    },
+    "AOR0019": {
+      "year": 2013,
+      "note": "Year cross-checked: artist bio discography and earliest news post announcing the release agree."
+    },
+    "AOR0031": {
+      "year": 2019,
+      "note": "Year cross-checked: artist bio discography and earliest news post announcing the release agree."
+    },
+    "AOREP001": {
+      "year": 2012,
+      "note": "Year cross-checked: artist bio discography and earliest news post announcing the release agree."
+    },
+    "AOREP002": {
+      "year": 2012,
+      "note": "Year cross-checked: artist bio discography and earliest news post announcing the release agree."
+    },
+    "AOREP003": {
+      "year": 2013,
+      "note": "Year cross-checked: artist bio discography and earliest news post announcing the release agree."
+    },
+    "AOREP005": {
+      "year": 2013,
+      "note": "Year cross-checked: artist bio discography and earliest news post announcing the release agree."
+    },
+    "AOREP007": {
+      "year": 2013,
+      "note": "Year cross-checked: artist bio discography and earliest news post announcing the release agree."
+    },
+    "AOREP101": {
+      "bandcampUrl": "https://rankirlian.bandcamp.com/album/many-futures-i",
+      "note": "The WP post linked to /album/maalesbark by mistake. Correct URL taken from the Ran Kirlian bio discography (same pattern as many-futures-ii/-iii); verified online (Bandcamp page 'Many Futures I', 3 tracks, 25:03). Year 2018: artist bio discography and the Bandcamp page (released September 4, 2018) agree; the 2019 news post is a later round-up.",
+      "year": 2018
+    },
+    "AOREP103": {
+      "year": 2019,
+      "note": "Year cross-checked: artist bio discography and earliest news post announcing the release agree."
+    }
+  }
+}

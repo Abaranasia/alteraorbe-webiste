@@ -203,6 +203,14 @@ export function extractBandcamp(html: string, releaseTitle: string): BandcampRes
   };
 }
 
+/** Turns remaining button-style `<hN class="linked">` headings into plain paragraphs. */
+export function demoteLinkedHeadings(html: string): string {
+  return html.replace(
+    /<h([1-6])\b[^>]*\bclass="[^"]*\blinked\b[^"]*"[^>]*>([\s\S]*?)<\/h\1>/gi,
+    (_m, _level: string, inner: string) => `<p>${inner.trim()}</p>`,
+  );
+}
+
 // --- Cover -------------------------------------------------------------------
 
 /** Removes the first image (and an anchor wrapping it) and returns its src/alt. */

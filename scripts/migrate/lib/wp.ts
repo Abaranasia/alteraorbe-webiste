@@ -23,6 +23,9 @@ export type WpLink = {
 
 export type WpTerm = { name: string; slug: string; taxonomy: string };
 
+/** A published nav_menu_item. `objectId` is the target post id for `post_type` items (0 otherwise). */
+export type WpMenuItem = { id: number; order: number; title: string; type: string; url: string; objectId: number };
+
 export type WpSite = {
   posts: WpPost[];
   options: Map<string, string>;
@@ -31,6 +34,8 @@ export type WpSite = {
   termsOf: (objectId: number, taxonomy: string) => WpTerm[];
   /** Archive-relative path of the featured image, if any. */
   featuredImageOf: (postId: number) => string | undefined;
+  /** Published items of the nav menu with the given slug, in menu order. */
+  menuItems: (menuSlug: string) => WpMenuItem[];
 };
 
 const str = (v: unknown): string => (v === null || v === undefined ? '' : String(v));
@@ -88,6 +93,23 @@ export function buildSite(tables: Map<string, Row[]>): WpSite {
     return file ? `wp-content/uploads/${file}` : undefined;
   };
 
+  const menuItems = (menuSlug: string): WpMenuItem[] =>
+    rows('posts')
+      .filter((r) => str(r.post_type) === 'nav_menu_item' && str(r.post_status) === 'publish')
+      .filter((r) => termsOf(num(r.ID), 'nav_menu').some((t) => t.slug === menuSlug))
+      .map((r) => {
+        const id = num(r.ID);
+        return {
+          id,
+          order: num(r.menu_order),
+          title: str(r.post_title),
+          type: meta.get(`${id}:_menu_item_type`) ?? '',
+          url: meta.get(`${id}:_menu_item_url`) ?? '',
+          objectId: Number(meta.get(`${id}:_menu_item_object_id`) ?? 0),
+        };
+      })
+      .sort((a, b) => a.order - b.order || a.id - b.id);
+
   const links: WpLink[] = (tables.get('links') ?? [])
     .map((r) => ({
       id: num(r.link_id),
@@ -98,5 +120,5 @@ export function buildSite(tables: Map<string, Row[]>): WpSite {
     }))
     .sort((a, b) => a.id - b.id);
 
-  return { posts, options, links, termsOf, featuredImageOf };
+  return { posts, options, links, termsOf, featuredImageOf, menuItems };
 }

@@ -4,7 +4,7 @@ catalogNumber: "AOR0002"
 series: "AOR"
 artists:
   - "Landru"
-date: "2019-08-16"
+year: 2011
 cover: "../../assets/releases/2019/08/Neurotransmitters.jpg"
 tracks:
   - number: 1

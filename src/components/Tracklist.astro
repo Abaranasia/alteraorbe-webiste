@@ -1,0 +1,121 @@
+---
+import { formatDuration, groupByDisc, type Track } from '../lib/duration';
+
+interface Props {
+  tracks: Track[];
+  totalTime: string;
+}
+
+const { tracks, totalTime } = Astro.props;
+const discs = groupByDisc(tracks);
+const multiDisc = discs.length > 1;
+---
+
+<section class="tracklist" aria-labelledby="tracklist-heading">
+  <h2 id="tracklist-heading">Tracklist</h2>
+  {
+    discs.map((group) => (
+      <table>
+        {multiDisc && <caption>Disc {group.disc}</caption>}
+        <thead class="visually-hidden">
+          <tr>
+            <th scope="col" class="number">#</th>
+            <th scope="col">Title</th>
+            <th scope="col" class="duration">Duration</th>
+          </tr>
+        </thead>
+        <tbody>
+          {group.tracks.map((track) => (
+            <tr>
+              <td class="number">{track.number}</td>
+              <th scope="row" class="title">{track.title}</th>
+              <td class="duration">{track.duration}</td>
+            </tr>
+          ))}
+        </tbody>
+        {multiDisc && (
+          <tfoot>
+            <tr>
+              <td />
+              <th scope="row">Disc {group.disc} time</th>
+              <td class="duration">{formatDuration(group.totalSeconds)}</td>
+            </tr>
+          </tfoot>
+        )}
+      </table>
+    ))
+  }
+  <p class="total">
+    <span>Total running time</span>
+    <strong>{totalTime}</strong>
+  </p>
+</section>
+
+<style>
+  h2 {
+    font-size: var(--step-2);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: var(--space-l);
+  }
+
+  caption {
+    text-align: left;
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding-bottom: var(--space-xs);
+  }
+
+  td,
+  th {
+    padding: var(--space-xs) var(--space-xs);
+    border-bottom: 1px solid var(--border);
+    vertical-align: baseline;
+    text-align: left;
+  }
+
+  .title {
+    font-weight: 400;
+  }
+
+  .number {
+    color: var(--text-muted);
+    width: 2.5rem;
+    padding-left: 0;
+  }
+
+  .duration {
+    width: 4.5rem;
+    text-align: right;
+    color: var(--text-muted);
+    white-space: nowrap;
+    padding-right: 0;
+  }
+
+  tfoot th {
+    font-weight: 500;
+    color: var(--text-muted);
+    text-align: right;
+  }
+
+  tfoot td,
+  tfoot th {
+    border-bottom: 0;
+  }
+
+  .total {
+    display: flex;
+    justify-content: space-between;
+    padding-top: var(--space-s);
+    border-top: 2px solid var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+</style>

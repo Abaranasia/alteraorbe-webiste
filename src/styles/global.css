@@ -1,0 +1,331 @@
+/*
+ * Altera Orbe design tokens and base styles.
+ * Light theme by default (as the original site); a calm dark variant follows the OS preference.
+ * Component styles are scoped in their .astro files; only tokens, base elements and prose live here.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Brand */
+  --brand: #096c94; /* original accent blue: 5.9:1 on white */
+  --brand-strong: #064e6b;
+  --brand-highlight: #ffe27a; /* original yellow hover text, 6:1 on --brand-strong */
+  --night: #0b1622; /* deep navy from the header image */
+  --night-2: #12263a;
+  --on-night: #e8f1f7;
+  --on-night-muted: #a9c0d0;
+
+  /* Surfaces and text (light) */
+  --bg: #f7f9fb;
+  --surface: #ffffff;
+  --surface-2: #eef3f7;
+  --text: #17222c;
+  --text-muted: #4f6070; /* 6.2:1 on --bg */
+  --border: #dbe3ea;
+  --link: var(--brand);
+  --link-hover: var(--brand-strong);
+  --focus: #0a84c6;
+  --shadow: 0 1px 2px rgb(11 22 34 / 0.06), 0 8px 24px rgb(11 22 34 / 0.08);
+  --shadow-hover: 0 2px 4px rgb(11 22 34 / 0.08), 0 16px 40px rgb(11 22 34 / 0.16);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond Variable', 'Cormorant Garamond', Garamond, 'Times New Roman', serif;
+  --font-body: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.9rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --step-1: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --step-2: clamp(1.6rem, 1.4rem + 1vw, 2.1rem);
+  --step-3: clamp(2rem, 1.6rem + 2vw, 3rem);
+  --step-4: clamp(2.5rem, 1.8rem + 3.5vw, 4.25rem);
+  --leading: 1.7;
+
+  /* Space and layout */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-s: 0.75rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --content-width: 72rem;
+  --prose-width: 42rem;
+  --radius: 0.5rem;
+  --radius-l: 0.875rem;
+  --header-height: 4rem;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration: 220ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1520;
+    --surface: #112130;
+    --surface-2: #162a3c;
+    --text: #e3ecf2;
+    --text-muted: #a3b6c5; /* 8:1 on --bg */
+    --border: #22384b;
+    --link: #6cc4e8; /* 8.9:1 on --bg */
+    --link-hover: #a5dcf2;
+    --focus: #7fd0f2;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.3);
+    --shadow-hover: 0 2px 4px rgb(0 0 0 / 0.4), 0 16px 40px rgb(0 0 0 / 0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* --- Base ------------------------------------------------------------------ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-height) + var(--space-m));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: var(--leading);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.005em;
+  margin: 0 0 var(--space-s);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--step-4);
+}
+h2 {
+  font-size: var(--step-3);
+}
+h3 {
+  font-size: var(--step-2);
+}
+h4 {
+  font-size: var(--step-1);
+}
+
+p {
+  margin: 0 0 var(--space-m);
+  text-wrap: pretty;
+}
+
+img,
+picture,
+video,
+iframe {
+  max-width: 100%;
+  display: block;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color var(--duration) var(--ease);
+}
+
+a:hover {
+  color: var(--link-hover);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--brand) 30%, transparent);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: var(--space-xl) 0;
+}
+
+/* --- Utilities ------------------------------------------------------------- */
+
+.container {
+  width: min(100% - 2 * var(--gutter), var(--content-width));
+  margin-inline: auto;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0 0 var(--space-xs);
+}
+
+.lede {
+  font-size: var(--step-1);
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.section {
+  padding-block: var(--space-2xl);
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-l);
+  margin-bottom: var(--space-l);
+}
+
+.section-header h2 {
+  margin: 0;
+}
+
+.more-link {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* --- Prose (Markdown bodies) ----------------------------------------------- */
+
+.prose {
+  max-width: var(--prose-width);
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose h2,
+.prose h3,
+.prose h4 {
+  margin-top: var(--space-xl);
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.25em;
+  margin: 0 0 var(--space-m);
+}
+
+.prose li + li {
+  margin-top: var(--space-2xs);
+}
+
+.prose img {
+  border-radius: var(--radius);
+  margin-block: var(--space-l);
+}
+
+.prose blockquote {
+  margin: var(--space-l) 0;
+  padding: var(--space-xs) var(--space-l);
+  border-left: 3px solid var(--brand);
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: var(--space-m);
+}
+
+.prose th,
+.prose td {
+  padding: var(--space-xs);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+/* Legacy YouTube/SoundCloud embeds, rewritten by src/lib/embeds.ts */
+.prose .embed {
+  margin-block: var(--space-l);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.prose .embed iframe {
+  width: 100%;
+  border: 0;
+}
+
+.prose .embed--video iframe {
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+
+.prose .embed:not(.embed--audio):not(.embed--video) iframe {
+  min-height: 20rem;
+}

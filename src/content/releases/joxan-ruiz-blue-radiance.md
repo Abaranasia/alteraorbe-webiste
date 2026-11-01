@@ -3,8 +3,8 @@ title: "Blue Radiance"
 catalogNumber: "AOREP005"
 series: "AOREP"
 artists:
-  - "Joxan Ruiz"
-date: "2019-08-17"
+  - "Joxan Ruíz"
+year: 2013
 cover: "../../assets/releases/2019/08/BLUE_RADIANCE.jpg"
 tracks:
   - number: 1
@@ -16,7 +16,7 @@ tags:
   - "ambient"
   - "electronic"
   - "flute"
-  - "Joxan Ruiz"
+  - "Joxan Ruíz"
   - "mini-album"
   - "tribal ambient"
   - "Woomh"

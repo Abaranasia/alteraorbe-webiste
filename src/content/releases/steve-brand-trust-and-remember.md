@@ -4,7 +4,7 @@ catalogNumber: "AOREP006"
 series: "AOREP"
 artists:
   - "Steve Brand"
-date: "2019-08-17"
+year: 2013
 cover: "../../assets/releases/2019/08/Trust-and-remember.jpg"
 tracks:
   - number: 1

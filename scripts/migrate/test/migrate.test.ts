@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { migrate, type MigrationResult } from '../lib/migrate.ts';
+import { parseOverrides, type Overrides } from '../lib/overrides.ts';
 
 const sql = readFileSync(new URL('./fixtures/mini-dump.sql', import.meta.url), 'utf8');
 
@@ -17,7 +18,15 @@ const archiveFiles = new Set([
 ]);
 const lookupFile = (p: string): string | undefined => (archiveFiles.has(p) ? p : undefined);
 
-const run = (): MigrationResult => migrate({ sql, prefix: 'tp_', lookupFile });
+const overrides: Overrides = parseOverrides({
+  artistNameAliases: { 'Joxan Ruiz': 'Joxan Ruíz' },
+  releases: {
+    AOR0001: { bandcampUrl: 'https://landru.bandcamp.com/album/exobiology-remastered', note: 'test' },
+    AOR0999: { year: 2001 },
+  },
+});
+const run = (extra: Partial<Overrides> = {}): MigrationResult =>
+  migrate({ sql, prefix: 'tp_', lookupFile, overrides: { ...overrides, ...extra } });
 const result = run();
 const file = (path: string): string => {
   const found = result.files.find((f) => f.path === path);
@@ -31,22 +40,24 @@ test('release: frontmatter fields and clean body', () => {
   assert.match(md, /^catalogNumber: "AOR0001"$/m);
   assert.match(md, /^series: "AOR"$/m);
   assert.match(md, /^artists:\n {2}- "Landru"$/m);
-  assert.match(md, /^date: "2019-08-16"$/m);
+  assert.match(md, /^year: 2007$/m);
+  assert.doesNotMatch(md, /^date:/m);
   assert.match(md, /^cover: "\.\.\/\.\.\/assets\/releases\/2019\/08\/Exobiology\.jpg"$/m);
   assert.match(md, / {2}- number: 1\n {4}title: "Change of Attitude"\n {4}duration: "04:48"/);
   assert.match(md, /^totalTime: "09:05"$/m);
-  assert.match(md, /^bandcampUrl: "https:\/\/landru\.bandcamp\.com\/album\/exobiology"$/m);
+  assert.match(md, /^bandcampUrl: "https:\/\/landru\.bandcamp\.com\/album\/exobiology-remastered"$/m);
   assert.match(md, /^tags:\n {2}- "ambient"\n {2}- "dark ambient"$/m);
   assert.match(md, /^legacyUrl: "\/2019\/08\/16\/landru-exobiology-aor0001\/"$/m);
   const body = md.split('---\n')[2];
-  assert.equal(body.trim(), 'Exobiology is the first work by Landru.');
+  assert.equal(body.trim(), 'Exobiology is the first work by Landru, released in 2007.');
 });
 
-test('release anomalies are reported (no bandcamp, missing cover)', () => {
+test('release anomalies are reported (missing tracklist and cover), a missing Bandcamp link is not', () => {
   const anomaly = result.report.releaseAnomalies.find((a) => a.slug === 'joxan-ruiz-blue-radiance');
   assert.ok(anomaly);
   assert.ok(anomaly.issues.some((i) => /tracklist/i.test(i)));
-  assert.ok(anomaly.issues.some((i) => /bandcamp/i.test(i)));
+  assert.ok(!anomaly.issues.some((i) => /bandcamp/i.test(i)));
+  assert.doesNotMatch(file('src/content/releases/joxan-ruiz-blue-radiance.md'), /bandcampUrl/);
   assert.ok(result.report.unresolvedImages.some((u) => u.src.endsWith('Missing.jpg')));
 });
 
@@ -55,7 +66,7 @@ test('artist: photo resolved from -WxH variant, links extracted', () => {
   assert.match(md, /^name: "Landru"$/m);
   assert.match(md, /^photo: "\.\.\/\.\.\/assets\/artists\/2019\/07\/landru\.jpg"$/m);
   assert.match(md, /^links:\n {2}- label: "Landru on Bandcamp"\n {4}url: "https:\/\/landru\.bandcamp\.com\/"$/m);
-  assert.ok(md.trim().endsWith('Landru is an audiovisual concept.'));
+  assert.ok(md.includes('Landru is an audiovisual concept.'));
 });
 
 test('news: classic content, local images, rewritten internal links, kept iframes', () => {
@@ -167,4 +178,89 @@ test('counts per collection', () => {
 
 test('output is deterministic', () => {
   assert.deepEqual(run(), result);
+});
+
+test('overrides win over extracted values and are reported', () => {
+  assert.deepEqual(result.report.overridesApplied, [
+    {
+      catalogNumber: 'AOR0001',
+      field: 'bandcampUrl',
+      from: 'https://landru.bandcamp.com/album/exobiology',
+      to: 'https://landru.bandcamp.com/album/exobiology-remastered',
+    },
+  ]);
+  assert.deepEqual(result.report.unknownOverrides, ['AOR0999']);
+});
+
+test('year override replaces a missing year', () => {
+  const withYear = run({ releases: { AOREP005: { year: 2013 } } });
+  const md = withYear.files.find((f) => f.path === 'src/content/releases/joxan-ruiz-blue-radiance.md')?.content ?? '';
+  assert.match(md, /^year: 2013$/m);
+  const row = withYear.report.releaseYears.find((y) => y.catalogNumber === 'AOREP005');
+  assert.deepEqual(row, { catalogNumber: 'AOREP005', slug: 'joxan-ruiz-blue-radiance', year: 2013, source: 'override' });
+});
+
+test('release years: found sentence or MISSING (recording years are not release years)', () => {
+  assert.deepEqual(result.report.releaseYears, [
+    {
+      catalogNumber: 'AOR0001',
+      slug: 'landru-exobiology',
+      year: 2007,
+      source: 'text',
+      sentence: 'Exobiology is the first work by Landru, released in 2007.',
+    },
+    { catalogNumber: 'AOREP005', slug: 'joxan-ruiz-blue-radiance', year: null, source: 'missing' },
+  ]);
+  assert.match(file('src/content/releases/joxan-ruiz-blue-radiance.md'), /^year: null$/m);
+});
+
+test('year suggestions for missing years come from artist bios and linking news (not applied)', () => {
+  assert.deepEqual(result.report.yearSuggestions, [
+    {
+      catalogNumber: 'AOREP005',
+      slug: 'joxan-ruiz-blue-radiance',
+      hints: [
+        { year: 2013, source: 'artist bio "Landru": Blue Radiance (Woomh EP - AOREP005, 2013)' },
+        { year: 2012, source: 'news "New releases" (2012-04-27) links to this release' },
+      ],
+    },
+  ]);
+});
+
+test('artist name aliases apply to release artists and tags', () => {
+  const md = file('src/content/releases/joxan-ruiz-blue-radiance.md');
+  assert.match(md, /^artists:\n {2}- "Joxan Ruíz"$/m);
+  assert.match(md, /^tags:\n {2}- "Joxan Ruíz"$/m);
+  assert.match(file('src/content/news/new-releases.md'), /- "Joxan Ruíz"/);
+  assert.doesNotMatch(file('src/content/news/new-releases.md'), /"Joxan Ruiz"/);
+});
+
+test('release artists without an artist file are listed', () => {
+  assert.deepEqual(result.report.unmatchedArtists, [{ name: 'Joxan Ruíz', releases: ['AOREP005'] }]);
+});
+
+test('download links are restored as root-relative public files and the button heading is demoted', () => {
+  const md = file('src/content/releases/joxan-ruiz-blue-radiance.md');
+  assert.ok(md.includes('[Download Blue Radiance](/download/Blue%20Radiance.zip)'));
+  assert.ok(!md.includes('####'));
+  assert.deepEqual(result.report.requiredDownloads, [
+    { fileName: 'Blue Radiance.zip', publicPath: 'public/download/Blue Radiance.zip', where: 'releases/joxan-ruiz-blue-radiance' },
+  ]);
+  assert.ok(!result.report.unresolvedLinks.some((l) => l.href.includes('download')));
+});
+
+test('social.json lists the published Social nav menu items in menu order', () => {
+  const social = JSON.parse(file('src/data/social.json'));
+  assert.deepEqual(social, [
+    { label: 'Facebook', url: 'http://www.facebook.com/AlteraOrbe' },
+    { label: 'Twitter', url: 'https://twitter.com/AlteraOrbe' },
+    // Items pointing at migrated content resolve to the new route; an empty label falls back to the target title.
+    { label: 'Landru', url: '/artists/landru/' },
+  ]);
+});
+
+test('social menu items pointing at content that was not migrated are skipped and reported', () => {
+  assert.deepEqual(result.report.skippedMenuItems, [
+    { id: 72, label: 'Política de cookies', reason: 'target #42 was not migrated' },
+  ]);
 });

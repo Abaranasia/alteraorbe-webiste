@@ -4,7 +4,7 @@ catalogNumber: "AOREP103"
 series: "AOREP"
 artists:
   - "Ran Kirlian"
-date: "2019-08-20"
+year: 2019
 cover: "../../assets/releases/2019/08/many-futures-iii.jpg"
 tracks:
   - number: 1

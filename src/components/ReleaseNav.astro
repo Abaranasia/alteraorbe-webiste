@@ -1,0 +1,100 @@
+---
+import { Image } from 'astro:assets';
+import type { Release } from '../lib/content';
+import { joinArtists } from '../lib/artists';
+
+interface Props {
+  prev?: Release;
+  next?: Release;
+}
+
+const { prev, next } = Astro.props;
+const items = [
+  { release: prev, direction: 'Previous', rel: 'prev' },
+  { release: next, direction: 'Next', rel: 'next' },
+];
+---
+
+<nav class="release-nav" aria-label="Catalog navigation">
+  {
+    items.map(({ release, direction, rel }) =>
+      release ? (
+        <a class={`item ${rel}`} href={`/releases/${release.id}/`} rel={rel}>
+          <Image src={release.data.cover} alt="" width={96} height={96} widths={[96, 192]} sizes="4rem" />
+          <span class="text">
+            <span class="direction">
+              {direction} · {release.data.catalogNumber}
+            </span>
+            <span class="title">{release.data.title}</span>
+            <span class="artists">{joinArtists(release.data.artists)}</span>
+          </span>
+        </a>
+      ) : (
+        <span class="item empty" />
+      ),
+    )
+  }
+</nav>
+
+<style>
+  .release-nav {
+    display: grid;
+    gap: var(--space-m);
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--border);
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-m);
+    padding: var(--space-s);
+    border-radius: var(--radius-l);
+    color: inherit;
+    text-decoration: none;
+    transition: background-color var(--duration) var(--ease);
+  }
+
+  .item:hover {
+    background: var(--surface-2);
+  }
+
+  .item img {
+    width: 4rem;
+    height: 4rem;
+    border-radius: var(--radius);
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.35;
+  }
+
+  .direction,
+  .artists {
+    font-size: var(--step--1);
+    color: var(--text-muted);
+  }
+
+  .title {
+    font-weight: 600;
+  }
+
+  .item:hover .title {
+    color: var(--link);
+  }
+
+  @media (min-width: 48rem) {
+    .release-nav {
+      grid-template-columns: 1fr 1fr;
+    }
+    .next {
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+  }
+</style>

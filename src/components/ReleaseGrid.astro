@@ -1,0 +1,41 @@
+---
+import type { Release } from '../lib/content';
+import ReleaseCard from './ReleaseCard.astro';
+
+interface Props {
+  releases: Release[];
+  /** Number of leading cards loaded eagerly (above the fold). */
+  eager?: number;
+  headingLevel?: 'h2' | 'h3';
+  label?: string;
+}
+
+const { releases, eager = 0, headingLevel, label } = Astro.props;
+---
+
+<ul class="grid" aria-label={label}>
+  {
+    releases.map((release, i) => (
+      <li>
+        <ReleaseCard release={release} eager={i < eager} headingLevel={headingLevel} />
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr));
+    gap: var(--space-xl) var(--space-l);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 48rem) {
+    .grid {
+      grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    }
+  }
+</style>

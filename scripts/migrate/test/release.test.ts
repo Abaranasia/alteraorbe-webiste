@@ -5,6 +5,7 @@ import {
   extractTracklist,
   extractBandcamp,
   extractCover,
+  demoteLinkedHeadings,
 } from '../lib/release.ts';
 
 // --- parseReleaseTitle -------------------------------------------------------
@@ -210,6 +211,15 @@ test('extractBandcamp: non-Bandcamp headings are left untouched', () => {
   const result = extractBandcamp(html, 'X');
   assert.equal(result.url, undefined);
   assert.equal(result.html, html);
+});
+
+// --- demoteLinkedHeadings ----------------------------------------------------
+
+test('demoteLinkedHeadings: button-style "linked" headings become plain paragraphs', () => {
+  assert.equal(
+    demoteLinkedHeadings('<h3>Real heading</h3><h4 class="linked"><a href="/download/x.zip">Download X</a></h4>'),
+    '<h3>Real heading</h3><p><a href="/download/x.zip">Download X</a></p>',
+  );
 });
 
 // --- extractCover ------------------------------------------------------------

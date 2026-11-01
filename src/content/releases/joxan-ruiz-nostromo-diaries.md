@@ -3,8 +3,8 @@ title: "Nostromo Diaries"
 catalogNumber: "AOREP002"
 series: "AOREP"
 artists:
-  - "Joxan Ruiz"
-date: "2019-08-17"
+  - "Joxan Ruíz"
+year: 2012
 cover: "../../assets/releases/2019/08/NOSTROMO_DIARIES.jpg"
 tracks:
   - number: 1
@@ -22,7 +22,7 @@ tags:
   - "ambient"
   - "electronic"
   - "flute"
-  - "Joxan Ruiz"
+  - "Joxan Ruíz"
   - "mini-album"
   - "tribal ambient"
   - "Woomh"

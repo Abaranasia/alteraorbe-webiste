@@ -4,7 +4,7 @@ catalogNumber: "AORS001"
 series: "AORS"
 artists:
   - "Various Artists"
-date: "2019-08-16"
+year: 2012
 cover: "../../assets/releases/2019/08/Synergy_1.jpg"
 tracks:
   - number: 1
@@ -46,7 +46,7 @@ tags:
   - "dark ambient"
   - "electronic"
   - "Isidro Castro"
-  - "Joxan Ruiz"
+  - "Joxan Ruíz"
   - "Landru"
   - "Max Corbacho"
   - "Mindglide"
@@ -65,4 +65,4 @@ Cover artwork and fractal images by Landru, 2012
 
 All music composed, recorded and performed by their authors & published by AlteraOrbe
 
-#### Download Synergy 1
+[Download Synergy 1](/download/Altera%20Orbe%20-%20Synergy%201.zip)

@@ -4,7 +4,7 @@ catalogNumber: "AOREP011"
 series: "AOREP"
 artists:
   - "Ran Kirlian"
-date: "2019-08-18"
+year: 2017
 cover: "../../assets/releases/2019/08/Ixtab.jpg"
 tracks:
   - number: 1

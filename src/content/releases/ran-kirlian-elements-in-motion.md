@@ -4,7 +4,7 @@ catalogNumber: "AOR0022"
 series: "AOR"
 artists:
   - "Ran Kirlian"
-date: "2019-08-17"
+year: null
 cover: "../../assets/releases/2019/08/Elements-in-motion.jpg"
 tracks:
   - number: 1

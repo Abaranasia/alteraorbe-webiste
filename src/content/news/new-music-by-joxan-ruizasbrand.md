@@ -5,7 +5,7 @@ tags:
   - "acoustic"
   - "album"
   - "electronic"
-  - "Joxan Ruiz"
+  - "Joxan Ruíz"
   - "Relaxed Machinery"
   - "Steve Brand"
 cover: "../../assets/news/2013/06/SPACE_BETWEEN____51cd77036e7f5.jpg"

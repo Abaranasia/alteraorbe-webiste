@@ -1,0 +1,78 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ReleaseGrid from '../../components/ReleaseGrid.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import { getNews, getReleases, type NewsPost, type Release } from '../../lib/content';
+import { collectTags, hasTag } from '../../lib/tags';
+
+export const getStaticPaths = (async () => {
+  const releases = await getReleases();
+  const news = await getNews();
+  return collectTags([...releases, ...news]).map((tag) => ({
+    params: { tag: tag.slug },
+    props: {
+      label: tag.label,
+      releases: releases.filter((r) => hasTag(r, tag.slug)),
+      news: news.filter((n) => hasTag(n, tag.slug)),
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  label: string;
+  releases: Release[];
+  news: NewsPost[];
+}
+
+const { label, releases, news } = Astro.props;
+const summary = [
+  releases.length && `${releases.length} ${releases.length === 1 ? 'release' : 'releases'}`,
+  news.length && `${news.length} news ${news.length === 1 ? 'post' : 'posts'}`,
+]
+  .filter(Boolean)
+  .join(' and ');
+---
+
+<BaseLayout title={`Tagged “${label}”`} description={`Altera Orbe releases and news tagged “${label}”: ${summary}.`}>
+  <PageHeader title={label} eyebrow="Tag">
+    <p class="lede">{summary}. <a href="/tags/">All tags</a></p>
+  </PageHeader>
+
+  {
+    releases.length > 0 && (
+      <section class="container section" aria-labelledby="tag-releases">
+        <h2 id="tag-releases">Releases</h2>
+        <ReleaseGrid releases={releases} />
+      </section>
+    )
+  }
+
+  {
+    news.length > 0 && (
+      <section class="container section" aria-labelledby="tag-news">
+        <h2 id="tag-news">News</h2>
+        <div class="news">
+          {news.map((post) => <NewsCard post={post} headingLevel="h3" />)}
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .section {
+    padding-top: 0;
+  }
+
+  h2 {
+    margin-bottom: var(--space-l);
+  }
+
+  .news {
+    display: grid;
+    gap: var(--space-l);
+    max-width: 52rem;
+  }
+</style>

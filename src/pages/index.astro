@@ -1,0 +1,67 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ReleaseGrid from '../components/ReleaseGrid.astro';
+import NewsCard from '../components/NewsCard.astro';
+import { getNews, getReleases } from '../lib/content';
+import { latestReleases } from '../lib/catalog';
+import { HOME_NEWS, HOME_RELEASES } from '../data/site';
+
+const home = await getEntry('pages', 'home');
+if (!home) throw new Error('Missing src/content/pages/home.md');
+const { Content } = await render(home);
+
+const releases = latestReleases(await getReleases(), HOME_RELEASES);
+const news = (await getNews()).slice(0, HOME_NEWS);
+---
+
+<BaseLayout>
+  <Hero />
+
+  <section class="container section intro" aria-label="About the label">
+    <div class="prose lede-prose">
+      <Content />
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="latest-releases">
+    <div class="section-header">
+      <h2 id="latest-releases">Latest releases</h2>
+      <a class="more-link" href="/catalog/">Full catalog →</a>
+    </div>
+    <ReleaseGrid releases={releases} />
+  </section>
+
+  <section class="container section" aria-labelledby="latest-news">
+    <div class="section-header">
+      <h2 id="latest-news">News</h2>
+      <a class="more-link" href="/news/">All news →</a>
+    </div>
+    <div class="news">
+      {news.map((post) => <NewsCard post={post} headingLevel="h3" />)}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .intro {
+    padding-bottom: 0;
+  }
+
+  .lede-prose {
+    font-size: var(--step-1);
+    line-height: 1.6;
+  }
+
+  .lede-prose :global(p:first-child) {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1.35;
+  }
+
+  .news {
+    display: grid;
+    gap: var(--space-l);
+  }
+</style>

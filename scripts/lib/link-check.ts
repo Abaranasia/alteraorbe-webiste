@@ -1,0 +1,60 @@
+/** Pure helpers for scripts/check-links.ts: find references in built HTML and map them to dist/ files. */
+
+export type Resolved =
+  | { kind: 'internal'; file: string; fragment: string }
+  | { kind: 'external' }
+  | { kind: 'skip' };
+
+const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", '#39': "'" };
+
+function decodeEntities(value: string): string {
+  return value.replace(/&(amp|lt|gt|quot|apos|#39);/g, (_, name: string) => ENTITIES[name]);
+}
+
+const ATTR = /\s(href|src|srcset|content)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi;
+
+/** Every URL referenced by href, src, srcset (each candidate) and absolute-URL `content` (og:image, og:url). */
+export function extractRefs(html: string): string[] {
+  const refs: string[] = [];
+  for (const m of html.matchAll(ATTR)) {
+    const attr = m[1].toLowerCase();
+    const value = decodeEntities(m[2] ?? m[3] ?? '').trim();
+    if (!value) continue;
+    if (attr === 'srcset') {
+      for (const candidate of value.split(',')) {
+        const url = candidate.trim().split(/\s+/)[0];
+        if (url) refs.push(url);
+      }
+    } else if (attr === 'content') {
+      if (/^https?:\/\//.test(value)) refs.push(value);
+    } else {
+      refs.push(value);
+    }
+  }
+  return refs;
+}
+
+/**
+ * Maps a reference found on `pagePath` (e.g. "/news/x/") to the dist/ file that must exist.
+ * Directory URLs map to their index.html; there is no fallback for missing trailing slashes.
+ */
+export function resolveRef(ref: string, pagePath: string, site: string): Resolved {
+  if (/^(mailto|tel|javascript|data|blob):/i.test(ref)) return { kind: 'skip' };
+  const origin = new URL(site).origin;
+  let url: URL;
+  try {
+    url = new URL(ref, new URL(pagePath, origin));
+  } catch {
+    return { kind: 'internal', file: ref, fragment: '' }; // unparsable: reported as missing
+  }
+  if (url.origin !== origin) return { kind: 'external' };
+  let path = decodeURIComponent(url.pathname);
+  if (path.endsWith('/')) path += 'index.html';
+  return { kind: 'internal', file: path.replace(/^\/+/, ''), fragment: decodeURIComponent(url.hash.slice(1)) };
+}
+
+export function collectIds(html: string): Set<string> {
+  const ids = new Set<string>();
+  for (const m of html.matchAll(/\s(?:id|name)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) ids.add(m[1] ?? m[2]);
+  return ids;
+}
