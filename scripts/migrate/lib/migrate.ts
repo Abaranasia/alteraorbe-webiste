@@ -16,7 +16,7 @@ import {
   parseReleaseTitle,
   type Track,
 } from './release.ts';
-import { EMPTY_OVERRIDES, aliasNames, type Overrides } from './overrides.ts';
+import { EMPTY_OVERRIDES, aliasNames, applyTextReplacements, type Overrides } from './overrides.ts';
 import { extractReleaseYear, sentencesOf, yearsInListItem, type YearResult } from './years.ts';
 import { extractArtistLinks } from './artist.ts';
 import { assetPathFor, relativeRef, resolveImage, urlToArchivePath } from './images.ts';
@@ -241,6 +241,7 @@ export function migrate(options: MigrateOptions): MigrationResult {
     ).sort(byText);
     let data: Frontmatter;
     let bodyHtml: string;
+    let catalogNumber: string | undefined;
 
     if (entry.kind === 'release') {
       const result = buildRelease(entry, html, tags, site, overrides, linkPolicy, report, (src) =>
@@ -249,6 +250,7 @@ export function migrate(options: MigrateOptions): MigrationResult {
       data = result.data;
       bodyHtml = result.bodyHtml;
       if (result.info) releaseInfos.push(result.info);
+      catalogNumber = result.info?.catalogNumber;
       if (result.issues.length) {
         report.releaseAnomalies.push({ slug: entry.slug, title: entry.post.title, issues: result.issues });
       }
@@ -284,7 +286,14 @@ export function migrate(options: MigrateOptions): MigrationResult {
       bodyHtml = html;
     }
 
-    const body = renderBody(bodyHtml, entry.collection, mdPath, where);
+    let body = renderBody(bodyHtml, entry.collection, mdPath, where);
+    const textReplacements = catalogNumber ? overrides.releases[catalogNumber]?.textReplacements : undefined;
+    if (catalogNumber && textReplacements) {
+      body = applyTextReplacements(body, textReplacements, `${catalogNumber} (${where})`);
+      for (const { find, replace } of textReplacements) {
+        report.overridesApplied.push({ catalogNumber, field: 'textReplacements', from: find, to: replace });
+      }
+    }
     if (entry.kind === 'page' && body === '') report.notes.push(`Page "${where}" has no body content after cleanup.`);
     files.push({ path: mdPath, content: toMarkdownFile(data, body) });
     report.counts[entry.collection] += 1;

@@ -34,6 +34,23 @@ test('parseOverrides: rejects badly typed values and catalog numbers', () => {
   assert.throws(() => parseOverrides({ artistNameAliases: { A: 1 } }), /artistNameAliases/);
 });
 
+test('parseOverrides: reads per-release textReplacements', () => {
+  const overrides = parseOverrides({
+    releases: { AORS001: { textReplacements: [{ find: 'old text', replace: 'new text' }] } },
+  });
+  assert.deepEqual(overrides.releases.AORS001, { textReplacements: [{ find: 'old text', replace: 'new text' }] });
+});
+
+test('parseOverrides: rejects malformed textReplacements', () => {
+  const bad = (value: unknown): (() => unknown) => () => parseOverrides({ releases: { AORS001: { textReplacements: value } } });
+  assert.throws(bad({ find: 'a', replace: 'b' }), /textReplacements must be an array/);
+  assert.throws(bad(['a']), /textReplacements\[0\]/);
+  assert.throws(bad([{ find: '', replace: 'b' }]), /textReplacements\[0\]\.find/);
+  assert.throws(bad([{ find: 'a', replace: '' }]), /textReplacements\[0\]\.replace/);
+  assert.throws(bad([{ find: 'a' }]), /textReplacements\[0\]\.replace/);
+  assert.throws(bad([{ find: 'a', replace: 'b', note: 'x' }]), /textReplacements\[0\]\.note is not a known field/);
+});
+
 test('parseOverrides: reads linkReplacements and deadLinks (plain URLs or { url, note })', () => {
   const overrides = parseOverrides({
     linkReplacements: {

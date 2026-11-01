@@ -7,6 +7,7 @@
     "  year: 4-digit number, or null to force 'unknown'.",
     "  bandcampUrl: https Bandcamp album URL, or null to force 'no link'.",
     "  note: free text explaining the correction (not written to the site).",
+    "  textReplacements: [{ \"find\": ..., \"replace\": ... }] literal replacements in the Markdown body (both non-empty). Each find must occur exactly once or the migration fails.",
     "linkReplacements: old external URL -> new URL, applied everywhere (post bodies, embeds, artist links, bandcampUrl, links.json, social.json).",
     "  Use it for redirects (final URL) and for sites that moved but kept the same resource. Targets must not be replaced again or listed as dead.",
     "deadLinks: external URLs to unlink everywhere: body anchors keep their text, iframes are dropped, artist links / links.json / social.json entries and bandcampUrl are removed.",
@@ -89,7 +90,13 @@
     },
     "AORS001": {
       "bandcampUrl": "https://alteraorbe.bandcamp.com/album/synergy-1-an-altera-orbe-compilation",
-      "note": "The WP post offered a free zip from /download/, which is not carried over; the compilation is on the label's Bandcamp instead."
+      "note": "The WP post offered a free zip from /download/, which is not carried over; the compilation is on the label's Bandcamp instead.",
+      "textReplacements": [
+        {
+          "find": "offered as a free download in FLAC and mp3 format. You can find the link at the end of this page.",
+          "replace": "originally offered as a free download in FLAC and mp3 format. It is now available on Bandcamp."
+        }
+      ]
     },
     "AOREP103": {
       "year": 2019,

@@ -192,6 +192,24 @@ test('overrides win over extracted values and are reported', () => {
   assert.deepEqual(result.report.unknownOverrides, ['AOR0999']);
 });
 
+test('textReplacements rewrite the release body and are reported', () => {
+  const replaced = run({
+    releases: { AOR0001: { textReplacements: [{ find: 'the first work', replace: 'the debut album' }] } },
+  });
+  const md = replaced.files.find((f) => f.path === 'src/content/releases/landru-exobiology.md')?.content ?? '';
+  assert.equal(md.split('---\n')[2].trim(), 'Exobiology is the debut album by Landru, released in 2007.');
+  assert.deepEqual(replaced.report.overridesApplied, [
+    { catalogNumber: 'AOR0001', field: 'textReplacements', from: 'the first work', to: 'the debut album' },
+  ]);
+});
+
+test('textReplacements fail the migration unless the text occurs exactly once', () => {
+  const withFind = (find: string): (() => unknown) => () =>
+    run({ releases: { AOR0001: { textReplacements: [{ find, replace: 'x' }] } } });
+  assert.throws(withFind('not in the body'), /AOR0001.*textReplacements.*found 0 times/);
+  assert.throws(withFind('o'), /AOR0001.*textReplacements.*found 4 times/);
+});
+
 test('year override replaces a missing year', () => {
   const withYear = run({ releases: { AOREP005: { year: 2013 } } });
   const md = withYear.files.find((f) => f.path === 'src/content/releases/joxan-ruiz-blue-radiance.md')?.content ?? '';

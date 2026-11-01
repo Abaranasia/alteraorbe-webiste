@@ -150,6 +150,7 @@ mastering and reissue years are never used. Set missing years in `scripts/migrat
 - AOREP101 year: none → 2018
 - AOREP103 year: none → 2019
 - AORS001 bandcampUrl: none → https://alteraorbe.bandcamp.com/album/synergy-1-an-altera-orbe-compilation
+- AORS001 textReplacements: offered as a free download in FLAC and mp3 format. You can find the link at the end of this page. → originally offered as a free download in FLAC and mp3 format. It is now available on Bandcamp.
 
 ## Release artists without an artist file
 

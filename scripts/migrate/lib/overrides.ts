@@ -11,7 +11,11 @@ export type ReleaseOverride = {
   year?: number | null;
   /** Free text explaining the correction; not written to the output. */
   note?: string;
+  /** Literal replacements in the Markdown body; each `find` must occur exactly once. */
+  textReplacements?: TextReplacement[];
 };
+
+export type TextReplacement = { find: string; replace: string };
 
 export type Overrides = {
   /** Spelling variant -> canonical artist name (must match the artist file `name`). */
@@ -29,7 +33,8 @@ export const EMPTY_OVERRIDES: Overrides = { artistNameAliases: {}, releases: {},
 const HTTP_URL = /^https?:\/\/[^/\s]+/i;
 const DEAD_LINK_FIELDS = new Set(['url', 'note']);
 
-const RELEASE_FIELDS = new Set(['bandcampUrl', 'year', 'note']);
+const RELEASE_FIELDS = new Set(['bandcampUrl', 'year', 'note', 'textReplacements']);
+const TEXT_REPLACEMENT_FIELDS = new Set(['find', 'replace']);
 const CATALOG_NUMBER = /^AOR(?:EP|S)?\d+$/;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -73,6 +78,8 @@ export function parseOverrides(raw: unknown): Overrides {
         const ok = fieldValue === null || (typeof fieldValue === 'string' && /^https:\/\/[^/]+\.bandcamp\.com\//.test(fieldValue));
         if (!ok) throw new Error(`overrides: releases.${catalogNumber}.bandcampUrl must be an https Bandcamp URL or null`);
         entry.bandcampUrl = fieldValue as string | null;
+      } else if (field === 'textReplacements') {
+        entry.textReplacements = parseTextReplacements(fieldValue, `releases.${catalogNumber}.textReplacements`, isDoc);
       } else {
         if (typeof fieldValue !== 'string') throw new Error(`overrides: releases.${catalogNumber}.note must be a string`);
         entry.note = fieldValue;
@@ -82,6 +89,30 @@ export function parseOverrides(raw: unknown): Overrides {
   }
   const { linkReplacements, deadLinks } = parseLinkOverrides(raw, isDoc);
   return { artistNameAliases, releases, linkReplacements, deadLinks };
+}
+
+function parseTextReplacements(value: unknown, path: string, isDoc: (key: string) => boolean): TextReplacement[] {
+  if (!Array.isArray(value)) throw new Error(`overrides: ${path} must be an array of { "find": ..., "replace": ... }`);
+  return value.map((item: unknown, index) => {
+    if (!isRecord(item)) throw new Error(`overrides: ${path}[${index}] must be an object with "find" and "replace"`);
+    const unknown = Object.keys(item).filter((k) => !isDoc(k) && !TEXT_REPLACEMENT_FIELDS.has(k));
+    if (unknown.length) throw new Error(`overrides: ${path}[${index}].${unknown[0]} is not a known field (find, replace)`);
+    for (const key of ['find', 'replace'] as const) {
+      if (typeof item[key] !== 'string' || !item[key]) throw new Error(`overrides: ${path}[${index}].${key} must be a non-empty string`);
+    }
+    return { find: item.find as string, replace: item.replace as string };
+  });
+}
+
+/** Applies literal replacements; throws unless each `find` occurs exactly once (avoids silent no-ops). */
+export function applyTextReplacements(text: string, replacements: TextReplacement[], where: string): string {
+  return replacements.reduce((current, { find, replace }) => {
+    const count = current.split(find).length - 1;
+    if (count !== 1) {
+      throw new Error(`${where} textReplacements: "${find}" must occur exactly once in the body, found ${count} times`);
+    }
+    return current.replace(find, () => replace);
+  }, text);
 }
 
 function parseLinkOverrides(
