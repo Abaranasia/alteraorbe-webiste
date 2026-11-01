@@ -8,7 +8,7 @@ tags:
   - "dark ambient"
   - "electronic"
   - "Isidro Castro"
-  - "Joxan Ruiz"
+  - "Joxan Ruíz"
   - "Landru"
   - "Max Corbacho"
   - "Mindglide"

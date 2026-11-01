@@ -4,7 +4,7 @@ catalogNumber: "AOR0029"
 series: "AOR"
 artists:
   - "Ran Kirlian"
-date: "2019-08-18"
+year: 2018
 cover: "../../assets/releases/2019/08/the-shape-of-memories.jpg"
 tracks:
   - number: 1

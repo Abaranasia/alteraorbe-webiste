@@ -4,7 +4,7 @@ catalogNumber: "AOR0026"
 series: "AOR"
 artists:
   - "Ran Kirlian"
-date: "2019-08-18"
+year: 2016
 cover: "../../assets/releases/2019/08/ethernautica-i.jpg"
 tracks:
   - number: 1

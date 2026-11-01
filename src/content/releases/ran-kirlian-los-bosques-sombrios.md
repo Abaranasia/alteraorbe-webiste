@@ -4,7 +4,7 @@ catalogNumber: "AOREP008"
 series: "AOREP"
 artists:
   - "Ran Kirlian"
-date: "2019-08-18"
+year: 2015
 cover: "../../assets/releases/2019/08/Los-bosques.jpg"
 tracks:
   - number: 1

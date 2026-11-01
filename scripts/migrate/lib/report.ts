@@ -38,6 +38,44 @@ export function renderReport(report: Report): string {
       report.droppedPages.map((p) => `- #${p.id} \`${p.slug}\` (${p.title}): ${p.reason}; redirected to /`),
     ),
     section('Uncategorized posts', report.uncategorized.map((u) => `- #${u.id} ${u.title}: ${u.decision}`)),
+    [
+      '## Release years',
+      '',
+      'Extracted only from an explicit "released ..." statement in the release post itself; recording,',
+      'mastering and reissue years are never used. Set missing years in `scripts/migrate/overrides.json`.',
+      '',
+      '| Catalog | Year | Source |',
+      '| --- | --- | --- |',
+      ...report.releaseYears.map((r) => {
+        const source =
+          r.source === 'text' ? `text: "${(r.sentence ?? '').replace(/\|/g, '\\|')}"` : r.source === 'override' ? 'override' : '—';
+        return `| ${r.catalogNumber} | ${r.year ?? 'MISSING'} | ${source} |`;
+      }),
+      '',
+    ].join('\n'),
+    section(
+      'Year suggestions (NOT applied)',
+      report.yearSuggestions.flatMap((s) =>
+        s.hints.length
+          ? s.hints.map((h) => `- ${s.catalogNumber} (${s.slug}): ${h.year} — ${h.source}`)
+          : [`- ${s.catalogNumber} (${s.slug}): no hints found`],
+      ),
+    ),
+    section(
+      'Overrides applied',
+      [
+        ...report.overridesApplied.map((o) => `- ${o.catalogNumber} ${o.field}: ${o.from ?? 'none'} → ${o.to ?? 'none'}`),
+        ...report.unknownOverrides.map((c) => `- WARNING: ${c} is in overrides.json but not in the dump`),
+      ],
+    ),
+    section(
+      'Release artists without an artist file',
+      report.unmatchedArtists.map((a) => `- ${a.name}: ${a.releases.join(', ')}`),
+    ),
+    section(
+      'Required download files (place them in public/download/)',
+      report.requiredDownloads.map((d) => `- \`${d.publicPath}\` (${d.where})`),
+    ),
     section(
       'Release anomalies',
       report.releaseAnomalies.map(

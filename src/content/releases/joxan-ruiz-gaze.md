@@ -3,8 +3,8 @@ title: "Gaze"
 catalogNumber: "AOR0011"
 series: "AOR"
 artists:
-  - "Joxan Ruiz"
-date: "2019-08-17"
+  - "Joxan Ruíz"
+year: 2012
 cover: "../../assets/releases/2019/08/GAZE___Joxan_Ruiz.jpg"
 tracks:
   - number: 1
@@ -50,7 +50,7 @@ tags:
   - "ambient"
   - "electronic"
   - "flute"
-  - "Joxan Ruiz"
+  - "Joxan Ruíz"
   - "tribal ambient"
 legacyUrl: "/2019/08/17/joxan-ruiz-gaze-aor0011/"
 ---

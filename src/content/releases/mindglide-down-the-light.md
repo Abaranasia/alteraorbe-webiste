@@ -4,7 +4,7 @@ catalogNumber: "AOR0012"
 series: "AOR"
 artists:
   - "Mindglide"
-date: "2019-08-17"
+year: null
 cover: "../../assets/releases/2019/08/DOWN_THE_LIGHT.jpg"
 tracks:
   - number: 1

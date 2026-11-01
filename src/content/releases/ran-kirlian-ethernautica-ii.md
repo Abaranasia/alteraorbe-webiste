@@ -4,7 +4,7 @@ catalogNumber: "AOR0027"
 series: "AOR"
 artists:
   - "Ran Kirlian"
-date: "2019-08-18"
+year: 2017
 cover: "../../assets/releases/2019/08/ethernautica-ii.jpg"
 tracks:
   - number: 1

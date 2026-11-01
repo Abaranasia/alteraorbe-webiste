@@ -51,8 +51,21 @@ test('classifyHref: category archives map through "category/<slug>" routes', () 
   assert.deepEqual(classifyHref('http://alteraorbe.es/category/other/', withCategory), { kind: 'unresolved' });
 });
 
-test('classifyHref: unknown internal paths are unresolved', () => {
+test('classifyHref: /download/ files become root-relative public downloads', () => {
   assert.deepEqual(classifyHref('http://alteraorbe.es/download/Altera Orbe - Synergy 1.zip', routes), {
+    kind: 'download',
+    fileName: 'Altera Orbe - Synergy 1.zip',
+    to: '/download/Altera%20Orbe%20-%20Synergy%201.zip',
+  });
+  assert.deepEqual(classifyHref('/download/a%20b.zip', routes), {
+    kind: 'download',
+    fileName: 'a b.zip',
+    to: '/download/a%20b.zip',
+  });
+});
+
+test('classifyHref: unknown internal paths are unresolved', () => {
+  assert.deepEqual(classifyHref('http://alteraorbe.es/some/old/path/', routes), {
     kind: 'unresolved',
   });
   assert.deepEqual(classifyHref('http://www.alteraorbe.es/index.php?option=com_content&id=99:nope', routes), {

@@ -4,7 +4,7 @@ catalogNumber: "AOREP010"
 series: "AOREP"
 artists:
   - "Ran Kirlian"
-date: "2019-08-18"
+year: 2017
 cover: "../../assets/releases/2019/08/Nested-Dreams.jpg"
 tracks:
   - number: 1

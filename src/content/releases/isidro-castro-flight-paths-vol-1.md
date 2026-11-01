@@ -4,7 +4,7 @@ catalogNumber: "AOR0014"
 series: "AOR"
 artists:
   - "Isidro Castro"
-date: "2019-08-17"
+year: null
 cover: "../../assets/releases/2019/08/FLIGHTPATH_Vol1.jpg"
 tracks:
   - number: 1

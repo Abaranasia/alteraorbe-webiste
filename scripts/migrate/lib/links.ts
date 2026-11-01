@@ -7,6 +7,8 @@ export type HrefKind =
   | { kind: 'external' }
   | { kind: 'route'; to: string }
   | { kind: 'asset'; path: string }
+  /** A file under the old /download/ folder, to be served from Astro's public/download/. */
+  | { kind: 'download'; fileName: string; to: string }
   | { kind: 'unresolved' };
 
 /**
@@ -27,6 +29,12 @@ export function classifyHref(rawHref: string, routes: Map<string, string>): Href
 
   if (/^(wp-content|images)\//i.test(path)) {
     return { kind: 'asset', path: safeDecode(path) };
+  }
+
+  const download = /^download\/([^/]+)$/i.exec(path);
+  if (download) {
+    const fileName = safeDecode(download[1]);
+    return { kind: 'download', fileName, to: `/download/${encodeURIComponent(fileName)}` };
   }
 
   if (/^index\.php$/i.test(path) || path === '') {

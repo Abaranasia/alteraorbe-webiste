@@ -8,15 +8,17 @@ test('parseCliArgs: --source with derived defaults', () => {
     sql: undefined,
     prefix: '44Fwp_',
     out: '.',
+    overrides: 'scripts/migrate/overrides.json',
   });
 });
 
 test('parseCliArgs: explicit --sql, --prefix and --out', () => {
-  assert.deepEqual(parseCliArgs(['--source=G:/a', '--sql', 'G:/a/d.sql', '--prefix', 'x_', '--out', 'tmp']), {
+  assert.deepEqual(parseCliArgs(['--source=G:/a', '--sql', 'G:/a/d.sql', '--prefix', 'x_', '--out', 'tmp', '--overrides', 'o.json']), {
     source: 'G:/a',
     sql: 'G:/a/d.sql',
     prefix: 'x_',
     out: 'tmp',
+    overrides: 'o.json',
   });
 });
 

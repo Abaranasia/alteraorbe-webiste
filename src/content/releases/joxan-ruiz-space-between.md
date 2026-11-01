@@ -3,8 +3,8 @@ title: "Space Between"
 catalogNumber: "AOR0019"
 series: "AOR"
 artists:
-  - "Joxan Ruiz"
-date: "2019-08-17"
+  - "Joxan Ruíz"
+year: 2013
 cover: "../../assets/releases/2019/08/SPACE_BETWEEN.jpg"
 tracks:
   - number: 1
@@ -35,7 +35,7 @@ tags:
   - "ambient"
   - "electronic"
   - "flute"
-  - "Joxan Ruiz"
+  - "Joxan Ruíz"
   - "tribal ambient"
 legacyUrl: "/2019/08/17/joxan-ruiz-space-between-aor0019/"
 ---

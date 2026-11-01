@@ -18,7 +18,38 @@ const empty: Report = {
   hiddenLinks: 0,
   variantResolutions: [],
   notes: [],
+  releaseYears: [],
+  yearSuggestions: [],
+  overridesApplied: [],
+  unknownOverrides: [],
+  unmatchedArtists: [],
+  requiredDownloads: [],
 };
+
+test('renderReport: year table, suggestions, overrides, unmatched artists and downloads', () => {
+  const md = renderReport({
+    ...empty,
+    releaseYears: [
+      { catalogNumber: 'AOR0001', slug: 'a', year: 2007, source: 'text', sentence: 'A was released in 2007.' },
+      { catalogNumber: 'AOR0002', slug: 'b', year: 2011, source: 'override' },
+      { catalogNumber: 'AOR0003', slug: 'c', year: null, source: 'missing' },
+    ],
+    yearSuggestions: [{ catalogNumber: 'AOR0003', slug: 'c', hints: [{ year: 2012, source: 'news "X" (2012-01-01) links to this release' }] }],
+    overridesApplied: [{ catalogNumber: 'AOREP101', field: 'bandcampUrl', from: 'old', to: 'new' }],
+    unknownOverrides: ['AOR0999'],
+    unmatchedArtists: [{ name: 'Steve Brand', releases: ['AOREP006'] }],
+    requiredDownloads: [{ fileName: 'S 1.zip', publicPath: 'public/download/S 1.zip', where: 'releases/s' }],
+  });
+  assert.match(md, /\| AOR0001 \| 2007 \| text: "A was released in 2007\." \|/);
+  assert.match(md, /\| AOR0002 \| 2011 \| override \|/);
+  assert.match(md, /\| AOR0003 \| MISSING \| — \|/);
+  assert.match(md, /## Year suggestions \(NOT applied\)/);
+  assert.match(md, /- AOR0003 \(c\): 2012 — news "X" \(2012-01-01\) links to this release/);
+  assert.match(md, /- AOREP101 bandcampUrl: old → new/);
+  assert.match(md, /AOR0999/);
+  assert.match(md, /- Steve Brand: AOREP006/);
+  assert.match(md, /- `public\/download\/S 1\.zip` \(releases\/s\)/);
+});
 
 test('renderReport: counts table and empty sections say None', () => {
   const md = renderReport(empty);

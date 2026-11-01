@@ -4,7 +4,7 @@ catalogNumber: "AOR0001"
 series: "AOR"
 artists:
   - "Landru"
-date: "2019-08-16"
+year: 2007
 cover: "../../assets/releases/2019/08/Exobiology.jpg"
 tracks:
   - number: 1

@@ -4,7 +4,7 @@ catalogNumber: "AOR0015"
 series: "AOR"
 artists:
   - "Vauxia Errante"
-date: "2019-08-17"
+year: 2013
 cover: "../../assets/releases/2019/08/Primigenia.jpg"
 tracks:
   - number: 1

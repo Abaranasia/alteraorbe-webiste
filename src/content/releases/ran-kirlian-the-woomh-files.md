@@ -4,7 +4,7 @@ catalogNumber: "AOR0031"
 series: "AOR"
 artists:
   - "Ran Kirlian"
-date: "2019-08-18"
+year: 2019
 cover: "../../assets/releases/2019/08/woomh-files.jpg"
 tracks:
   - number: 1

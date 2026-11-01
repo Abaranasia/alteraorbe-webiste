@@ -4,7 +4,7 @@ catalogNumber: "AOREP009"
 series: "AOREP"
 artists:
   - "Vauxia Errante"
-date: "2019-08-17"
+year: 2014
 cover: "../../assets/releases/2019/08/Cryogenia.jpg"
 tracks:
   - number: 1

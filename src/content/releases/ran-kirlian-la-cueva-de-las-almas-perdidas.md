@@ -4,7 +4,7 @@ catalogNumber: "AOREP014"
 series: "AOREP"
 artists:
   - "Ran Kirlian"
-date: "2019-08-18"
+year: 2019
 cover: "../../assets/releases/2019/08/La-Cueva.jpg"
 tracks:
   - number: 1

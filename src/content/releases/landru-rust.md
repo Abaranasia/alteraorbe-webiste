@@ -4,7 +4,7 @@ catalogNumber: "AOREP004"
 series: "AOREP"
 artists:
   - "Landru"
-date: "2019-08-17"
+year: 2014
 cover: "../../assets/releases/2019/08/Landru-Rust.jpg"
 tracks:
   - number: 1

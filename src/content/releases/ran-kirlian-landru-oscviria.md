@@ -5,7 +5,7 @@ series: "AOREP"
 artists:
   - "Ran Kirlian"
   - "Landru"
-date: "2019-08-18"
+year: 2019
 cover: "../../assets/releases/2019/08/OSCVIRIA.jpg"
 tracks:
   - number: 1

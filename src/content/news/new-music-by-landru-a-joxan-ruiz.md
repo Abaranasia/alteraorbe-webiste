@@ -8,7 +8,7 @@ tags:
   - "chill-out"
   - "electronic"
   - "ethereal"
-  - "Joxan Ruiz"
+  - "Joxan Ruíz"
   - "Landru"
   - "mini-album"
   - "Woomh"

@@ -4,7 +4,7 @@ catalogNumber: "AOREP101"
 series: "AOREP"
 artists:
   - "Ran Kirlian"
-date: "2019-08-20"
+year: 2018
 cover: "../../assets/releases/2019/08/many-futures-1.jpg"
 tracks:
   - number: 1
@@ -17,7 +17,7 @@ tracks:
     title: "The Seventh Voyage"
     duration: "8:38"
 totalTime: "25:03"
-bandcampUrl: "https://rankirlian.bandcamp.com/album/maalesbark"
+bandcampUrl: "https://rankirlian.bandcamp.com/album/many-futures-i"
 tags:
   - "ambient"
   - "atmospheres"

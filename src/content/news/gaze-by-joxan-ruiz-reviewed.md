@@ -6,7 +6,7 @@ tags:
   - "album"
   - "ambient"
   - "electronic"
-  - "Joxan Ruiz"
+  - "Joxan Ruíz"
   - "review"
 cover: "../../assets/news/2019/08/GAZE___Joxan_Ruiz.jpg"
 legacyUrl: "/2012/12/20/gaze-by-joxan-ruiz-reviewed/"

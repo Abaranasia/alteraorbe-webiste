@@ -6,7 +6,7 @@ tags:
   - "ambient"
   - "electronic"
   - "flute"
-  - "Joxan Ruiz"
+  - "Joxan Ruíz"
   - "tribal ambient"
 cover: "../../assets/news/2019/07/joxan-big.jpg"
 legacyUrl: "/2012/09/01/news-joxan-ruiz/"
