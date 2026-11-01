@@ -1,0 +1,15 @@
+{
+  "name": "alteraorbe-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "migrate": "node scripts/migrate/cli.ts",
+    "test:migrate": "node --test \"scripts/migrate/test/**/*.test.ts\""
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "turndown": "^7.2.4"
+  }
+}
