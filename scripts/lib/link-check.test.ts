@@ -1,6 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { collectIds, extractRefs, resolveRef } from './link-check.ts';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { collectIds, extractRefs, listFiles, resolveRef } from './link-check.ts';
 
 const SITE = 'https://alteraorbe.es';
 
@@ -44,6 +47,30 @@ test('resolveRef: other origins and non-http schemes are not checked', () => {
   assert.deepEqual(resolveRef('//cdn.example.com/x.js', '/', SITE), { kind: 'external' });
   assert.deepEqual(resolveRef('mailto:contact@alteraorbe.es', '/', SITE), { kind: 'skip' });
   assert.deepEqual(resolveRef('data:image/png;base64,AA', '/', SITE), { kind: 'skip' });
+});
+
+test('resolveRef: malformed percent-encoding is reported as invalid instead of throwing', () => {
+  assert.deepEqual(resolveRef('/a%E0%A4%A/', '/', SITE), { kind: 'invalid', reason: 'malformed percent-encoding' });
+  assert.deepEqual(resolveRef('/a/#%zz', '/', SITE), { kind: 'invalid', reason: 'malformed percent-encoding' });
+});
+
+test('listFiles returns regular files only, as exact case-sensitive POSIX paths', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'link-check-'));
+  try {
+    mkdirSync(join(dir, 'news', 'x'), { recursive: true });
+    writeFileSync(join(dir, 'news', 'x', 'index.html'), '');
+    writeFileSync(join(dir, 'Logo.svg'), '');
+    const files = listFiles(dir);
+    assert.deepEqual([...files].sort(), ['Logo.svg', 'news/x/index.html']);
+    // A directory URL without trailing slash resolves to the directory itself, which is not a file.
+    assert.deepEqual(resolveRef('/news', '/', SITE), { kind: 'internal', file: 'news', fragment: '' });
+    assert.equal(files.has('news'), false);
+    // Lookups are exact, so a case mismatch fails even on case-insensitive file systems.
+    assert.equal(files.has('logo.svg'), false);
+    assert.equal(files.has('News/x/index.html'), false);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test('collectIds gathers id and name attributes for fragment checks', () => {

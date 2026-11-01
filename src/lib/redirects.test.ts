@@ -34,10 +34,15 @@ test('buildRedirects skips sources that are real routes, self-redirects and the 
   );
 });
 
-test('buildRedirects skips targets that are not real routes', () => {
-  const result = buildRedirects({ '/old/': '/gone/' }, new Set(['/']));
-  assert.deepEqual(result.redirects, {});
-  assert.deepEqual(result.skipped, [{ from: '/old/', to: '/gone/', reason: 'target is not a route' }]);
+test('buildRedirects fails, listing every entry, when a target is not a real route', () => {
+  assert.throws(
+    () => buildRedirects({ '/old/': '/gone/', '/ok/': '/', '/older/': '/missing/' }, new Set(['/'])),
+    (error: Error) =>
+      /2 legacy redirect\(s\) point to unknown routes/.test(error.message) &&
+      error.message.includes('/old/ -> /gone/') &&
+      error.message.includes('/older/ -> /missing/') &&
+      !error.message.includes('/ok/'),
+  );
 });
 
 test('buildRedirects rejects malformed paths', () => {
