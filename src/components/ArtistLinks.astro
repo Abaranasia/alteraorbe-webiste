@@ -1,0 +1,37 @@
+---
+interface Props {
+  links: { label: string; url: string }[];
+}
+
+const { links } = Astro.props;
+---
+
+{
+  links.length > 0 && (
+    <ul class="links">
+      {links.map((link) => (
+        <li>
+          <a href={link.url} rel="noopener">
+            {link.label}
+            <span aria-hidden="true"> ↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    font-weight: 500;
+  }
+</style>

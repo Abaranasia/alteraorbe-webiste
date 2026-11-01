@@ -1,0 +1,110 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { getArtists, getReleases } from '../../lib/content';
+import { releasesByArtist } from '../../lib/artists';
+import { firstParagraph } from '../../lib/text';
+
+const page = await getEntry('pages', 'artists');
+if (!page) throw new Error('Missing src/content/pages/artists.md');
+const intro = firstParagraph(page.body ?? '');
+
+const releases = await getReleases();
+const artists = (await getArtists()).map((artist) => ({
+  artist,
+  count: releasesByArtist(releases, artist.data.name).length,
+}));
+---
+
+<BaseLayout title={page.data.title} description="The artists of the Altera Orbe ambient music label.">
+  <PageHeader title={page.data.title}>
+    {intro && <p class="lede">{intro}</p>}
+  </PageHeader>
+
+  <div class="container">
+    <ul class="artists">
+      {
+        artists.map(({ artist, count }, i) => (
+          <li>
+            <a href={`/artists/${artist.id}/`} class="artist">
+              <div class="photo">
+                {artist.data.photo && (
+                  <Image
+                    src={artist.data.photo}
+                    alt=""
+                    widths={[320, 480, 720]}
+                    sizes="(min-width: 64rem) 22rem, (min-width: 40rem) 45vw, 100vw"
+                    loading={i < 3 ? 'eager' : 'lazy'}
+                  />
+                )}
+              </div>
+              <h2>{artist.data.name}</h2>
+              <p>
+                {count} {count === 1 ? 'release' : 'releases'} on Altera Orbe
+              </p>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .artists {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+    gap: var(--space-xl) var(--space-l);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .artist {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    border-radius: var(--radius-l);
+  }
+
+  .photo {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--night-2), var(--brand));
+    box-shadow: var(--shadow);
+    margin-bottom: var(--space-m);
+    transition:
+      transform var(--duration) var(--ease),
+      box-shadow var(--duration) var(--ease);
+  }
+
+  .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .artist:hover .photo,
+  .artist:focus-visible .photo {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  h2 {
+    font-size: var(--step-2);
+    margin: 0;
+  }
+
+  .artist:hover h2 {
+    color: var(--link);
+  }
+
+  p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--step--1);
+  }
+</style>

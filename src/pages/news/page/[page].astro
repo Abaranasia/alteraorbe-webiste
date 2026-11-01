@@ -1,0 +1,27 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import NewsIndex from '../../../components/NewsIndex.astro';
+import { getNews, type NewsPost } from '../../../lib/content';
+import { paginate, type Page } from '../../../lib/pagination';
+import { NEWS_BASE, NEWS_PAGE_SIZE } from '../../../data/site';
+
+/** Page 1 is served by /news/; this route renders pages 2..n. */
+export const getStaticPaths = (async () => {
+  const pages = paginate(await getNews(), NEWS_PAGE_SIZE, NEWS_BASE);
+  return pages.slice(1).map((page) => ({ params: { page: String(page.current) }, props: { page } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  page: Page<NewsPost>;
+}
+
+const { page } = Astro.props;
+---
+
+<BaseLayout
+  title={`News — page ${page.current}`}
+  description={`News archive of the Altera Orbe ambient music label, page ${page.current} of ${page.total}.`}
+>
+  <NewsIndex page={page} base={NEWS_BASE} title="News" />
+</BaseLayout>

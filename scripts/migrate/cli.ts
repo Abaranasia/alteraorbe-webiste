@@ -27,6 +27,7 @@ const GENERATED_PATHS = [
   'src/assets/site',
   'src/data/links.json',
   'src/data/redirects.json',
+  'src/data/social.json',
 ];
 
 const REPORT_PATH = 'scripts/migrate/report.md';

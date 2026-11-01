@@ -1,0 +1,99 @@
+---
+/**
+ * Series navigation for the catalog. Without JS it is a list of in-page anchors;
+ * with JS the same links filter the grid (progressive enhancement, ~20 lines inline).
+ */
+interface Props {
+  groups: { anchor: string; label: string; count: number }[];
+}
+
+const { groups } = Astro.props;
+---
+
+<nav class="series-filter" aria-label="Catalog series">
+  <ul>
+    <li><a href="#all" data-filter="all" aria-current="true">All</a></li>
+    {
+      groups.map((g) => (
+        <li>
+          <a href={`#${g.anchor}`} data-filter={g.anchor}>
+            {g.label} <span class="count">{g.count}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+<span id="all" hidden></span>
+
+<script is:inline>
+  (() => {
+    const nav = document.querySelector('.series-filter');
+    if (!nav) return;
+    const links = [...nav.querySelectorAll('a[data-filter]')];
+    const sections = [...document.querySelectorAll('[data-series]')];
+    const apply = (filter) => {
+      for (const s of sections) s.hidden = filter !== 'all' && s.dataset.series !== filter;
+      for (const l of links) l.setAttribute('aria-current', String(l.dataset.filter === filter));
+    };
+    nav.addEventListener('click', (event) => {
+      const link = event.target.closest('a[data-filter]');
+      if (!link) return;
+      event.preventDefault();
+      apply(link.dataset.filter);
+      history.replaceState(null, '', link.dataset.filter === 'all' ? location.pathname : link.hash);
+    });
+    const initial = location.hash.slice(1);
+    if (links.some((l) => l.dataset.filter === initial)) apply(initial);
+  })();
+</script>
+
+<style>
+  .series-filter {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 5;
+    padding-block: var(--space-s);
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-2xs) var(--space-m);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: var(--step--1);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  a:hover {
+    border-color: var(--link);
+  }
+
+  a[aria-current='true'] {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+  }
+
+  .count {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.8;
+  }
+</style>

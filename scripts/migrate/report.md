@@ -303,6 +303,10 @@ None.
 - news/new-music-by-landru-a-joxan-ruiz: wp-content/uploads/2019/08/BLUE_RADIANCE-300x300.jpg → wp-content/uploads/2019/08/BLUE_RADIANCE.jpg
 - news/ran-kirlian-ethernautica-i: wp-content/uploads/2019/08/ethernautica-i-300x300.jpg → wp-content/uploads/2019/08/ethernautica-i.jpg
 
+## Social menu items skipped
+
+- #938 Do Not Sell My Personal Information: target #936 was not migrated
+
 ## Blogroll
 
 - Hidden links skipped: 0

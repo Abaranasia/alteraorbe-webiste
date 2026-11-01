@@ -1,0 +1,118 @@
+---
+import { Image } from 'astro:assets';
+import type { NewsPost } from '../lib/content';
+import { formatDate } from '../lib/news';
+import { excerpt, markdownToPlainText } from '../lib/text';
+
+interface Props {
+  post: NewsPost;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { post, headingLevel: Heading = 'h2' } = Astro.props;
+const { title, date, cover } = post.data;
+const summary = excerpt(markdownToPlainText(post.body ?? ''), 200);
+---
+
+<article class="news-card">
+  {
+    cover && (
+      <div class="thumb">
+        <Image src={cover} alt="" widths={[160, 320, 480]} sizes="(min-width: 40rem) 10rem, 100vw" />
+      </div>
+    )
+  }
+  <div class="body">
+    <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+    <Heading class="title"><a href={`/news/${post.id}/`}>{title}</a></Heading>
+    {summary && <p>{summary}</p>}
+  </div>
+</article>
+
+<style>
+  .news-card {
+    position: relative;
+    display: grid;
+    gap: var(--space-m);
+    padding: var(--space-l);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    transition:
+      box-shadow var(--duration) var(--ease),
+      border-color var(--duration) var(--ease);
+  }
+
+  .news-card:hover,
+  .news-card:focus-within {
+    box-shadow: var(--shadow-hover);
+    border-color: color-mix(in srgb, var(--brand) 40%, var(--border));
+  }
+
+  .thumb {
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface-2);
+  }
+
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  time {
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+  }
+
+  .title {
+    font-size: var(--step-1);
+    margin: var(--space-2xs) 0 var(--space-xs);
+  }
+
+  .title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* The whole card is clickable; the heading link stays the accessible name. */
+  .title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-l);
+  }
+
+  .title a:hover {
+    color: var(--link);
+  }
+
+  .title a:focus-visible {
+    outline: none;
+  }
+
+  .title a:focus-visible::after {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--step--1);
+    line-height: 1.6;
+  }
+
+  @media (min-width: 40rem) {
+    .news-card:has(.thumb) {
+      grid-template-columns: 10rem 1fr;
+      align-items: start;
+    }
+    .thumb {
+      aspect-ratio: 1;
+    }
+  }
+</style>

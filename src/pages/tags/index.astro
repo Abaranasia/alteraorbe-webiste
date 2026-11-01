@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { getNews, getReleases } from '../../lib/content';
+import { collectTags } from '../../lib/tags';
+
+const tags = collectTags([...(await getReleases()), ...(await getNews())]);
+const max = Math.max(...tags.map((t) => t.count));
+// Five calm weight steps instead of a noisy font-size cloud.
+const weight = (count: number): number => 1 + Math.round((Math.log(count) / Math.log(max || 1)) * 4 || 0);
+---
+
+<BaseLayout title="Tags" description="Browse Altera Orbe releases and news by tag.">
+  <PageHeader title="Tags" eyebrow={`${tags.length} tags`} />
+
+  <div class="container">
+    <ul class="cloud">
+      {
+        tags.map((tag) => (
+          <li data-weight={weight(tag.count)}>
+            <a href={`/tags/${tag.slug}/`}>
+              {tag.label} <span class="count">{tag.count}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-m);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-width: 60rem;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  .count {
+    font-size: var(--step--1);
+    color: var(--text-muted);
+  }
+
+  [data-weight='1'] {
+    font-size: var(--step--1);
+  }
+  [data-weight='2'] {
+    font-size: var(--step-0);
+  }
+  [data-weight='3'] {
+    font-size: var(--step-1);
+  }
+  [data-weight='4'],
+  [data-weight='5'] {
+    font-size: var(--step-2);
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+</style>

@@ -71,6 +71,8 @@ export type Report = {
   unmatchedArtists: { name: string; releases: string[] }[];
   /** Files the site must serve from public/ for restored download links. */
   requiredDownloads: { fileName: string; publicPath: string; where: string }[];
+  /** Social menu entries left out of social.json (e.g. links to dropped pages). */
+  skippedMenuItems: { id: number; label: string; reason: string }[];
 };
 
 export type ReleaseYearRow = {
@@ -154,6 +156,7 @@ export function migrate(options: MigrateOptions): MigrationResult {
     unknownOverrides: [],
     unmatchedArtists: [],
     requiredDownloads: [],
+    skippedMenuItems: [],
   };
   const overrides = options.overrides ?? EMPTY_OVERRIDES;
   const aliases = overrides.artistNameAliases;
@@ -281,6 +284,10 @@ export function migrate(options: MigrateOptions): MigrationResult {
   // Blogroll.
   const linkGroups = buildLinkGroups(site, report);
   files.push({ path: 'src/data/links.json', content: `${JSON.stringify(linkGroups, null, 2)}\n` });
+
+  // Social menu.
+  const social = buildSocialMenu(site, planned, report);
+  files.push({ path: 'src/data/social.json', content: `${JSON.stringify(social, null, 2)}\n` });
 
   // Redirects.
   const redirects = buildRedirects(redirectEntries);
@@ -613,6 +620,36 @@ function finishReleaseReport(
     .filter((c) => !known.has(c))
     .sort(byText);
   report.overridesApplied.sort((a, b) => byText(a.catalogNumber, b.catalogNumber) || byText(a.field, b.field));
+}
+
+// --- Social menu -------------------------------------------------------------
+
+const SOCIAL_MENU = 'social';
+
+function buildSocialMenu(site: WpSite, planned: Planned[], report: Report): { label: string; url: string }[] {
+  const byId = new Map(planned.map((p) => [p.post.id, p]));
+  const titleOf = (id: number): string => textContent(site.posts.find((p) => p.id === id)?.title ?? '');
+  const items: { label: string; url: string }[] = [];
+  for (const item of site.menuItems(SOCIAL_MENU)) {
+    if (item.type === 'post_type') {
+      const label = textContent(item.title) || titleOf(item.objectId);
+      const target = byId.get(item.objectId);
+      if (!target) {
+        report.skippedMenuItems.push({ id: item.id, label, reason: `target #${item.objectId} was not migrated` });
+        continue;
+      }
+      items.push({ label, url: target.route });
+    } else if (item.url) {
+      items.push({ label: textContent(item.title), url: item.url });
+    } else {
+      report.skippedMenuItems.push({
+        id: item.id,
+        label: textContent(item.title),
+        reason: `unsupported "${item.type}" item without a URL`,
+      });
+    }
+  }
+  return items;
 }
 
 // --- Links -------------------------------------------------------------------

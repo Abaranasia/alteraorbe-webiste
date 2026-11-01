@@ -1,0 +1,45 @@
+---
+/** The original site's Bandcamp pill: brand blue with white text, yellow text on hover (AA contrast in both states). */
+interface Props {
+  href: string;
+  label?: string;
+}
+
+const { href, label = 'Available at Bandcamp' } = Astro.props;
+---
+
+<a class="bandcamp" href={href} rel="noopener">
+  <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M0 18.75 7.44 5.25H24l-7.44 13.5z" fill="currentColor"></path></svg>
+  <span>{label}</span>
+</a>
+
+<style>
+  .bandcamp {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-s) var(--space-l);
+    border-radius: 999px;
+    background: var(--brand);
+    color: #fff;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    box-shadow: var(--shadow);
+    transition:
+      background-color var(--duration) var(--ease),
+      color var(--duration) var(--ease),
+      transform var(--duration) var(--ease);
+  }
+
+  .bandcamp:hover,
+  .bandcamp:focus-visible {
+    background: var(--brand-strong);
+    color: var(--brand-highlight);
+    transform: translateY(-1px);
+  }
+
+  .bandcamp:focus-visible {
+    outline-color: var(--focus);
+  }
+</style>

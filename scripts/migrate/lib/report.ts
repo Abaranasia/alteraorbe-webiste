@@ -100,6 +100,10 @@ export function renderReport(report: Report): string {
       'Size variants resolved to originals',
       report.variantResolutions.map((v) => `- ${v.where}: ${v.from} → ${v.to}`),
     ),
+    section(
+      'Social menu items skipped',
+      report.skippedMenuItems.map((m) => `- #${m.id} ${m.label}: ${m.reason}`),
+    ),
     section('Blogroll', [`- Hidden links skipped: ${report.hiddenLinks}`]),
     section('Notes', report.notes.map((n) => `- ${n}`)),
   ];

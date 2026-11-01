@@ -1,0 +1,127 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/site/AOR.png';
+import { NAV, SITE } from '../data/site';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string): boolean => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header class="site-header">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="container bar">
+    <a class="brand" href="/" aria-label={`${SITE.name} home`}>
+      <Image src={logo} alt="" width={196} height={44} loading="eager" />
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        {
+          NAV.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--night) 92%, transparent);
+    backdrop-filter: saturate(140%) blur(10px);
+    -webkit-backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid rgb(255 255 255 / 0.06);
+    color: var(--on-night);
+  }
+
+  .bar {
+    min-height: var(--header-height);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-l);
+    padding-block: var(--space-xs);
+  }
+
+  .brand {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .brand img {
+    width: 9.5rem;
+    height: auto;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  nav a {
+    display: inline-block;
+    padding: var(--space-2xs) var(--space-xs);
+    border-radius: 999px;
+    color: var(--on-night-muted);
+    font-size: var(--step--1);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+
+  nav a:hover,
+  nav a[aria-current='page'] {
+    color: var(--on-night);
+    background: rgb(255 255 255 / 0.08);
+  }
+
+  nav a[aria-current='page'] {
+    box-shadow: inset 0 -2px 0 var(--brand-highlight);
+    border-radius: 999px 999px 999px 999px;
+  }
+
+  nav a:focus-visible,
+  .brand:focus-visible {
+    outline-color: var(--brand-highlight);
+  }
+
+  .skip-link {
+    position: absolute;
+    left: var(--space-m);
+    top: -10rem;
+    padding: var(--space-xs) var(--space-m);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: var(--radius);
+    z-index: 20;
+  }
+
+  .skip-link:focus {
+    top: var(--space-xs);
+  }
+
+  @media (min-width: 40rem) {
+    .bar {
+      flex-wrap: nowrap;
+    }
+    .brand img {
+      width: 12rem;
+    }
+    nav a {
+      font-size: var(--step-0);
+      padding: var(--space-2xs) var(--space-s);
+    }
+  }
+</style>

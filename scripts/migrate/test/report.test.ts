@@ -24,6 +24,7 @@ const empty: Report = {
   unknownOverrides: [],
   unmatchedArtists: [],
   requiredDownloads: [],
+  skippedMenuItems: [],
 };
 
 test('renderReport: year table, suggestions, overrides, unmatched artists and downloads', () => {
@@ -72,4 +73,13 @@ test('renderReport: lists anomalies, skipped items and duplicates', () => {
   assert.match(md, /### joxan-ruiz-gaze — Joxan Ruiz - Gaze \[AOR0011\]\n\n- No Bandcamp link found/);
   assert.match(md, /- news: `a` → `a-2` \(A\)/);
   assert.match(md, /- news\/x: http:\/\/alteraorbe\.es\/missing\.jpg/);
+});
+
+test('renderReport: skipped social menu items', () => {
+  const md = renderReport({
+    ...empty,
+    skippedMenuItems: [{ id: 938, label: 'Do Not Sell', reason: 'target #936 was not migrated' }],
+  });
+  assert.match(md, /## Social menu items skipped\n\n- #938 Do Not Sell: target #936 was not migrated/);
+  assert.match(renderReport(empty), /## Social menu items skipped\n\nNone\./);
 });

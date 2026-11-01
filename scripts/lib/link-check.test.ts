@@ -1,0 +1,51 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { collectIds, extractRefs, resolveRef } from './link-check.ts';
+
+const SITE = 'https://alteraorbe.es';
+
+test('extractRefs finds href, src, every srcset candidate and absolute og/canonical URLs', () => {
+  const html = [
+    '<link rel="canonical" href="https://alteraorbe.es/news/">',
+    '<meta property="og:image" content="https://alteraorbe.es/_astro/a.jpg">',
+    '<meta name="description" content="not a url">',
+    '<a href="/catalog/#albums">x</a>',
+    '<img src="/_astro/b.webp" srcset="/_astro/b-1.webp 240w, /_astro/b-2.webp 480w">',
+    "<source srcset='/_astro/c.avif 1x'>",
+  ].join('\n');
+  assert.deepEqual(extractRefs(html), [
+    'https://alteraorbe.es/news/',
+    'https://alteraorbe.es/_astro/a.jpg',
+    '/catalog/#albums',
+    '/_astro/b.webp',
+    '/_astro/b-1.webp',
+    '/_astro/b-2.webp',
+    '/_astro/c.avif',
+  ]);
+});
+
+test('extractRefs decodes HTML entities in attribute values', () => {
+  assert.deepEqual(extractRefs('<a href="/a/?x=1&amp;y=2">'), ['/a/?x=1&y=2']);
+});
+
+test('resolveRef: root-relative and same-origin absolute URLs are internal', () => {
+  assert.deepEqual(resolveRef('/catalog/#albums', '/news/', SITE), { kind: 'internal', file: 'catalog/index.html', fragment: 'albums' });
+  assert.deepEqual(resolveRef('https://alteraorbe.es/_astro/a.jpg', '/', SITE), { kind: 'internal', file: '_astro/a.jpg', fragment: '' });
+  assert.deepEqual(resolveRef('#top', '/news/x/', SITE), { kind: 'internal', file: 'news/x/index.html', fragment: 'top' });
+});
+
+test('resolveRef: relative paths resolve against the page, percent-encoding is decoded', () => {
+  assert.deepEqual(resolveRef('../b/', '/a/x/', SITE), { kind: 'internal', file: 'a/b/index.html', fragment: '' });
+  assert.deepEqual(resolveRef('/download/A%20B.zip', '/', SITE), { kind: 'internal', file: 'download/A B.zip', fragment: '' });
+});
+
+test('resolveRef: other origins and non-http schemes are not checked', () => {
+  assert.deepEqual(resolveRef('https://landru.bandcamp.com/', '/', SITE), { kind: 'external' });
+  assert.deepEqual(resolveRef('//cdn.example.com/x.js', '/', SITE), { kind: 'external' });
+  assert.deepEqual(resolveRef('mailto:contact@alteraorbe.es', '/', SITE), { kind: 'skip' });
+  assert.deepEqual(resolveRef('data:image/png;base64,AA', '/', SITE), { kind: 'skip' });
+});
+
+test('collectIds gathers id and name attributes for fragment checks', () => {
+  assert.deepEqual([...collectIds('<h2 id="albums"></h2><a name="old"></a><div data-id="no">')], ['albums', 'old']);
+});

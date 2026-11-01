@@ -248,3 +248,19 @@ test('download links are restored as root-relative public files and the button h
   ]);
   assert.ok(!result.report.unresolvedLinks.some((l) => l.href.includes('download')));
 });
+
+test('social.json lists the published Social nav menu items in menu order', () => {
+  const social = JSON.parse(file('src/data/social.json'));
+  assert.deepEqual(social, [
+    { label: 'Facebook', url: 'http://www.facebook.com/AlteraOrbe' },
+    { label: 'Twitter', url: 'https://twitter.com/AlteraOrbe' },
+    // Items pointing at migrated content resolve to the new route; an empty label falls back to the target title.
+    { label: 'Landru', url: '/artists/landru/' },
+  ]);
+});
+
+test('social menu items pointing at content that was not migrated are skipped and reported', () => {
+  assert.deepEqual(result.report.skippedMenuItems, [
+    { id: 72, label: 'Política de cookies', reason: 'target #42 was not migrated' },
+  ]);
+});

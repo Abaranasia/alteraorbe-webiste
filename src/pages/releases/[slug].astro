@@ -1,0 +1,212 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArtistCredits from '../../components/ArtistCredits.astro';
+import BandcampButton from '../../components/BandcampButton.astro';
+import Tracklist from '../../components/Tracklist.astro';
+import TagList from '../../components/TagList.astro';
+import ReleaseNav from '../../components/ReleaseNav.astro';
+import { getArtists, getReleases, type Release } from '../../lib/content';
+import { SERIES, neighbours } from '../../lib/catalog';
+import { coverAlt, joinArtists, resolveArtists } from '../../lib/artists';
+import { excerpt, markdownToPlainText } from '../../lib/text';
+
+export const getStaticPaths = (async () => {
+  const releases = await getReleases();
+  const artists = await getArtists();
+  return releases.map((release) => ({
+    params: { slug: release.id },
+    props: {
+      release,
+      credits: resolveArtists(release.data.artists, artists),
+      ...neighbours(releases, release.id),
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  release: Release;
+  credits: ReturnType<typeof resolveArtists>;
+  prev?: Release;
+  next?: Release;
+}
+
+const { release, credits, prev, next } = Astro.props;
+const { title, artists, catalogNumber, series, year, cover, tracks, totalTime, bandcampUrl, tags } = release.data;
+const { Content } = await render(release);
+const seriesInfo = SERIES.find((s) => s.code === series);
+const alt = coverAlt(title, artists);
+const description = excerpt(
+  `${title} by ${joinArtists(artists)} (${catalogNumber}${year !== null ? `, ${year}` : ''}). ${markdownToPlainText(release.body ?? '')}`,
+);
+---
+
+<BaseLayout title={`${title} — ${joinArtists(artists)}`} description={description} image={cover} imageAlt={alt} type="music.album">
+  <article class="container release" data-pagefind-body>
+    <div class="cover">
+      <Image
+        src={cover}
+        alt={alt}
+        widths={[320, 480, 640, 960]}
+        sizes="(min-width: 64rem) 26rem, (min-width: 48rem) 40vw, 100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+
+    <header class="head">
+      <p class="eyebrow">
+        {seriesInfo && <a href={`/catalog/#${seriesInfo.anchor}`}>{seriesInfo.label}</a>}
+        <span aria-hidden="true"> · </span>
+        <span class="catalog">{catalogNumber}</span>
+      </p>
+      <h1>{title}</h1>
+      <p class="artists">
+        <ArtistCredits credits={credits} />
+      </p>
+      <dl class="facts">
+        <div>
+          <dt>Catalog number</dt>
+          <dd>{catalogNumber}</dd>
+        </div>
+        {
+          year !== null && (
+            <div>
+              <dt>Released</dt>
+              <dd>{year}</dd>
+            </div>
+          )
+        }
+        <div>
+          <dt>Running time</dt>
+          <dd>{totalTime}</dd>
+        </div>
+      </dl>
+      {bandcampUrl && <BandcampButton href={bandcampUrl} />}
+    </header>
+
+    <div class="description prose">
+      <Content />
+    </div>
+
+    <div class="aside">
+      <Tracklist tracks={tracks} totalTime={totalTime} />
+      {
+        tags.length > 0 && (
+          <section class="tags" aria-labelledby="tags-heading">
+            <h2 id="tags-heading" class="eyebrow">
+              Tags
+            </h2>
+            <TagList tags={tags} />
+          </section>
+        )
+      }
+    </div>
+  </article>
+
+  <div class="container">
+    <ReleaseNav prev={prev} next={next} />
+  </div>
+</BaseLayout>
+
+<style>
+  .release {
+    display: grid;
+    gap: var(--space-xl);
+    padding-top: var(--space-xl);
+    grid-template-areas:
+      'cover'
+      'head'
+      'description'
+      'aside';
+  }
+
+  .cover {
+    grid-area: cover;
+    max-width: 30rem;
+    aspect-ratio: 1;
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    box-shadow: var(--shadow-hover);
+    background: var(--surface-2);
+  }
+
+  .cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .head {
+    grid-area: head;
+    align-self: center;
+  }
+
+  .description {
+    grid-area: description;
+  }
+
+  .aside {
+    grid-area: aside;
+    display: grid;
+    gap: var(--space-xl);
+    align-content: start;
+  }
+
+  .eyebrow a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .eyebrow a:hover {
+    color: var(--link);
+    text-decoration: underline;
+  }
+
+  h1 {
+    font-size: var(--step-4);
+    margin-bottom: var(--space-xs);
+  }
+
+  .artists {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1.2;
+    margin-bottom: var(--space-l);
+  }
+
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m) var(--space-xl);
+    margin: 0 0 var(--space-xl);
+  }
+
+  dt {
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tags h2 {
+    font-size: var(--step--1);
+  }
+
+  @media (min-width: 48rem) {
+    .release {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      column-gap: var(--space-2xl);
+      grid-template-areas:
+        'cover head'
+        'description aside';
+    }
+  }
+</style>

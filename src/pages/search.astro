@@ -1,0 +1,47 @@
+---
+/**
+ * Site search powered by Pagefind. The index is generated after `astro build`
+ * (see the `build` script), so search only works on built output (`pnpm preview`), not in `astro dev`.
+ * This is the only page that ships JavaScript.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<BaseLayout title="Search" description="Search Altera Orbe releases, artists and news.">
+  <link slot="head" rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <PageHeader title="Search" />
+  <div class="container">
+    <div id="search">
+      <noscript>
+        <p>Search needs JavaScript. You can browse the <a href="/catalog/">catalog</a> or the <a href="/tags/">tags</a> instead.</p>
+      </noscript>
+    </div>
+  </div>
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!('PagefindUI' in window)) return;
+      new window.PagefindUI({ element: '#search', showSubResults: true, showImages: true, resetStyles: false });
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  #search {
+    max-width: 52rem;
+    --pagefind-ui-primary: var(--brand);
+    --pagefind-ui-text: var(--text);
+    --pagefind-ui-background: var(--surface);
+    --pagefind-ui-border: var(--border);
+    --pagefind-ui-tag: var(--surface-2);
+    --pagefind-ui-font: var(--font-body);
+    --pagefind-ui-border-radius: 8px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    #search {
+      --pagefind-ui-primary: var(--link);
+    }
+  }
+</style>

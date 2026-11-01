@@ -1,0 +1,108 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArtistLinks from '../../components/ArtistLinks.astro';
+import ReleaseGrid from '../../components/ReleaseGrid.astro';
+import { getArtists, getReleases, type Artist, type Release } from '../../lib/content';
+import { releasesByArtist } from '../../lib/artists';
+import { excerpt, markdownToPlainText } from '../../lib/text';
+
+export const getStaticPaths = (async () => {
+  const releases = await getReleases();
+  const artists = await getArtists();
+  return artists.map((artist) => ({
+    params: { slug: artist.id },
+    props: { artist, releases: releasesByArtist(releases, artist.data.name) },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  artist: Artist;
+  releases: Release[];
+}
+
+const { artist, releases } = Astro.props;
+const { name, photo, links } = artist.data;
+const { Content } = await render(artist);
+const description = excerpt(markdownToPlainText(artist.body ?? '')) || `${name} on Altera Orbe.`;
+---
+
+<BaseLayout title={name} description={description} image={photo} imageAlt={photo ? `${name} photo` : undefined}>
+  <article data-pagefind-body>
+    <header class="container head">
+      {
+        photo && (
+          <div class="photo">
+            <Image
+              src={photo}
+              alt={`${name}`}
+              widths={[320, 480, 720, 960]}
+              sizes="(min-width: 48rem) 24rem, 100vw"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+        )
+      }
+      <div>
+        <p class="eyebrow">Artist</p>
+        <h1>{name}</h1>
+        <ArtistLinks links={links} />
+      </div>
+    </header>
+
+    <div class="container body">
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+
+    {
+      releases.length > 0 && (
+        <section class="container section" aria-labelledby="artist-releases">
+          <div class="section-header">
+            <h2 id="artist-releases">Releases on Altera Orbe</h2>
+          </div>
+          <ReleaseGrid releases={releases} />
+        </section>
+      )
+    }
+  </article>
+</BaseLayout>
+
+<style>
+  .head {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: center;
+    padding-block: var(--space-2xl) var(--space-xl);
+  }
+
+  .photo {
+    max-width: 24rem;
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    box-shadow: var(--shadow-hover);
+  }
+
+  .photo img {
+    width: 100%;
+  }
+
+  h1 {
+    margin-bottom: var(--space-m);
+  }
+
+  .body {
+    padding-bottom: var(--space-l);
+  }
+
+  @media (min-width: 48rem) {
+    .head {
+      grid-template-columns: minmax(0, 24rem) 1fr;
+      gap: var(--space-2xl);
+    }
+  }
+</style>

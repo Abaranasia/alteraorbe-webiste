@@ -1,0 +1,77 @@
+---
+import { getEntry } from 'astro:content';
+import { firstParagraph } from '../../lib/text';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ReleaseGrid from '../../components/ReleaseGrid.astro';
+import SeriesFilter from '../../components/SeriesFilter.astro';
+import { getReleases } from '../../lib/content';
+import { groupBySeries } from '../../lib/catalog';
+
+const page = await getEntry('pages', 'catalog');
+if (!page) throw new Error('Missing src/content/pages/catalog.md');
+
+// The page body's catalog list is superseded by the grid; only its intro is reused.
+const intro = firstParagraph(page.body ?? '');
+const releases = await getReleases();
+const groups = groupBySeries(releases);
+---
+
+<BaseLayout
+  title={page.data.title}
+  description={`The complete Altera Orbe catalog: ${releases.length} releases across albums, Woomh EPs and compilations.`}
+>
+  <PageHeader title={page.data.title} eyebrow={`${releases.length} releases`}>
+    {intro && <p class="lede">{intro}</p>}
+  </PageHeader>
+
+  <div class="container">
+    <SeriesFilter groups={groups.map((g) => ({ anchor: g.anchor, label: g.label, count: g.releases.length }))} />
+
+    {
+      groups.map((group) => (
+        <section class="series" id={group.anchor} data-series={group.anchor} aria-labelledby={`${group.anchor}-title`}>
+          <div class="section-header">
+            <h2 id={`${group.anchor}-title`}>
+              {group.label} <span class="code">{group.code}</span>
+            </h2>
+            <p class="count">
+              {group.releases.length} {group.releases.length === 1 ? 'release' : 'releases'}
+            </p>
+          </div>
+          <ReleaseGrid releases={group.releases} eager={group.code === 'AOR' ? 4 : 0} label={group.label} />
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .series {
+    padding-block: var(--space-xl);
+    scroll-margin-top: calc(var(--header-height) + var(--space-l));
+  }
+
+  .series + .series {
+    border-top: 1px solid var(--border);
+  }
+
+  .code {
+    font-family: var(--font-body);
+    font-size: var(--step--1);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    vertical-align: middle;
+  }
+
+  .count {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--step--1);
+  }
+
+  .series[hidden] {
+    display: none;
+  }
+</style>

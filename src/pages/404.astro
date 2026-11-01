@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<BaseLayout title="Page not found" description="The page you are looking for drifted away." noindex>
+  <PageHeader title="Lost in space" eyebrow="404 · Page not found">
+    <p class="lede">The page you are looking for has drifted away. It may have moved when the site was rebuilt.</p>
+  </PageHeader>
+  <div class="container">
+    <ul>
+      <li><a href="/">Go to the home page</a></li>
+      <li><a href="/catalog/">Browse the catalog</a></li>
+      <li><a href="/news/">Read the news</a></li>
+    </ul>
+  </div>
+</BaseLayout>

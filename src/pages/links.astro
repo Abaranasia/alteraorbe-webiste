@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import linkGroups from '../data/links.json';
+---
+
+<BaseLayout title="Links" description="Friends, labels, radio shows and media supporting ambient music.">
+  <PageHeader title="Links">
+    <p class="lede">Friends, labels, radio shows and media that support ambient music.</p>
+  </PageHeader>
+
+  <div class="container groups">
+    {
+      linkGroups.map((group) => (
+        <section aria-labelledby={`links-${group.slug}`}>
+          <h2 id={`links-${group.slug}`}>{group.category}</h2>
+          <ul>
+            {group.links.map((link) => (
+              <li>
+                <a href={link.url} rel="noopener">
+                  {link.name}
+                </a>
+                {'description' in link && link.description && <p>{link.description}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .groups {
+    display: grid;
+    gap: var(--space-2xl) var(--space-xl);
+  }
+
+  h2 {
+    font-size: var(--step-2);
+    padding-bottom: var(--space-xs);
+    border-bottom: 1px solid var(--border);
+  }
+
+  ul {
+    display: grid;
+    gap: var(--space-s);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    font-weight: 500;
+  }
+
+  p {
+    margin: 0;
+    font-size: var(--step--1);
+    color: var(--text-muted);
+  }
+
+  @media (min-width: 48rem) {
+    .groups {
+      grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    }
+  }
+</style>

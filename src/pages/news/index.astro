@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsIndex from '../../components/NewsIndex.astro';
+import { getNews } from '../../lib/content';
+import { paginate } from '../../lib/pagination';
+import { NEWS_BASE, NEWS_PAGE_SIZE } from '../../data/site';
+
+const [page] = paginate(await getNews(), NEWS_PAGE_SIZE, NEWS_BASE);
+---
+
+<BaseLayout title="News" description="News, releases and reviews from the Altera Orbe ambient music label.">
+  <NewsIndex page={page} base={NEWS_BASE} title="News" />
+</BaseLayout>
