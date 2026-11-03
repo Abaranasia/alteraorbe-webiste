@@ -4,6 +4,7 @@
  * Keep in sync with src/pages/ (routes.test.ts fails when a page file is added or removed).
  */
 import { readdirSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { NEWS_BASE, NEWS_PAGE_SIZE } from '../data/site.ts';
 import { pageUrl, paginate } from './pagination.ts';
 import { tagSlug } from './tags.ts';
@@ -28,9 +29,16 @@ export function siteRoutes(sources: RouteSources, newsPageSize = NEWS_PAGE_SIZE)
   return routes;
 }
 
+/** Reads a YAML scalar list item: double-quoted (JSON-compatible), single-quoted ('' escapes ') or bare. */
+function parseTagValue(value: string): string {
+  if (value.startsWith('"')) return JSON.parse(value) as string;
+  if (value.startsWith("'") && value.endsWith("'") && value.length > 1) return value.slice(1, -1).replaceAll("''", "'");
+  return value;
+}
+
 /** Reads `tags` from frontmatter in the block-list form written by the migration (or `tags: []`). */
 export function parseFrontmatterTags(markdown: string): string[] {
-  const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---/.exec(markdown)?.[1] ?? '';
+  const frontmatter = /^﻿?---\r?\n([\s\S]*?)\r?\n---/.exec(markdown)?.[1] ?? '';
   const lines = frontmatter.split(/\r?\n/);
   const start = lines.findIndex((line) => /^tags:/.test(line));
   if (start === -1) return [];
@@ -41,16 +49,23 @@ export function parseFrontmatterTags(markdown: string): string[] {
   for (const line of lines.slice(start + 1)) {
     const item = /^\s+-\s+(.*)$/.exec(line);
     if (!item) break;
-    const value = item[1].trim();
-    tags.push(value.startsWith('"') ? (JSON.parse(value) as string) : value);
+    tags.push(parseTagValue(item[1].trim()));
   }
   return tags;
+}
+
+function readTags(file: URL): string[] {
+  try {
+    return parseFrontmatterTags(readFileSync(file, 'utf8'));
+  } catch (error) {
+    throw new Error(`${fileURLToPath(file)}: ${(error as Error).message}`, { cause: error });
+  }
 }
 
 function readEntries(dir: URL): RoutedEntry[] {
   return readdirSync(dir)
     .filter((file) => file.endsWith('.md'))
-    .map((file) => ({ slug: file.slice(0, -3), tags: parseFrontmatterTags(readFileSync(new URL(file, dir), 'utf8')) }));
+    .map((file) => ({ slug: file.slice(0, -3), tags: readTags(new URL(file, dir)) }));
 }
 
 /** Loads route sources from `src/content/` (filenames are the entry ids). */

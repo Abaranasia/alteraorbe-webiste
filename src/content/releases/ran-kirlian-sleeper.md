@@ -4,7 +4,7 @@ catalogNumber: "AOR0023"
 series: "AOR"
 artists:
   - "Ran Kirlian"
-year: null
+year: 2004
 cover: "../../assets/releases/2019/08/Sleeper.jpg"
 tracks:
   - number: 1

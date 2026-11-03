@@ -127,7 +127,9 @@ async function main(): Promise<void> {
     return;
   }
   const pages = new Map(
-    [...listFiles(dist)].filter((f) => f.endsWith('.html')).map((f) => [f, readFileSync(join(dist, f), 'utf8')]),
+    [...listFiles(dist)]
+      .filter(([f]) => f.endsWith('.html'))
+      .map(([f, onDisk]) => [f, readFileSync(join(dist, onDisk), 'utf8')]),
   );
   const used = collectExternalUrls(pages, site);
   const urls = [...used.keys()].sort();

@@ -4,7 +4,7 @@ catalogNumber: "AOR0021"
 series: "AOR"
 artists:
   - "Ran Kirlian"
-year: null
+year: 2003
 cover: "../../assets/releases/2019/08/Fade-Out.jpg"
 tracks:
   - number: 1
