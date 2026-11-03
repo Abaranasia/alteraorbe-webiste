@@ -6,10 +6,10 @@
  *
  * Exits with code 1 when a broken link is found.
  */
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join, relative, sep } from 'node:path';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { collectIds, extractRefs, resolveRef } from './lib/link-check.ts';
+import { collectIds, extractRefs, listFiles, resolveRef } from './lib/link-check.ts';
 
 /**
  * Files referenced by the migrated content that do not exist yet (see scripts/migrate/report.md,
@@ -26,21 +26,14 @@ const { values } = parseArgs({
 const dist = values.dist as string;
 const site = values.site as string;
 
-function htmlFiles(dir: string): string[] {
-  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    const full = join(dir, entry.name);
-    if (entry.isDirectory()) return htmlFiles(full);
-    return entry.name.endsWith('.html') ? [full] : [];
-  });
-}
-
 if (!existsSync(dist)) {
   process.stderr.write(`check-links: "${dist}" not found; run \`pnpm build\` first.\n`);
   process.exit(1);
 }
 
-const pages = htmlFiles(dist);
-const html = new Map(pages.map((file) => [relative(dist, file).split(sep).join('/'), readFileSync(file, 'utf8')]));
+const files = listFiles(dist);
+const pages = [...files].filter((file) => file.endsWith('.html'));
+const html = new Map(pages.map((file) => [file, readFileSync(join(dist, file), 'utf8')]));
 const idCache = new Map<string, Set<string>>();
 const idsOf = (file: string): Set<string> => {
   let ids = idCache.get(file);
@@ -61,9 +54,10 @@ for (const [file, source] of html) {
   for (const ref of extractRefs(source)) {
     const target = resolveRef(ref, pagePath, site);
     if (target.kind === 'external') external += 1;
+    if (target.kind === 'invalid') broken.push({ page: pagePath, ref, reason: target.reason });
     if (target.kind !== 'internal') continue;
     checked += 1;
-    if (!existsSync(join(dist, target.file))) {
+    if (!files.has(target.file)) {
       if (KNOWN_MISSING.has(target.file)) warnings.set(target.file, [...(warnings.get(target.file) ?? []), pagePath]);
       else broken.push({ page: pagePath, ref, reason: 'missing file' });
       continue;

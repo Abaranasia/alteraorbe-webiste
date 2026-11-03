@@ -1,7 +1,10 @@
-/** Pure helpers for scripts/check-links.ts: find references in built HTML and map them to dist/ files. */
+/** Helpers for scripts/check-links.ts: find references in built HTML and map them to dist/ files. */
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
 
 export type Resolved =
   | { kind: 'internal'; file: string; fragment: string }
+  | { kind: 'invalid'; reason: string }
   | { kind: 'external' }
   | { kind: 'skip' };
 
@@ -48,9 +51,30 @@ export function resolveRef(ref: string, pagePath: string, site: string): Resolve
     return { kind: 'internal', file: ref, fragment: '' }; // unparsable: reported as missing
   }
   if (url.origin !== origin) return { kind: 'external' };
-  let path = decodeURIComponent(url.pathname);
+  let path: string;
+  let fragment: string;
+  try {
+    path = decodeURIComponent(url.pathname);
+    fragment = decodeURIComponent(url.hash.slice(1));
+  } catch {
+    return { kind: 'invalid', reason: 'malformed percent-encoding' };
+  }
   if (path.endsWith('/')) path += 'index.html';
-  return { kind: 'internal', file: path.replace(/^\/+/, ''), fragment: decodeURIComponent(url.hash.slice(1)) };
+  return { kind: 'internal', file: path.replace(/^\/+/, ''), fragment };
+}
+
+/**
+ * Every regular file under `dir`, as a POSIX path relative to it. Lookups are exact string
+ * matches, so directories never count as files and case mismatches fail on every OS.
+ */
+export function listFiles(dir: string, prefix = ''): Set<string> {
+  const files = new Set<string>();
+  for (const entry of readdirSync(join(dir, prefix), { withFileTypes: true })) {
+    const path = prefix ? `${prefix}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) for (const file of listFiles(dir, path)) files.add(file);
+    else if (entry.isFile()) files.add(path);
+  }
+  return files;
 }
 
 export function collectIds(html: string): Set<string> {
