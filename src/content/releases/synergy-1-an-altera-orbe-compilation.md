@@ -38,6 +38,7 @@ tracks:
     title: "Joxan Ruiz: Space Between - Previously Unreleased, 2012"
     duration: "9:40"
 totalTime: "77:40"
+bandcampUrl: "https://alteraorbe.bandcamp.com/album/synergy-1-an-altera-orbe-compilation"
 tags:
   - "album"
   - "Altera Orbe"
@@ -58,11 +59,9 @@ legacyUrl: "/2019/08/16/synergy-1-an-altera-orbe-compilation-aors001/"
 
 Synergy 1 is an AlteraOrbe ambient compilation released in 2012 featuring music by [Max Corbacho](https://maxcorbacho.com/), [Landru](http://www.landrumusic.com/), Joxan Ruiz, [Ran Kirlian](https://www.rankirlian.com/), Mindglide, Isidro Castro and [Vauxia Errante](https://vauxiaerrante.bandcamp.com/).
 
-This album was created as a presentation to our record label and to our main artists and offered as a free download in FLAC and mp3 format. You can find the link at the end of this page.
+This album was created as a presentation to our record label and to our main artists and originally offered as a free download in FLAC and mp3 format. It is now available on Bandcamp.
 
 Mixed by Ran Kirlian at The Blue\_Room, Dec 2012  
 Cover artwork and fractal images by Landru, 2012
 
 All music composed, recorded and performed by their authors & published by AlteraOrbe
-
-[Download Synergy 1](/download/Altera%20Orbe%20-%20Synergy%201.zip)

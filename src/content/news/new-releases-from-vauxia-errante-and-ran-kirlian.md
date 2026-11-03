@@ -15,7 +15,7 @@ cover: "../../assets/news/2019/08/Vauxia-Errante-PRIMIGENIA.jpg"
 legacyUrl: "/2013/12/20/new-releases-from-vauxia-errante-and-ran-kirlian/"
 ---
 
-We have the great pleasure to present you twoPrimigenia, the newest subterranean-ambient album from spanish composer [Vauxia Errante](https://vauxiaerrante.bandcamp.com), and **Ataraxia**, an exclusive Woomh EP by [Ran Kirlian](https://www.rankirlian.com).
+We have the great pleasure to present you twoPrimigenia, the newest subterranean-ambient album from spanish composer [Vauxia Errante](https://vauxiaerrante.bandcamp.com/), and **Ataraxia**, an exclusive Woomh EP by [Ran Kirlian](https://www.rankirlian.com).
 
 ##### [Vauxia Errante - Primigenia](/releases/vauxia-errante-primigenia/)
 

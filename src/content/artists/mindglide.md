@@ -13,7 +13,7 @@ His main tools include analogue and digital synthesizers and sequencers, softwar
 
 - [Mindglide Bandcamp site](https://mindglide.bandcamp.com/)
 - [Mindglide on Soundcloud](https://soundcloud.com/mindglide)
-- [Mindglide facebook page](http://www.musicasalolejos.com/mindglide_disco.htm)
+- Mindglide facebook page
 
 **Music released on Altera Orbe**
 

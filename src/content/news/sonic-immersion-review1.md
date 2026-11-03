@@ -14,7 +14,7 @@ cover: "../../assets/news/2013/04/Physics-300.jpg"
 legacyUrl: "/2013/07/17/sonic-immersion-review1/"
 ---
 
-**Bert Strolenberg** wrote a wonderful review of the album [The Physics of Heaven by Oöphoi and Ran Kirlian](/releases/oophoi-ran-kirlian-the-physics-of-heaven/) at his website dedicated to Electronic Music [**Sonic Immersion**](http://www.sonicimmersion.org):
+**Bert Strolenberg** wrote a wonderful review of the album [The Physics of Heaven by Oöphoi and Ran Kirlian](/releases/oophoi-ran-kirlian-the-physics-of-heaven/) at his website dedicated to Electronic Music [**Sonic Immersion**](https://www.sonicimmersion.org/):
 
 [![](../../assets/news/2013/04/Physics-300.jpg)](/releases/oophoi-ran-kirlian-the-physics-of-heaven/)
 
@@ -26,4 +26,4 @@ _"The Physics of Heaven"_ ended up as a continuous space of unleashed serenity a
 
 If you’re looking for something to caress the mind and soul smoothly, _"The Physics of Heaven"_ will be most satisfying. Recommended!
 
-Via [sonicimmersion.org](http://www.sonicimmersion.org/oophoi-ran-kirlian-the-physics-of-heaven/)
+Via [sonicimmersion.org](https://www.sonicimmersion.org/oophoi-ran-kirlian-the-physics-of-heaven/)

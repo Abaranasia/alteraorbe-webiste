@@ -36,11 +36,11 @@ Listen to some previews of The Physics of Heaven:
 
 ##### [Ran Kirlian & Jaja - Cosmos I](/releases/ran-kirlian-jaja-cosmos-i/)
 
-**![Cosmos Ran Kirlian & Jaja](../../assets/news/2019/08/Cosmos.jpg)Cosmos** is the first collaborative work between Ran Kirlian and the german based electronic ambient composer [**Jaja**](http://www.cyan-music.com/artists/jaja.html) (Jana Rockstroh).
+**![Cosmos Ran Kirlian & Jaja](../../assets/news/2019/08/Cosmos.jpg)Cosmos** is the first collaborative work between Ran Kirlian and the german based electronic ambient composer **Jaja** (Jana Rockstroh).
 
 When Ran Kirlian and Jaja meet first time in 2012 they recognized the same deep bond about space and music. They immediately thought of doing a collaborative work to share their visions and to bring out the best of their both worlds. What followed was a fulminant adventure and a truly colorful journey into deep space territories, a powerful flow of pure space-ambient music based on improvisations on synthesizers.
 
-The result of this work is a bast and poweful flow of pure space-ambient music based on improvisations. It is also the first album on a series of electronic space-ambient dedicated to the magnificence of the Universe and the figure of one of its biggest explorers: [**Carl Sagan**](http://en.wikipedia.org/wiki/Carl_Sagan).
+The result of this work is a bast and poweful flow of pure space-ambient music based on improvisations. It is also the first album on a series of electronic space-ambient dedicated to the magnificence of the Universe and the figure of one of its biggest explorers: [**Carl Sagan**](https://en.wikipedia.org/wiki/Carl_Sagan).
 
 Cosmos I is available at [Ran Kirlian's Bandcamp](https://rankirlian.bandcamp.com/album/cosmos-vol-i) and [Jaja's Bandcamp](https://jajaouterspace.bandcamp.com/album/cosmos-vol-i)
 

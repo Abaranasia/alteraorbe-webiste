@@ -1,0 +1,2040 @@
+{
+  "site": "https://alteraorbe.es",
+  "totals": {
+    "ok": 147,
+    "redirected": 1,
+    "moved": 0,
+    "dead": 0,
+    "unverifiable": 12,
+    "total": 160
+  },
+  "urls": [
+    {
+      "url": "http://aultimafronteiraradio.blogspot.com/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "http://celiar.blogspot.com/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "http://newagereporter.com/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "http://rankirlian.es/",
+      "status": "unverifiable",
+      "reason": "HTTP 503 with a bot challenge or \"temporarily unavailable\" page",
+      "httpStatus": 503,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "http://relaxedmachinery.com/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "http://secretmusicwvkr.blogspot.com/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "http://somafm.com/dronezone.pls",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "http://www.astreauxworld.com/",
+      "status": "unverifiable",
+      "reason": "HTTP 403 with a bot challenge or \"temporarily unavailable\" page",
+      "httpStatus": 403,
+      "finalUrl": "https://www.astreauxworld.com/",
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "http://www.expose.org/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "http://www.facebook.com/AlteraOrbe",
+      "status": "unverifiable",
+      "reason": "HTTP 400 from a bot-guarded site",
+      "httpStatus": 400,
+      "finalUrl": "https://www.facebook.com/AlteraOrbe",
+      "pages": [
+        "/",
+        "/404.html",
+        "/artists/",
+        "/artists/isidro-castro/",
+        "/artists/joxan-ruiz/",
+        "/artists/landru/",
+        "/artists/mindglide/",
+        "/artists/ran-kirlian/",
+        "/artists/vauxia-errante/",
+        "/catalog/",
+        "/links/",
+        "/news/",
+        "/news/altera-orbe-new-releases/",
+        "/news/altera-orbe-opening/",
+        "/news/altera-orbe-webstore-redirect/",
+        "/news/aor-features-2-new-artists-mindglide-a-isidro-castro/",
+        "/news/bioma-bloom-a-catalyst/",
+        "/news/formationsamystic/",
+        "/news/gaze-by-joxan-ruiz-reviewed/",
+        "/news/landru-boira/",
+        "/news/landru-unda/",
+        "/news/landrus-boira-reviewed/",
+        "/news/landrus-fimbria-review/",
+        "/news/max-ocean/",
+        "/news/mindglide-bandcamp-website/",
+        "/news/mindglide-steve-brand-a-zero-ohms/",
+        "/news/new-music-by-joxan-ruizasbrand/",
+        "/news/new-music-by-landru-a-joxan-ruiz/",
+        "/news/new-releases-from-vauxia-errante-and-ran-kirlian/",
+        "/news/new-releases-waterfront-2/",
+        "/news/new-releases-waterfront/",
+        "/news/new-woomh-releases-by-ran-kirlian/",
+        "/news/news-joxan-ruiz/",
+        "/news/nov2012/",
+        "/news/ovscviria-by-ran-kirlian-landru/",
+        "/news/page/2/",
+        "/news/page/3/",
+        "/news/page/4/",
+        "/news/page/5/",
+        "/news/ran-kirlian-distant-signals/",
+        "/news/ran-kirlian-ethernautica-i/",
+        "/news/ran-kirlian-ethernautica-ii/",
+        "/news/ran-kirlian-ethernautica-iii/",
+        "/news/ran-kirlian-la-cueva-de-las-almas-perdidas/",
+        "/news/ran-kirlian-playing-lyra-8-live/",
+        "/news/ran-kirlian-the-shape-of-memories/",
+        "/news/ran-kirlian-the-woomh-files-video-mix/",
+        "/news/ran-kirlian-white-angel/",
+        "/news/rk-oophoi-a-jaja/",
+        "/news/rm-january/",
+        "/news/rm-march1/",
+        "/news/rm-march2/",
+        "/news/rm-releases/",
+        "/news/scotoma/",
+        "/news/september-releases-gaze-a-fimbria/",
+        "/news/sonic-immersion-review1/",
+        "/news/steve-brand-and-chronotope-project-new-releases/",
+        "/news/synergy-1/",
+        "/news/the-many-futures-of-ran-kirlian/",
+        "/news/the-woomh-files-a-journey-of-almost-ten-years/",
+        "/news/vauxia-new/",
+        "/news/vauxia-woomh1/",
+        "/news/woomh-series/",
+        "/releases/isidro-castro-flight-paths-vol-1/",
+        "/releases/joxan-ruiz-blue-radiance/",
+        "/releases/joxan-ruiz-gaze/",
+        "/releases/joxan-ruiz-nostromo-diaries/",
+        "/releases/joxan-ruiz-space-between/",
+        "/releases/landru-exobiology/",
+        "/releases/landru-facets/",
+        "/releases/landru-fimbria/",
+        "/releases/landru-neurotransmitters/",
+        "/releases/landru-rust/",
+        "/releases/landru-scotoma/",
+        "/releases/mindglide-down-the-light/",
+        "/releases/mindglide-radiance/",
+        "/releases/oophoi-ran-kirlian-the-physics-of-heaven/",
+        "/releases/ran-kirlian-ataraxia/",
+        "/releases/ran-kirlian-continuum/",
+        "/releases/ran-kirlian-dissolution/",
+        "/releases/ran-kirlian-distant-signals/",
+        "/releases/ran-kirlian-elements-in-motion/",
+        "/releases/ran-kirlian-ethernautica-i/",
+        "/releases/ran-kirlian-ethernautica-ii/",
+        "/releases/ran-kirlian-ethernautica-iii/",
+        "/releases/ran-kirlian-fade-out/",
+        "/releases/ran-kirlian-formations/",
+        "/releases/ran-kirlian-ixtab/",
+        "/releases/ran-kirlian-jaja-cosmos-i/",
+        "/releases/ran-kirlian-la-cueva-de-las-almas-perdidas/",
+        "/releases/ran-kirlian-landru-oscviria/",
+        "/releases/ran-kirlian-landru-waterfront/",
+        "/releases/ran-kirlian-los-bosques-sombrios/",
+        "/releases/ran-kirlian-maalesbark/",
+        "/releases/ran-kirlian-many-futures-1/",
+        "/releases/ran-kirlian-many-futures-2/",
+        "/releases/ran-kirlian-many-futures-3/",
+        "/releases/ran-kirlian-mystical-veils/",
+        "/releases/ran-kirlian-nested-dreams/",
+        "/releases/ran-kirlian-selected-works-i/",
+        "/releases/ran-kirlian-selected-works-ii/",
+        "/releases/ran-kirlian-sleeper/",
+        "/releases/ran-kirlian-the-shape-of-memories/",
+        "/releases/ran-kirlian-the-woomh-files/",
+        "/releases/ran-kirlian-white-angel/",
+        "/releases/steve-brand-trust-and-remember/",
+        "/releases/synergy-1-an-altera-orbe-compilation/",
+        "/releases/vauxia-errante-cambrian-spirits/",
+        "/releases/vauxia-errante-cryogenia/",
+        "/releases/vauxia-errante-la-creation-du-monde/",
+        "/releases/vauxia-errante-primigenia/",
+        "/search/",
+        "/tags/",
+        "/tags/acoustic/",
+        "/tags/album/",
+        "/tags/altera-orbe/",
+        "/tags/ambient/",
+        "/tags/atmospheres/",
+        "/tags/berlin-school/",
+        "/tags/books/",
+        "/tags/bruno-sanfilippo/",
+        "/tags/chill-out/",
+        "/tags/chris-russell/",
+        "/tags/compilation/",
+        "/tags/cosmic-ambient/",
+        "/tags/cosmic/",
+        "/tags/dark-ambient/",
+        "/tags/drone/",
+        "/tags/electronic/",
+        "/tags/ep/",
+        "/tags/ethereal/",
+        "/tags/ethernautica/",
+        "/tags/experimental/",
+        "/tags/field-recordings/",
+        "/tags/flute/",
+        "/tags/isidro-castro/",
+        "/tags/jaja/",
+        "/tags/joxan-ruiz/",
+        "/tags/landru/",
+        "/tags/live/",
+        "/tags/lyra-8/",
+        "/tags/many-furures/",
+        "/tags/max-corbacho/",
+        "/tags/mindglide/",
+        "/tags/mini-album/",
+        "/tags/oophoi/",
+        "/tags/peter-james/",
+        "/tags/ran-kirlian/",
+        "/tags/relaxed-machinery/",
+        "/tags/review/",
+        "/tags/sample/",
+        "/tags/sci-fi/",
+        "/tags/science-fiction/",
+        "/tags/sequences/",
+        "/tags/soundtrack/",
+        "/tags/space-ambient/",
+        "/tags/steve-brand/",
+        "/tags/subterranean/",
+        "/tags/tribal-ambient/",
+        "/tags/vauxia-errante/",
+        "/tags/video/",
+        "/tags/woomh/",
+        "/tags/zero-ohms/"
+      ]
+    },
+    {
+      "url": "http://www.facebook.com/pages/Bruno-Sanfilippo/29330895230",
+      "status": "unverifiable",
+      "reason": "HTTP 400 from a bot-guarded site",
+      "httpStatus": 400,
+      "finalUrl": "https://www.facebook.com/pages/Bruno-Sanfilippo/29330895230",
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "http://www.isidroartmosphere.com/img/pintura/pintura.htm",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/isidro-castro/"
+      ]
+    },
+    {
+      "url": "http://www.landrumusic.com/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/synergy-1/",
+        "/releases/synergy-1-an-altera-orbe-compilation/"
+      ]
+    },
+    {
+      "url": "http://www.landrumusic.com/index.html",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/landru/"
+      ]
+    },
+    {
+      "url": "http://www.loungingsound.com/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "http://www.ne.jp/asahi/mieko/dragon/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "http://www.oophoi.com/",
+      "status": "unverifiable",
+      "reason": "HTTP 503 with a bot challenge or \"temporarily unavailable\" page",
+      "httpStatus": 503,
+      "pages": [
+        "/news/rk-oophoi-a-jaja/"
+      ]
+    },
+    {
+      "url": "http://www.radiowaves.de/",
+      "status": "unverifiable",
+      "reason": "HTTP 503 with a bot challenge or \"temporarily unavailable\" page",
+      "httpStatus": 503,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "http://www.rankirlian.com/",
+      "status": "unverifiable",
+      "reason": "HTTP 503 with a bot challenge or \"temporarily unavailable\" page",
+      "httpStatus": 503,
+      "pages": [
+        "/artists/ran-kirlian/"
+      ]
+    },
+    {
+      "url": "http://www.starsend.org/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "http://www.ultimathule.info/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "https://aatma.bandcamp.com/album/en-seier-2",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/new-releases-waterfront/"
+      ]
+    },
+    {
+      "url": "https://abreojos.net/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/new-woomh-releases-by-ran-kirlian/"
+      ]
+    },
+    {
+      "url": "https://alteraorbe.bandcamp.com/album/synergy-1-an-altera-orbe-compilation",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/releases/synergy-1-an-altera-orbe-compilation/"
+      ]
+    },
+    {
+      "url": "https://andrewlahiff.bandcamp.com/album/inner-worlds-returning",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/rm-january/"
+      ]
+    },
+    {
+      "url": "https://brokenharbour.bandcamp.com/album/the-geometry-of-shadows",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/rm-march1/"
+      ]
+    },
+    {
+      "url": "https://bruno-sanfilippo.com/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/",
+        "/news/bioma-bloom-a-catalyst/"
+      ]
+    },
+    {
+      "url": "https://chronotope-project.com/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/steve-brand-and-chronotope-project-new-releases/"
+      ]
+    },
+    {
+      "url": "https://chronotopeproject.bandcamp.com/album/chrysalis",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/rm-march1/"
+      ]
+    },
+    {
+      "url": "https://chronotopeproject.bandcamp.com/album/event-horizon",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/steve-brand-and-chronotope-project-new-releases/"
+      ]
+    },
+    {
+      "url": "https://disturbedearth.bandcamp.com/album/suburban-catacombs",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/rm-january/"
+      ]
+    },
+    {
+      "url": "https://electro-music.org/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "https://electroambientspace.com/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Arthur_C._Clarke",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/the-many-futures-of-ran-kirlian/"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Brian_Aldiss",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/the-many-futures-of-ran-kirlian/"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Carl_Sagan",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/rk-oophoi-a-jaja/"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Ixtab",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/releases/ran-kirlian-ixtab/"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Poul_Anderson",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/the-many-futures-of-ran-kirlian/"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Ray_Bradbury",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/the-many-futures-of-ran-kirlian/"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Robert_Silverberg",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/the-many-futures-of-ran-kirlian/"
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Stanis%C5%82aw_Lem",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/the-many-futures-of-ran-kirlian/"
+      ]
+    },
+    {
+      "url": "https://frore.bandcamp.com/album/shadowlands",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/rm-march2/"
+      ]
+    },
+    {
+      "url": "https://hypnagogue.net/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "https://jajaouterspace.bandcamp.com/album/cosmos-vol-i",
+      "status": "unverifiable",
+      "reason": "HTTP 404 from a bot-guarded site",
+      "httpStatus": 404,
+      "pages": [
+        "/news/rk-oophoi-a-jaja/"
+      ]
+    },
+    {
+      "url": "https://landru.bandcamp.com/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/landru/"
+      ]
+    },
+    {
+      "url": "https://landru.bandcamp.com/album/boira",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/landru/",
+        "/news/landru-boira/"
+      ]
+    },
+    {
+      "url": "https://landru.bandcamp.com/album/exobiology",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/landru/",
+        "/news/altera-orbe-opening/",
+        "/releases/landru-exobiology/"
+      ]
+    },
+    {
+      "url": "https://landru.bandcamp.com/album/facets",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/landru/",
+        "/news/new-music-by-landru-a-joxan-ruiz/",
+        "/releases/landru-facets/"
+      ]
+    },
+    {
+      "url": "https://landru.bandcamp.com/album/fimbria",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/landru/",
+        "/news/landrus-fimbria-review/",
+        "/news/september-releases-gaze-a-fimbria/",
+        "/releases/landru-fimbria/"
+      ]
+    },
+    {
+      "url": "https://landru.bandcamp.com/album/neurotransmitters",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/landru/",
+        "/news/altera-orbe-opening/",
+        "/releases/landru-neurotransmitters/"
+      ]
+    },
+    {
+      "url": "https://landru.bandcamp.com/album/rust",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/landru/",
+        "/news/altera-orbe-new-releases/",
+        "/releases/landru-rust/"
+      ]
+    },
+    {
+      "url": "https://landru.bandcamp.com/album/scotoma",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/landru/",
+        "/news/scotoma/",
+        "/releases/landru-scotoma/"
+      ]
+    },
+    {
+      "url": "https://landru.bandcamp.com/album/unda",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/landru/",
+        "/news/landru-unda/"
+      ]
+    },
+    {
+      "url": "https://landru.bandcamp.com/album/waterfront",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/landru/",
+        "/news/new-releases-waterfront/",
+        "/releases/ran-kirlian-landru-waterfront/"
+      ]
+    },
+    {
+      "url": "https://lowelllevene-sims.bandcamp.com/",
+      "status": "unverifiable",
+      "reason": "bot-guarded site redirected to https://lowelllevene-sims.bandcamp.com/track/my-enduring-but-well-meaning-ghosts",
+      "httpStatus": 200,
+      "finalUrl": "https://lowelllevene-sims.bandcamp.com/track/my-enduring-but-well-meaning-ghosts",
+      "pages": [
+        "/news/rm-releases/"
+      ]
+    },
+    {
+      "url": "https://maxcorbacho.bandcamp.com/album/the-ocean-inside",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/max-ocean/"
+      ]
+    },
+    {
+      "url": "https://maxcorbacho.com/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/",
+        "/news/bioma-bloom-a-catalyst/",
+        "/news/max-ocean/",
+        "/news/synergy-1/",
+        "/releases/ran-kirlian-formations/",
+        "/releases/synergy-1-an-altera-orbe-compilation/"
+      ]
+    },
+    {
+      "url": "https://mindglide.bandcamp.com/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/mindglide/"
+      ]
+    },
+    {
+      "url": "https://mindglide.bandcamp.com/album/cosmogenia",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/mindglide/",
+        "/news/mindglide-bandcamp-website/"
+      ]
+    },
+    {
+      "url": "https://mindglide.bandcamp.com/album/down-the-light",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/mindglide-bandcamp-website/",
+        "/releases/mindglide-down-the-light/"
+      ]
+    },
+    {
+      "url": "https://mindglide.bandcamp.com/album/present-absence",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/mindglide/",
+        "/news/mindglide-bandcamp-website/"
+      ]
+    },
+    {
+      "url": "https://mindglide.bandcamp.com/album/radiance",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/mindglide-bandcamp-website/",
+        "/releases/mindglide-radiance/"
+      ]
+    },
+    {
+      "url": "https://mindglide.bandcamp.com/album/tangent",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/mindglide/",
+        "/news/mindglide-bandcamp-website/"
+      ]
+    },
+    {
+      "url": "https://myspace.com/brunosanfilippo",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "https://myspace.com/maxcorbacho",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "https://myspace.com/rankirlian",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "https://peterjames9.bandcamp.com/album/landfall",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/new-releases-waterfront-2/"
+      ]
+    },
+    {
+      "url": "https://peterjames9.bandcamp.com/album/memento",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/new-releases-waterfront-2/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/the-many-futures-of-ran-kirlian/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/ataraxia",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/",
+        "/news/new-releases-from-vauxia-errante-and-ran-kirlian/",
+        "/releases/ran-kirlian-ataraxia/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/continuum",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/",
+        "/news/new-releases-waterfront-2/",
+        "/releases/ran-kirlian-continuum/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/cosmos-vol-i",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/",
+        "/news/rk-oophoi-a-jaja/",
+        "/releases/ran-kirlian-jaja-cosmos-i/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/dissolution",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/",
+        "/news/altera-orbe-opening/",
+        "/releases/ran-kirlian-dissolution/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/distant-signals",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/",
+        "/news/ran-kirlian-distant-signals/",
+        "/releases/ran-kirlian-distant-signals/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/elements-in-motion",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/",
+        "/releases/ran-kirlian-elements-in-motion/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/ethernautica-i",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/",
+        "/news/ran-kirlian-ethernautica-i/",
+        "/releases/ran-kirlian-ethernautica-i/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/ethernautica-ii",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/",
+        "/news/ran-kirlian-ethernautica-ii/",
+        "/releases/ran-kirlian-ethernautica-ii/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/ethernautica-iii",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/",
+        "/news/ran-kirlian-ethernautica-iii/",
+        "/releases/ran-kirlian-ethernautica-iii/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/fade-out",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/",
+        "/releases/ran-kirlian-fade-out/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/formations",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/",
+        "/releases/ran-kirlian-formations/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/isolated-landscapes",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/ixtab",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/",
+        "/news/new-woomh-releases-by-ran-kirlian/",
+        "/releases/ran-kirlian-ixtab/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/la-cueva-de-las-almas-perdidas",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/",
+        "/news/ran-kirlian-la-cueva-de-las-almas-perdidas/",
+        "/releases/ran-kirlian-la-cueva-de-las-almas-perdidas/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/limbo",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/los-bosques-sombr-os",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/",
+        "/news/altera-orbe-new-releases/",
+        "/releases/ran-kirlian-los-bosques-sombrios/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/maalesbark",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/",
+        "/news/new-woomh-releases-by-ran-kirlian/",
+        "/releases/ran-kirlian-maalesbark/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/many-futures-i",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/",
+        "/releases/ran-kirlian-many-futures-1/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/many-futures-ii",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/",
+        "/releases/ran-kirlian-many-futures-2/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/many-futures-iii",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/",
+        "/releases/ran-kirlian-many-futures-3/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/melting-point",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/mystical-veils",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/",
+        "/releases/ran-kirlian-mystical-veils/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/nested-dreams",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/",
+        "/news/new-woomh-releases-by-ran-kirlian/",
+        "/releases/ran-kirlian-nested-dreams/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/obscurity",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/oscviria",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/landru/",
+        "/artists/ran-kirlian/",
+        "/news/ovscviria-by-ran-kirlian-landru/",
+        "/releases/ran-kirlian-landru-oscviria/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/selected-works-i",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/",
+        "/news/altera-orbe-opening/",
+        "/releases/ran-kirlian-selected-works-i/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/selected-works-ii",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/",
+        "/news/altera-orbe-opening/",
+        "/releases/ran-kirlian-selected-works-ii/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/shore-of-darkness",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/sleeper",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/",
+        "/releases/ran-kirlian-sleeper/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/the-physics-of-heaven",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/",
+        "/news/rk-oophoi-a-jaja/",
+        "/releases/oophoi-ran-kirlian-the-physics-of-heaven/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/the-shape-of-memories",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/",
+        "/news/ran-kirlian-the-shape-of-memories/",
+        "/releases/ran-kirlian-the-shape-of-memories/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/the-woomh-files",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/",
+        "/releases/ran-kirlian-the-woomh-files/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/waterfront",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/",
+        "/news/new-releases-waterfront/"
+      ]
+    },
+    {
+      "url": "https://rankirlian.bandcamp.com/album/white-angel",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/ran-kirlian/",
+        "/news/ran-kirlian-white-angel/",
+        "/news/the-woomh-files-a-journey-of-almost-ten-years/",
+        "/releases/ran-kirlian-white-angel/"
+      ]
+    },
+    {
+      "url": "https://soundcloud.com/altera-orbe",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/",
+        "/404.html",
+        "/artists/",
+        "/artists/isidro-castro/",
+        "/artists/joxan-ruiz/",
+        "/artists/landru/",
+        "/artists/mindglide/",
+        "/artists/ran-kirlian/",
+        "/artists/vauxia-errante/",
+        "/catalog/",
+        "/links/",
+        "/news/",
+        "/news/altera-orbe-new-releases/",
+        "/news/altera-orbe-opening/",
+        "/news/altera-orbe-webstore-redirect/",
+        "/news/aor-features-2-new-artists-mindglide-a-isidro-castro/",
+        "/news/bioma-bloom-a-catalyst/",
+        "/news/formationsamystic/",
+        "/news/gaze-by-joxan-ruiz-reviewed/",
+        "/news/landru-boira/",
+        "/news/landru-unda/",
+        "/news/landrus-boira-reviewed/",
+        "/news/landrus-fimbria-review/",
+        "/news/max-ocean/",
+        "/news/mindglide-bandcamp-website/",
+        "/news/mindglide-steve-brand-a-zero-ohms/",
+        "/news/new-music-by-joxan-ruizasbrand/",
+        "/news/new-music-by-landru-a-joxan-ruiz/",
+        "/news/new-releases-from-vauxia-errante-and-ran-kirlian/",
+        "/news/new-releases-waterfront-2/",
+        "/news/new-releases-waterfront/",
+        "/news/new-woomh-releases-by-ran-kirlian/",
+        "/news/news-joxan-ruiz/",
+        "/news/nov2012/",
+        "/news/ovscviria-by-ran-kirlian-landru/",
+        "/news/page/2/",
+        "/news/page/3/",
+        "/news/page/4/",
+        "/news/page/5/",
+        "/news/ran-kirlian-distant-signals/",
+        "/news/ran-kirlian-ethernautica-i/",
+        "/news/ran-kirlian-ethernautica-ii/",
+        "/news/ran-kirlian-ethernautica-iii/",
+        "/news/ran-kirlian-la-cueva-de-las-almas-perdidas/",
+        "/news/ran-kirlian-playing-lyra-8-live/",
+        "/news/ran-kirlian-the-shape-of-memories/",
+        "/news/ran-kirlian-the-woomh-files-video-mix/",
+        "/news/ran-kirlian-white-angel/",
+        "/news/rk-oophoi-a-jaja/",
+        "/news/rm-january/",
+        "/news/rm-march1/",
+        "/news/rm-march2/",
+        "/news/rm-releases/",
+        "/news/scotoma/",
+        "/news/september-releases-gaze-a-fimbria/",
+        "/news/sonic-immersion-review1/",
+        "/news/steve-brand-and-chronotope-project-new-releases/",
+        "/news/synergy-1/",
+        "/news/the-many-futures-of-ran-kirlian/",
+        "/news/the-woomh-files-a-journey-of-almost-ten-years/",
+        "/news/vauxia-new/",
+        "/news/vauxia-woomh1/",
+        "/news/woomh-series/",
+        "/releases/isidro-castro-flight-paths-vol-1/",
+        "/releases/joxan-ruiz-blue-radiance/",
+        "/releases/joxan-ruiz-gaze/",
+        "/releases/joxan-ruiz-nostromo-diaries/",
+        "/releases/joxan-ruiz-space-between/",
+        "/releases/landru-exobiology/",
+        "/releases/landru-facets/",
+        "/releases/landru-fimbria/",
+        "/releases/landru-neurotransmitters/",
+        "/releases/landru-rust/",
+        "/releases/landru-scotoma/",
+        "/releases/mindglide-down-the-light/",
+        "/releases/mindglide-radiance/",
+        "/releases/oophoi-ran-kirlian-the-physics-of-heaven/",
+        "/releases/ran-kirlian-ataraxia/",
+        "/releases/ran-kirlian-continuum/",
+        "/releases/ran-kirlian-dissolution/",
+        "/releases/ran-kirlian-distant-signals/",
+        "/releases/ran-kirlian-elements-in-motion/",
+        "/releases/ran-kirlian-ethernautica-i/",
+        "/releases/ran-kirlian-ethernautica-ii/",
+        "/releases/ran-kirlian-ethernautica-iii/",
+        "/releases/ran-kirlian-fade-out/",
+        "/releases/ran-kirlian-formations/",
+        "/releases/ran-kirlian-ixtab/",
+        "/releases/ran-kirlian-jaja-cosmos-i/",
+        "/releases/ran-kirlian-la-cueva-de-las-almas-perdidas/",
+        "/releases/ran-kirlian-landru-oscviria/",
+        "/releases/ran-kirlian-landru-waterfront/",
+        "/releases/ran-kirlian-los-bosques-sombrios/",
+        "/releases/ran-kirlian-maalesbark/",
+        "/releases/ran-kirlian-many-futures-1/",
+        "/releases/ran-kirlian-many-futures-2/",
+        "/releases/ran-kirlian-many-futures-3/",
+        "/releases/ran-kirlian-mystical-veils/",
+        "/releases/ran-kirlian-nested-dreams/",
+        "/releases/ran-kirlian-selected-works-i/",
+        "/releases/ran-kirlian-selected-works-ii/",
+        "/releases/ran-kirlian-sleeper/",
+        "/releases/ran-kirlian-the-shape-of-memories/",
+        "/releases/ran-kirlian-the-woomh-files/",
+        "/releases/ran-kirlian-white-angel/",
+        "/releases/steve-brand-trust-and-remember/",
+        "/releases/synergy-1-an-altera-orbe-compilation/",
+        "/releases/vauxia-errante-cambrian-spirits/",
+        "/releases/vauxia-errante-cryogenia/",
+        "/releases/vauxia-errante-la-creation-du-monde/",
+        "/releases/vauxia-errante-primigenia/",
+        "/search/",
+        "/tags/",
+        "/tags/acoustic/",
+        "/tags/album/",
+        "/tags/altera-orbe/",
+        "/tags/ambient/",
+        "/tags/atmospheres/",
+        "/tags/berlin-school/",
+        "/tags/books/",
+        "/tags/bruno-sanfilippo/",
+        "/tags/chill-out/",
+        "/tags/chris-russell/",
+        "/tags/compilation/",
+        "/tags/cosmic-ambient/",
+        "/tags/cosmic/",
+        "/tags/dark-ambient/",
+        "/tags/drone/",
+        "/tags/electronic/",
+        "/tags/ep/",
+        "/tags/ethereal/",
+        "/tags/ethernautica/",
+        "/tags/experimental/",
+        "/tags/field-recordings/",
+        "/tags/flute/",
+        "/tags/isidro-castro/",
+        "/tags/jaja/",
+        "/tags/joxan-ruiz/",
+        "/tags/landru/",
+        "/tags/live/",
+        "/tags/lyra-8/",
+        "/tags/many-furures/",
+        "/tags/max-corbacho/",
+        "/tags/mindglide/",
+        "/tags/mini-album/",
+        "/tags/oophoi/",
+        "/tags/peter-james/",
+        "/tags/ran-kirlian/",
+        "/tags/relaxed-machinery/",
+        "/tags/review/",
+        "/tags/sample/",
+        "/tags/sci-fi/",
+        "/tags/science-fiction/",
+        "/tags/sequences/",
+        "/tags/soundtrack/",
+        "/tags/space-ambient/",
+        "/tags/steve-brand/",
+        "/tags/subterranean/",
+        "/tags/tribal-ambient/",
+        "/tags/vauxia-errante/",
+        "/tags/video/",
+        "/tags/woomh/",
+        "/tags/zero-ohms/"
+      ]
+    },
+    {
+      "url": "https://soundcloud.com/joxan-ruiz",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/joxan-ruiz/"
+      ]
+    },
+    {
+      "url": "https://soundcloud.com/mindglide",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/mindglide/"
+      ]
+    },
+    {
+      "url": "https://soundcloud.com/ran-kirlian/sets/ran-kirlian-landru",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/new-releases-waterfront/"
+      ]
+    },
+    {
+      "url": "https://spottedpeccary.com/artists/chris-russell/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/bioma-bloom-a-catalyst/"
+      ]
+    },
+    {
+      "url": "https://steve-brand.bandcamp.com/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/bioma-bloom-a-catalyst/",
+        "/news/mindglide-steve-brand-a-zero-ohms/",
+        "/news/steve-brand-and-chronotope-project-new-releases/"
+      ]
+    },
+    {
+      "url": "https://steve-brand.bandcamp.com/album/bridge-to-nowhere-2013-re-release",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/rm-march2/"
+      ]
+    },
+    {
+      "url": "https://steve-brand.bandcamp.com/album/cahokia-2011-re-release",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/new-music-by-joxan-ruizasbrand/",
+        "/news/rm-releases/"
+      ]
+    },
+    {
+      "url": "https://steve-brand.bandcamp.com/album/catalyst",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/bioma-bloom-a-catalyst/"
+      ]
+    },
+    {
+      "url": "https://steve-brand.bandcamp.com/album/our-true-nature-2016-re-issue",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/rm-march1/"
+      ]
+    },
+    {
+      "url": "https://steve-brand.bandcamp.com/album/over-soul",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/steve-brand-and-chronotope-project-new-releases/"
+      ]
+    },
+    {
+      "url": "https://steve-brand.bandcamp.com/album/she-covers-the-sky-2013-re-release",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/mindglide-steve-brand-a-zero-ohms/"
+      ]
+    },
+    {
+      "url": "https://steve-brand.bandcamp.com/album/spiritual-science-2014-re-release",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/new-releases-waterfront/"
+      ]
+    },
+    {
+      "url": "https://steve-brand.bandcamp.com/album/subtle-movements-inside",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/rm-releases/"
+      ]
+    },
+    {
+      "url": "https://steve-brand.bandcamp.com/album/sunprints-2012-re-release",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/rm-january/"
+      ]
+    },
+    {
+      "url": "https://steve-brand.bandcamp.com/album/the-great-hoop-2016-re-issue",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/new-music-by-joxan-ruizasbrand/"
+      ]
+    },
+    {
+      "url": "https://steve-brand.bandcamp.com/album/trust-and-remember-e-p",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/new-music-by-joxan-ruizasbrand/",
+        "/releases/steve-brand-trust-and-remember/"
+      ]
+    },
+    {
+      "url": "https://stillstream.com/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "https://twitter.com/AlteraOrbe",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/",
+        "/404.html",
+        "/artists/",
+        "/artists/isidro-castro/",
+        "/artists/joxan-ruiz/",
+        "/artists/landru/",
+        "/artists/mindglide/",
+        "/artists/ran-kirlian/",
+        "/artists/vauxia-errante/",
+        "/catalog/",
+        "/links/",
+        "/news/",
+        "/news/altera-orbe-new-releases/",
+        "/news/altera-orbe-opening/",
+        "/news/altera-orbe-webstore-redirect/",
+        "/news/aor-features-2-new-artists-mindglide-a-isidro-castro/",
+        "/news/bioma-bloom-a-catalyst/",
+        "/news/formationsamystic/",
+        "/news/gaze-by-joxan-ruiz-reviewed/",
+        "/news/landru-boira/",
+        "/news/landru-unda/",
+        "/news/landrus-boira-reviewed/",
+        "/news/landrus-fimbria-review/",
+        "/news/max-ocean/",
+        "/news/mindglide-bandcamp-website/",
+        "/news/mindglide-steve-brand-a-zero-ohms/",
+        "/news/new-music-by-joxan-ruizasbrand/",
+        "/news/new-music-by-landru-a-joxan-ruiz/",
+        "/news/new-releases-from-vauxia-errante-and-ran-kirlian/",
+        "/news/new-releases-waterfront-2/",
+        "/news/new-releases-waterfront/",
+        "/news/new-woomh-releases-by-ran-kirlian/",
+        "/news/news-joxan-ruiz/",
+        "/news/nov2012/",
+        "/news/ovscviria-by-ran-kirlian-landru/",
+        "/news/page/2/",
+        "/news/page/3/",
+        "/news/page/4/",
+        "/news/page/5/",
+        "/news/ran-kirlian-distant-signals/",
+        "/news/ran-kirlian-ethernautica-i/",
+        "/news/ran-kirlian-ethernautica-ii/",
+        "/news/ran-kirlian-ethernautica-iii/",
+        "/news/ran-kirlian-la-cueva-de-las-almas-perdidas/",
+        "/news/ran-kirlian-playing-lyra-8-live/",
+        "/news/ran-kirlian-the-shape-of-memories/",
+        "/news/ran-kirlian-the-woomh-files-video-mix/",
+        "/news/ran-kirlian-white-angel/",
+        "/news/rk-oophoi-a-jaja/",
+        "/news/rm-january/",
+        "/news/rm-march1/",
+        "/news/rm-march2/",
+        "/news/rm-releases/",
+        "/news/scotoma/",
+        "/news/september-releases-gaze-a-fimbria/",
+        "/news/sonic-immersion-review1/",
+        "/news/steve-brand-and-chronotope-project-new-releases/",
+        "/news/synergy-1/",
+        "/news/the-many-futures-of-ran-kirlian/",
+        "/news/the-woomh-files-a-journey-of-almost-ten-years/",
+        "/news/vauxia-new/",
+        "/news/vauxia-woomh1/",
+        "/news/woomh-series/",
+        "/releases/isidro-castro-flight-paths-vol-1/",
+        "/releases/joxan-ruiz-blue-radiance/",
+        "/releases/joxan-ruiz-gaze/",
+        "/releases/joxan-ruiz-nostromo-diaries/",
+        "/releases/joxan-ruiz-space-between/",
+        "/releases/landru-exobiology/",
+        "/releases/landru-facets/",
+        "/releases/landru-fimbria/",
+        "/releases/landru-neurotransmitters/",
+        "/releases/landru-rust/",
+        "/releases/landru-scotoma/",
+        "/releases/mindglide-down-the-light/",
+        "/releases/mindglide-radiance/",
+        "/releases/oophoi-ran-kirlian-the-physics-of-heaven/",
+        "/releases/ran-kirlian-ataraxia/",
+        "/releases/ran-kirlian-continuum/",
+        "/releases/ran-kirlian-dissolution/",
+        "/releases/ran-kirlian-distant-signals/",
+        "/releases/ran-kirlian-elements-in-motion/",
+        "/releases/ran-kirlian-ethernautica-i/",
+        "/releases/ran-kirlian-ethernautica-ii/",
+        "/releases/ran-kirlian-ethernautica-iii/",
+        "/releases/ran-kirlian-fade-out/",
+        "/releases/ran-kirlian-formations/",
+        "/releases/ran-kirlian-ixtab/",
+        "/releases/ran-kirlian-jaja-cosmos-i/",
+        "/releases/ran-kirlian-la-cueva-de-las-almas-perdidas/",
+        "/releases/ran-kirlian-landru-oscviria/",
+        "/releases/ran-kirlian-landru-waterfront/",
+        "/releases/ran-kirlian-los-bosques-sombrios/",
+        "/releases/ran-kirlian-maalesbark/",
+        "/releases/ran-kirlian-many-futures-1/",
+        "/releases/ran-kirlian-many-futures-2/",
+        "/releases/ran-kirlian-many-futures-3/",
+        "/releases/ran-kirlian-mystical-veils/",
+        "/releases/ran-kirlian-nested-dreams/",
+        "/releases/ran-kirlian-selected-works-i/",
+        "/releases/ran-kirlian-selected-works-ii/",
+        "/releases/ran-kirlian-sleeper/",
+        "/releases/ran-kirlian-the-shape-of-memories/",
+        "/releases/ran-kirlian-the-woomh-files/",
+        "/releases/ran-kirlian-white-angel/",
+        "/releases/steve-brand-trust-and-remember/",
+        "/releases/synergy-1-an-altera-orbe-compilation/",
+        "/releases/vauxia-errante-cambrian-spirits/",
+        "/releases/vauxia-errante-cryogenia/",
+        "/releases/vauxia-errante-la-creation-du-monde/",
+        "/releases/vauxia-errante-primigenia/",
+        "/search/",
+        "/tags/",
+        "/tags/acoustic/",
+        "/tags/album/",
+        "/tags/altera-orbe/",
+        "/tags/ambient/",
+        "/tags/atmospheres/",
+        "/tags/berlin-school/",
+        "/tags/books/",
+        "/tags/bruno-sanfilippo/",
+        "/tags/chill-out/",
+        "/tags/chris-russell/",
+        "/tags/compilation/",
+        "/tags/cosmic-ambient/",
+        "/tags/cosmic/",
+        "/tags/dark-ambient/",
+        "/tags/drone/",
+        "/tags/electronic/",
+        "/tags/ep/",
+        "/tags/ethereal/",
+        "/tags/ethernautica/",
+        "/tags/experimental/",
+        "/tags/field-recordings/",
+        "/tags/flute/",
+        "/tags/isidro-castro/",
+        "/tags/jaja/",
+        "/tags/joxan-ruiz/",
+        "/tags/landru/",
+        "/tags/live/",
+        "/tags/lyra-8/",
+        "/tags/many-furures/",
+        "/tags/max-corbacho/",
+        "/tags/mindglide/",
+        "/tags/mini-album/",
+        "/tags/oophoi/",
+        "/tags/peter-james/",
+        "/tags/ran-kirlian/",
+        "/tags/relaxed-machinery/",
+        "/tags/review/",
+        "/tags/sample/",
+        "/tags/sci-fi/",
+        "/tags/science-fiction/",
+        "/tags/sequences/",
+        "/tags/soundtrack/",
+        "/tags/space-ambient/",
+        "/tags/steve-brand/",
+        "/tags/subterranean/",
+        "/tags/tribal-ambient/",
+        "/tags/vauxia-errante/",
+        "/tags/video/",
+        "/tags/woomh/",
+        "/tags/zero-ohms/"
+      ]
+    },
+    {
+      "url": "https://vauxiaerrante.bandcamp.com/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/vauxia-errante/",
+        "/news/new-releases-from-vauxia-errante-and-ran-kirlian/",
+        "/news/synergy-1/",
+        "/releases/synergy-1-an-altera-orbe-compilation/"
+      ]
+    },
+    {
+      "url": "https://vauxiaerrante.bandcamp.com/album/cambrian-spirits",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/vauxia-errante/",
+        "/releases/vauxia-errante-cambrian-spirits/"
+      ]
+    },
+    {
+      "url": "https://vauxiaerrante.bandcamp.com/album/cryogenia",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/vauxia-errante/",
+        "/news/altera-orbe-new-releases/",
+        "/releases/vauxia-errante-cryogenia/"
+      ]
+    },
+    {
+      "url": "https://vauxiaerrante.bandcamp.com/album/la-creation-du-monde",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/vauxia-errante/",
+        "/news/vauxia-woomh1/",
+        "/releases/vauxia-errante-la-creation-du-monde/"
+      ]
+    },
+    {
+      "url": "https://vauxiaerrante.bandcamp.com/album/primigenia",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/artists/vauxia-errante/",
+        "/news/new-releases-from-vauxia-errante-and-ran-kirlian/",
+        "/releases/vauxia-errante-primigenia/"
+      ]
+    },
+    {
+      "url": "https://vegasaur.com/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/ran-kirlian-the-woomh-files-video-mix/"
+      ]
+    },
+    {
+      "url": "https://voidmusic1.bandcamp.com/album/bloom",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/bioma-bloom-a-catalyst/"
+      ]
+    },
+    {
+      "url": "https://voidmusic1.bandcamp.com/album/portal",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/rm-march2/"
+      ]
+    },
+    {
+      "url": "https://w.soundcloud.com/player/?url=http%3A%2F%2Fapi.soundcloud.com%2Fplaylists%2F4978139",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/rk-oophoi-a-jaja/"
+      ]
+    },
+    {
+      "url": "https://w.soundcloud.com/player/?url=http%3A%2F%2Fapi.soundcloud.com%2Fplaylists%2F4978614",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/rk-oophoi-a-jaja/"
+      ]
+    },
+    {
+      "url": "https://w.soundcloud.com/player/?url=http%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F72179901",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/max-ocean/"
+      ]
+    },
+    {
+      "url": "https://w.soundcloud.com/player/?url=http%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F72180489",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/max-ocean/"
+      ]
+    },
+    {
+      "url": "https://w.soundcloud.com/player/?url=http%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F72225239",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/synergy-1/"
+      ]
+    },
+    {
+      "url": "https://w.soundcloud.com/player/?url=http%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F75426575",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/scotoma/"
+      ]
+    },
+    {
+      "url": "https://w.soundcloud.com/player/?url=http%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F75429392",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/vauxia-woomh1/"
+      ]
+    },
+    {
+      "url": "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/104096045&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/ran-kirlian-the-shape-of-memories/"
+      ]
+    },
+    {
+      "url": "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/512527356&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/ran-kirlian-distant-signals/"
+      ]
+    },
+    {
+      "url": "https://windandwire.blogspot.com/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "https://www.discogs.com/es/Joxan-Ruiz-Gaze/master/489323",
+      "status": "unverifiable",
+      "reason": "HTTP 403 with a bot challenge or \"temporarily unavailable\" page",
+      "httpStatus": 403,
+      "pages": [
+        "/news/gaze-by-joxan-ruiz-reviewed/"
+      ]
+    },
+    {
+      "url": "https://www.ei-mag.com/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "https://www.hos.com/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "https://www.last.fm/es/music/Bruno+Sanfilippo",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "https://www.last.fm/es/music/Max+Corbacho",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "https://www.last.fm/es/music/Ran+Kirlian",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "https://www.rankirlian.com",
+      "status": "unverifiable",
+      "reason": "HTTP 503 with a bot challenge or \"temporarily unavailable\" page",
+      "httpStatus": 503,
+      "finalUrl": "https://www.rankirlian.com/",
+      "pages": [
+        "/news/new-releases-from-vauxia-errante-and-ran-kirlian/"
+      ]
+    },
+    {
+      "url": "https://www.rankirlian.com/",
+      "status": "unverifiable",
+      "reason": "HTTP 503 with a bot challenge or \"temporarily unavailable\" page",
+      "httpStatus": 503,
+      "pages": [
+        "/news/synergy-1/",
+        "/releases/synergy-1-an-altera-orbe-compilation/"
+      ]
+    },
+    {
+      "url": "https://www.sonicimmersion.org/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/",
+        "/news/sonic-immersion-review1/"
+      ]
+    },
+    {
+      "url": "https://www.sonicimmersion.org/oophoi-ran-kirlian-the-physics-of-heaven/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/sonic-immersion-review1/"
+      ]
+    },
+    {
+      "url": "https://www.sonicimmersion.org/ran-kirlian-distant-signals/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/releases/ran-kirlian-distant-signals/"
+      ]
+    },
+    {
+      "url": "https://www.sonicimmersion.org/ran-kirlian-jaja-cosmos-vol-1/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/releases/ran-kirlian-jaja-cosmos-i/"
+      ]
+    },
+    {
+      "url": "https://www.synthtopia.com/",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "https://www.thecosmicisland.com/index.htm",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/embed/QIElEGuiXe8",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/ran-kirlian-playing-lyra-8-live/"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/embed/TjmWftCWU-M",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/ran-kirlian-the-woomh-files-video-mix/"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/embed/rMV6Nxb2qoQ",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/ran-kirlian-white-angel/"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/user/ad21musicdotcom",
+      "status": "redirected",
+      "reason": "redirected to https://www.youtube.com/user/ad21musicdotcom?cbrd=1&ucbcb=1",
+      "httpStatus": 200,
+      "finalUrl": "https://www.youtube.com/user/ad21musicdotcom?cbrd=1&ucbcb=1",
+      "pages": [
+        "/links/"
+      ]
+    },
+    {
+      "url": "https://zeroohms.bandcamp.com/album/369",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/mindglide-steve-brand-a-zero-ohms/"
+      ]
+    },
+    {
+      "url": "https://zeroohms.bandcamp.com/album/worlds-afterworlds",
+      "status": "ok",
+      "reason": "HTTP 200",
+      "httpStatus": 200,
+      "pages": [
+        "/news/rm-releases/"
+      ]
+    }
+  ]
+}

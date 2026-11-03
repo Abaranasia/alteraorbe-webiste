@@ -14,7 +14,7 @@ cover: "../../assets/news/2012/07/NL5-Bioma.jpg"
 legacyUrl: "/2012/07/13/bioma-bloom-a-catalyst/"
 ---
 
-This month we bring you **BIOMA,** the newest and long awaited collaboration from spanish ambient masters [Bruno Sanfilippo](http://bruno-sanfilippo.com/) and [Max Corbacho](https://maxcorbacho.com/) and the lastest releases from our partners from **Relaxed Machinery**, two great masterworks, Bloom and Catalyst, from the top artists [Chris Russell](https://spottedpeccary.com/artists/chris-russell/) and [Steve Brand](https://steve-brand.bandcamp.com/).
+This month we bring you **BIOMA,** the newest and long awaited collaboration from spanish ambient masters [Bruno Sanfilippo](https://bruno-sanfilippo.com/) and [Max Corbacho](https://maxcorbacho.com/) and the lastest releases from our partners from **Relaxed Machinery**, two great masterworks, Bloom and Catalyst, from the top artists [Chris Russell](https://spottedpeccary.com/artists/chris-russell/) and [Steve Brand](https://steve-brand.bandcamp.com/).
 
 ##### ![](../../assets/news/2012/07/NL5-Bioma.jpg)**Bruno Sanfilippo & Max Corbacho - BIOMA \[ad113\]**
 

@@ -51,17 +51,12 @@ test('classifyHref: category archives map through "category/<slug>" routes', () 
   assert.deepEqual(classifyHref('http://alteraorbe.es/category/other/', withCategory), { kind: 'unresolved' });
 });
 
-test('classifyHref: /download/ files become root-relative public downloads', () => {
+test('classifyHref: files under the old /download/ folder are recognised', () => {
   assert.deepEqual(classifyHref('http://alteraorbe.es/download/Altera Orbe - Synergy 1.zip', routes), {
     kind: 'download',
     fileName: 'Altera Orbe - Synergy 1.zip',
-    to: '/download/Altera%20Orbe%20-%20Synergy%201.zip',
   });
-  assert.deepEqual(classifyHref('/download/a%20b.zip', routes), {
-    kind: 'download',
-    fileName: 'a b.zip',
-    to: '/download/a%20b.zip',
-  });
+  assert.deepEqual(classifyHref('/download/a%20b.zip', routes), { kind: 'download', fileName: 'a b.zip' });
 });
 
 test('classifyHref: unknown internal paths are unresolved', () => {
@@ -85,4 +80,34 @@ test('rewriteHtmlUrls: rewrites img src and anchors, unwraps when asked', () => 
     },
   });
   assert.equal(out, '<p><img class="a" src="../a.jpg" alt="A"> <a href="/p/" target="_blank">P</a> D</p>');
+});
+
+test('rewriteHtmlUrls: remove strips the anchor and drops a block left with only its text', () => {
+  const remove = { image: () => undefined, link: () => ({ remove: true }) };
+  const html = '<p>Intro</p>\n<p><a href="/download/x.zip">Download X</a></p>\n<p>End</p>';
+  assert.equal(rewriteHtmlUrls(html, remove), '<p>Intro</p>\n\n<p>End</p>');
+  assert.equal(rewriteHtmlUrls('<h4 class="linked"> <a href="/d/x.zip"><strong>Get X</strong></a><br></h4>', remove), '');
+});
+
+test('rewriteHtmlUrls: remove keeps the anchor text when the block has other content', () => {
+  const remove = { image: () => undefined, link: () => ({ remove: true }) };
+  assert.equal(rewriteHtmlUrls('<p>Grab <a href="/d/x.zip">the file</a> now.</p>', remove), '<p>Grab the file now.</p>');
+});
+
+test('rewriteHtmlUrls: embed rewrites or removes iframes by src', () => {
+  const html =
+    '<p>Listen:</p>\n<iframe width="100%" src="https://old.example/player?a=1&amp;b=2"></iframe>\n<iframe src="https://gone.example/e"></iframe><iframe src="https://fine.example/"></iframe>';
+  const out = rewriteHtmlUrls(html, {
+    image: () => undefined,
+    link: () => ({}),
+    embed: (src) => {
+      if (src === 'https://old.example/player?a=1&b=2') return { src: 'https://new.example/player' };
+      if (src === 'https://gone.example/e') return { remove: true };
+      return {};
+    },
+  });
+  assert.equal(
+    out,
+    '<p>Listen:</p>\n<iframe width="100%" src="https://new.example/player"></iframe>\n<iframe src="https://fine.example/"></iframe>',
+  );
 });

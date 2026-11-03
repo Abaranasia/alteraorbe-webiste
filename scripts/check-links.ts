@@ -11,12 +11,6 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { collectIds, extractRefs, listFiles, resolveRef } from './lib/link-check.ts';
 
-/**
- * Files referenced by the migrated content that do not exist yet (see scripts/migrate/report.md,
- * "Required download files"). Reported as warnings until they are placed in public/.
- */
-const KNOWN_MISSING = new Set(['download/Altera Orbe - Synergy 1.zip']);
-
 const { values } = parseArgs({
   options: {
     dist: { type: 'string', default: 'dist' },
@@ -45,7 +39,6 @@ const idsOf = (file: string): Set<string> => {
 };
 
 const broken: { page: string; ref: string; reason: string }[] = [];
-const warnings = new Map<string, string[]>();
 let checked = 0;
 let external = 0;
 
@@ -58,8 +51,7 @@ for (const [file, source] of html) {
     if (target.kind !== 'internal') continue;
     checked += 1;
     if (!files.has(target.file)) {
-      if (KNOWN_MISSING.has(target.file)) warnings.set(target.file, [...(warnings.get(target.file) ?? []), pagePath]);
-      else broken.push({ page: pagePath, ref, reason: 'missing file' });
+      broken.push({ page: pagePath, ref, reason: 'missing file' });
       continue;
     }
     if (target.fragment && target.file.endsWith('.html') && !idsOf(target.file).has(target.fragment)) {
@@ -71,9 +63,6 @@ for (const [file, source] of html) {
 process.stdout.write(
   `check-links: ${pages.length} pages, ${checked} internal references checked, ${external} external skipped.\n`,
 );
-for (const [file, from] of warnings) {
-  process.stdout.write(`  WARNING known missing file /${file} (linked from ${[...new Set(from)].join(', ')})\n`);
-}
 if (broken.length) {
   for (const b of broken) process.stdout.write(`  BROKEN ${b.page} -> ${b.ref} (${b.reason})\n`);
   process.stdout.write(`check-links: ${broken.length} broken reference(s).\n`);

@@ -2,10 +2,8 @@
 name: "Joxan Ruíz"
 photo: "../../assets/artists/2019/07/joxan-big.jpg"
 links:
-  - label: "Joxan Ruiz profile at relaxed Machinery Community"
-    url: "http://relaxedmachinery.ning.com/profile/JoxanRuiz"
   - label: "Joxan Ruiz at Soundcloud"
-    url: "http://soundcloud.com/joxan-ruiz"
+    url: "https://soundcloud.com/joxan-ruiz"
 legacyUrl: "/2019/07/29/joxan-ruiz/"
 ---
 

@@ -12,6 +12,7 @@
     "test:lib": "node --test \"src/lib/**/*.test.ts\"",
     "test:migrate": "node --test \"scripts/migrate/test/**/*.test.ts\"",
     "check:links": "node scripts/check-links.ts",
+    "check:external": "node scripts/check-external-links.ts",
     "migrate": "node scripts/migrate/cli.ts"
   },
   "engines": {

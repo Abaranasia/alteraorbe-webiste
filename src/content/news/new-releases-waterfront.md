@@ -30,7 +30,7 @@ Textures and grooves were combined live by the two artists on The\_BlueRoom stud
 
 Waterfront is available in limited CDr Digipack format, FLAC loseless format and MP3 at 256kbps format at [Ran Kirlian Bandcamp](https://rankirlian.bandcamp.com/album/waterfront) and [Landru Bandcamp](https://landru.bandcamp.com/album/waterfront) sites.
 
-Check out 3 complete tracks at [Ran Kirlian' soundcloud](http://soundcloud.com/ran-kirlian/sets/ran-kirlian-landru).
+Check out 3 complete tracks at [Ran Kirlian' soundcloud](https://soundcloud.com/ran-kirlian/sets/ran-kirlian-landru).
 
 ##### ![en seier](../../assets/news/2012/05/NL-en-seiner.jpg)[åpne sinn | en seier](https://aatma.bandcamp.com/album/en-seier-2)
 
