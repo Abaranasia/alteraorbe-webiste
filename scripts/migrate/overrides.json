@@ -19,6 +19,18 @@
     "Joxan Ruiz": "Joxan Ruíz"
   },
   "releases": {
+    "AOR0003": {
+      "year": 2009,
+      "note": "Year from the Bandcamp page (released January 1, 2009) and the rankirlian.com releases list (2009), which agree."
+    },
+    "AOR0004": {
+      "year": 2007,
+      "note": "Year from the Bandcamp page (released January 1, 2007) and the rankirlian.com releases list (2007), which agree."
+    },
+    "AOR0005": {
+      "year": 2007,
+      "note": "Year from the Bandcamp page (released February 2, 2007) and the rankirlian.com releases list (2007), which agree."
+    },
     "AOR0006": {
       "year": 2012,
       "note": "Year cross-checked: artist bio discography and earliest news post announcing the release agree."
@@ -39,9 +51,17 @@
       "year": 2012,
       "note": "Year cross-checked: artist bio discography and earliest news post announcing the release agree."
     },
+    "AOR0012": {
+      "year": 2007,
+      "note": "Year from the Mindglide Bandcamp page (released January 1, 2007)."
+    },
     "AOR0013": {
       "year": 2013,
       "note": "Year cross-checked: artist bio discography and earliest news post announcing the release agree."
+    },
+    "AOR0014": {
+      "year": 2012,
+      "note": "Year supplied by the label owner."
     },
     "AOR0015": {
       "year": 2013,
@@ -58,6 +78,26 @@
     "AOR0019": {
       "year": 2013,
       "note": "Year cross-checked: artist bio discography and earliest news post announcing the release agree."
+    },
+    "AOR0020": {
+      "year": 2008,
+      "note": "Year from the Mindglide Bandcamp page (released January 1, 2008)."
+    },
+    "AOR0021": {
+      "year": 2003,
+      "note": "Year from the Bandcamp page (released June 1, 2003) and the rankirlian.com releases list (2003), which agree."
+    },
+    "AOR0022": {
+      "year": 2004,
+      "note": "Year from the Bandcamp page (released February 2, 2004) and the rankirlian.com releases list (2004), which agree."
+    },
+    "AOR0023": {
+      "year": 2004,
+      "note": "Year from the Bandcamp page (released June 1, 2004) and the rankirlian.com releases list (2004), which agree."
+    },
+    "AOR0025": {
+      "year": 2014,
+      "note": "Year from the Landru Bandcamp page (released September 25, 2014)."
     },
     "AOR0031": {
       "year": 2019,
@@ -87,6 +127,10 @@
       "bandcampUrl": "https://rankirlian.bandcamp.com/album/many-futures-i",
       "note": "The WP post linked to /album/maalesbark by mistake. Correct URL taken from the Ran Kirlian bio discography (same pattern as many-futures-ii/-iii); verified online (Bandcamp page 'Many Futures I', 3 tracks, 25:03). Year 2018: artist bio discography and the Bandcamp page (released September 4, 2018) agree; the 2019 news post is a later round-up.",
       "year": 2018
+    },
+    "AOREP102": {
+      "year": 2018,
+      "note": "Year from the Bandcamp page (released December 9, 2018) and the rankirlian.com releases list (2018), which agree."
     },
     "AORS001": {
       "bandcampUrl": "https://alteraorbe.bandcamp.com/album/synergy-1-an-altera-orbe-compilation",

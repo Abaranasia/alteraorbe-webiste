@@ -4,7 +4,7 @@ catalogNumber: "AOR0003"
 series: "AOR"
 artists:
   - "Ran Kirlian"
-year: null
+year: 2009
 cover: "../../assets/releases/2019/08/Dissolution.jpg"
 tracks:
   - number: 1

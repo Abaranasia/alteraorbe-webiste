@@ -4,7 +4,7 @@ catalogNumber: "AOR0020"
 series: "AOR"
 artists:
   - "Mindglide"
-year: null
+year: 2008
 cover: "../../assets/releases/2019/08/RADIANCE.jpg"
 tracks:
   - number: 1

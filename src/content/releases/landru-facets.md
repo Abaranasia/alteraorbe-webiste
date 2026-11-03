@@ -4,7 +4,7 @@ catalogNumber: "AOR0025"
 series: "AOR"
 artists:
   - "Landru"
-year: null
+year: 2014
 cover: "../../assets/releases/2019/08/Facets.jpg"
 tracks:
   - disc: 1

@@ -4,7 +4,7 @@ catalogNumber: "AOR0005"
 series: "AOR"
 artists:
   - "Ran Kirlian"
-year: null
+year: 2007
 cover: "../../assets/releases/2019/08/Selected-Works-II.jpg"
 tracks:
   - number: 1

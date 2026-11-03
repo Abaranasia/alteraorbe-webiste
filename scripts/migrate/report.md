@@ -53,27 +53,27 @@ mastering and reissue years are never used. Set missing years in `scripts/migrat
 | --- | --- | --- |
 | AOR0001 | 2007 | text: "Exobiology is the first published work by Landru which was released in 2007." |
 | AOR0002 | 2011 | text: "Yes, "Neurotransmitters" is the first purely ambient-infused album of Landru, released in November, 2011." |
-| AOR0003 | MISSING | — |
-| AOR0004 | MISSING | — |
-| AOR0005 | MISSING | — |
+| AOR0003 | 2009 | override |
+| AOR0004 | 2007 | override |
+| AOR0005 | 2007 | override |
 | AOR0006 | 2012 | override |
 | AOR0007 | 2012 | text: "Landru is Patxi Hernández, one of driving forces behind Altera Orbe label, and "Fimbria" is his second solo ambient installment, released during September 2012." |
 | AOR0008 | 2012 | override |
 | AOR0009 | 2012 | override |
 | AOR0010 | 2012 | override |
 | AOR0011 | 2012 | override |
-| AOR0012 | MISSING | — |
+| AOR0012 | 2007 | override |
 | AOR0013 | 2013 | override |
-| AOR0014 | MISSING | — |
+| AOR0014 | 2012 | override |
 | AOR0015 | 2013 | override |
 | AOR0016 | 2013 | override |
 | AOR0017 | 2013 | override |
 | AOR0019 | 2013 | override |
-| AOR0020 | MISSING | — |
-| AOR0021 | MISSING | — |
-| AOR0022 | MISSING | — |
-| AOR0023 | MISSING | — |
-| AOR0025 | MISSING | — |
+| AOR0020 | 2008 | override |
+| AOR0021 | 2003 | override |
+| AOR0022 | 2004 | override |
+| AOR0023 | 2004 | override |
+| AOR0025 | 2014 | override |
 | AOR0026 | 2016 | text: "Released December 31, 2016" |
 | AOR0027 | 2017 | text: "Released December 31, 2017" |
 | AOR0028 | 2018 | text: "Released August 31, 2018" |
@@ -96,50 +96,36 @@ mastering and reissue years are never used. Set missing years in `scripts/migrat
 | AOREP014 | 2019 | text: "Released in 2019" |
 | AOREP015 | 2019 | text: "Released in 2019" |
 | AOREP101 | 2018 | override |
-| AOREP102 | MISSING | — |
+| AOREP102 | 2018 | override |
 | AOREP103 | 2019 | override |
 | AORS001 | 2012 | text: "Synergy 1 is an AlteraOrbe ambient compilation released in 2012 featuring music by Max Corbacho, Landru, Joxan Ruiz, Ran Kirlian, Mindglide, Isidro Castro and Vauxia Errante." |
 
 ## Year suggestions (NOT applied)
 
-- AOR0003 (ran-kirlian-dissolution): 2009 — artist bio "Ran Kirlian": Dissolution - [ AOR0003, 2009]
-- AOR0003 (ran-kirlian-dissolution): 2012 — news "Altera Orbe Opening" (2012-02-20) links to this release
-- AOR0004 (ran-kirlian-selected-works-i): 2007 — artist bio "Ran Kirlian": Selected Works I - [AOR0004, 2007]
-- AOR0004 (ran-kirlian-selected-works-i): 2012 — news "Altera Orbe Opening" (2012-02-20) links to this release
-- AOR0005 (ran-kirlian-selected-works-ii): 2007 — artist bio "Ran Kirlian": Selected Works II - [AOR0005, 2007]
-- AOR0005 (ran-kirlian-selected-works-ii): 2012 — news "Altera Orbe Opening" (2012-02-20) links to this release
-- AOR0012 (mindglide-down-the-light): 2007 — artist bio "Mindglide": Down the light [AOR0012, 2007, remastered 2011]
-- AOR0012 (mindglide-down-the-light): 2011 — artist bio "Mindglide": Down the light [AOR0012, 2007, remastered 2011]
-- AOR0012 (mindglide-down-the-light): 2012 — news "November releases: Mindglide, Isidro Castro & Joxan Ruiz" (2012-11-23) links to this release
-- AOR0012 (mindglide-down-the-light): 2019 — news "Mindglide Bandcamp website" (2019-09-18) links to this release
-- AOR0014 (isidro-castro-flight-paths-vol-1): 2008 — artist bio "Isidro Castro": Flightpath Vol.1 [recorded in 2008 and remastered in 2012, AOR0014]
-- AOR0014 (isidro-castro-flight-paths-vol-1): 2012 — artist bio "Isidro Castro": Flightpath Vol.1 [recorded in 2008 and remastered in 2012, AOR0014]
-- AOR0014 (isidro-castro-flight-paths-vol-1): 2012 — news "November releases: Mindglide, Isidro Castro & Joxan Ruiz" (2012-11-23) links to this release
-- AOR0020 (mindglide-radiance): 2009 — artist bio "Mindglide": Radiance (the soundscapes of science) [ AOR0020, 2009, remasteres 2012]
-- AOR0020 (mindglide-radiance): 2012 — artist bio "Mindglide": Radiance (the soundscapes of science) [ AOR0020, 2009, remasteres 2012]
-- AOR0020 (mindglide-radiance): 2013 — news "Mindglide, Steve Brand & Zero Ohms" (2013-09-19) links to this release
-- AOR0020 (mindglide-radiance): 2019 — news "Mindglide Bandcamp website" (2019-09-18) links to this release
-- AOR0021 (ran-kirlian-fade-out): 2003 — artist bio "Ran Kirlian": Fade Out - [AOR0021, 2003]
-- AOR0022 (ran-kirlian-elements-in-motion): 2012 — own text, not applied (refers to an original release, reissue or remaster): "First released at artist website as free download in 2004-2005; remastered version released at ad21music during 2010-2011 and later on Altera Orbe in 2012."
-- AOR0022 (ran-kirlian-elements-in-motion): 2004 — artist bio "Ran Kirlian": Elements in Motion - [ AOR0022, 2004]
-- AOR0023 (ran-kirlian-sleeper): 2004 — artist bio "Ran Kirlian": Sleeper - [ AOR0023, 2004]
-- AOR0025 (landru-facets): 2014 — artist bio "Landru": Facets ( AOR0025, 2014)
-- AOR0025 (landru-facets): 2013 — news "New music by Landru & Joxan Ruiz" (2013-05-25) links to this release
-- AOREP102 (ran-kirlian-many-futures-2): 2018 — artist bio "Ran Kirlian": Many Futures II [Woomh EP, 2018]
-- AOREP102 (ran-kirlian-many-futures-2): 2019 — news "The Many Futures of Ran Kirlian" (2019-05-16) links to this release
+None.
 
 ## Overrides applied
 
+- AOR0003 year: none → 2009
+- AOR0004 year: none → 2007
+- AOR0005 year: none → 2007
 - AOR0006 year: none → 2012
 - AOR0008 year: none → 2012
 - AOR0009 year: none → 2012
 - AOR0010 year: none → 2012
 - AOR0011 year: none → 2012
+- AOR0012 year: none → 2007
 - AOR0013 year: none → 2013
+- AOR0014 year: none → 2012
 - AOR0015 year: none → 2013
 - AOR0016 year: none → 2013
 - AOR0017 year: none → 2013
 - AOR0019 year: none → 2013
+- AOR0020 year: none → 2008
+- AOR0021 year: none → 2003
+- AOR0022 year: none → 2004
+- AOR0023 year: none → 2004
+- AOR0025 year: none → 2014
 - AOR0031 year: none → 2019
 - AOREP001 year: none → 2012
 - AOREP002 year: none → 2012
@@ -148,6 +134,7 @@ mastering and reissue years are never used. Set missing years in `scripts/migrat
 - AOREP007 year: none → 2013
 - AOREP101 bandcampUrl: https://rankirlian.bandcamp.com/album/maalesbark → https://rankirlian.bandcamp.com/album/many-futures-i
 - AOREP101 year: none → 2018
+- AOREP102 year: none → 2018
 - AOREP103 year: none → 2019
 - AORS001 bandcampUrl: none → https://alteraorbe.bandcamp.com/album/synergy-1-an-altera-orbe-compilation
 - AORS001 textReplacements: offered as a free download in FLAC and mp3 format. You can find the link at the end of this page. → originally offered as a free download in FLAC and mp3 format. It is now available on Bandcamp.
