@@ -61,13 +61,41 @@ test('listFiles returns regular files only, as exact case-sensitive POSIX paths'
     writeFileSync(join(dir, 'news', 'x', 'index.html'), '');
     writeFileSync(join(dir, 'Logo.svg'), '');
     const files = listFiles(dir);
-    assert.deepEqual([...files].sort(), ['Logo.svg', 'news/x/index.html']);
+    assert.deepEqual([...files.keys()].sort(), ['Logo.svg', 'news/x/index.html']);
     // A directory URL without trailing slash resolves to the directory itself, which is not a file.
     assert.deepEqual(resolveRef('/news', '/', SITE), { kind: 'internal', file: 'news', fragment: '' });
     assert.equal(files.has('news'), false);
     // Lookups are exact, so a case mismatch fails even on case-insensitive file systems.
     assert.equal(files.has('logo.svg'), false);
     assert.equal(files.has('News/x/index.html'), false);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('resolveRef normalizes the decoded path to NFC, keeping case', () => {
+  const nfd = 'Ruíz';
+  assert.deepEqual(resolveRef(`/artists/${encodeURIComponent(nfd)}/`, '/', SITE), {
+    kind: 'internal',
+    file: 'artists/Ruíz/index.html',
+    fragment: '',
+  });
+  assert.deepEqual(resolveRef('/A/', '/', SITE), { kind: 'internal', file: 'A/index.html', fragment: '' });
+});
+
+test('listFiles keys files by their NFC path and maps them to the on-disk spelling', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'link-check-'));
+  try {
+    writeFileSync(join(dir, 'Ruíz.txt'), '');
+    writeFileSync(join(dir, 'Ruíz.md'), '');
+    const files = listFiles(dir);
+    assert.deepEqual([...files.keys()].sort(), ['Ruíz.md', 'Ruíz.txt']);
+    assert.equal(files.get('Ruíz.txt'), 'Ruíz.txt');
+    assert.equal(files.get('Ruíz.md'), 'Ruíz.md');
+    // An NFD href resolves to the NFC key, so it matches either on-disk spelling.
+    const target = resolveRef('/Rui%CC%81z.txt', '/', SITE);
+    assert.ok(target.kind === 'internal' && files.has(target.file));
+    assert.equal(files.has('ruíz.txt'), false);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

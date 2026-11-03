@@ -40,6 +40,7 @@ export function extractRefs(html: string): string[] {
 /**
  * Maps a reference found on `pagePath` (e.g. "/news/x/") to the dist/ file that must exist.
  * Directory URLs map to their index.html; there is no fallback for missing trailing slashes.
+ * The decoded path is NFC-normalized to match the keys returned by listFiles().
  */
 export function resolveRef(ref: string, pagePath: string, site: string): Resolved {
   if (/^(mailto|tel|javascript|data|blob):/i.test(ref)) return { kind: 'skip' };
@@ -54,7 +55,7 @@ export function resolveRef(ref: string, pagePath: string, site: string): Resolve
   let path: string;
   let fragment: string;
   try {
-    path = decodeURIComponent(url.pathname);
+    path = decodeURIComponent(url.pathname).normalize('NFC');
     fragment = decodeURIComponent(url.hash.slice(1));
   } catch {
     return { kind: 'invalid', reason: 'malformed percent-encoding' };
@@ -64,15 +65,16 @@ export function resolveRef(ref: string, pagePath: string, site: string): Resolve
 }
 
 /**
- * Every regular file under `dir`, as a POSIX path relative to it. Lookups are exact string
- * matches, so directories never count as files and case mismatches fail on every OS.
+ * Every regular file under `dir`, keyed by its NFC-normalized POSIX path relative to it and
+ * mapped to the on-disk spelling (for reading). Lookups are exact string matches, so
+ * directories never count as files and case mismatches fail on every OS.
  */
-export function listFiles(dir: string, prefix = ''): Set<string> {
-  const files = new Set<string>();
+export function listFiles(dir: string, prefix = ''): Map<string, string> {
+  const files = new Map<string, string>();
   for (const entry of readdirSync(join(dir, prefix), { withFileTypes: true })) {
     const path = prefix ? `${prefix}/${entry.name}` : entry.name;
-    if (entry.isDirectory()) for (const file of listFiles(dir, path)) files.add(file);
-    else if (entry.isFile()) files.add(path);
+    if (entry.isDirectory()) for (const [key, file] of listFiles(dir, path)) files.set(key, file);
+    else if (entry.isFile()) files.set(path.normalize('NFC'), path);
   }
   return files;
 }

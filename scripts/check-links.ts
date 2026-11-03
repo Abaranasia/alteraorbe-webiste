@@ -26,8 +26,8 @@ if (!existsSync(dist)) {
 }
 
 const files = listFiles(dist);
-const pages = [...files].filter((file) => file.endsWith('.html'));
-const html = new Map(pages.map((file) => [file, readFileSync(join(dist, file), 'utf8')]));
+const pages = [...files].filter(([file]) => file.endsWith('.html'));
+const html = new Map(pages.map(([file, onDisk]) => [file, readFileSync(join(dist, onDisk), 'utf8')]));
 const idCache = new Map<string, Set<string>>();
 const idsOf = (file: string): Set<string> => {
   let ids = idCache.get(file);
