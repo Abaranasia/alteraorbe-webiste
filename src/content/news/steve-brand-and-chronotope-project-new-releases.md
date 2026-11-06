@@ -19,7 +19,7 @@ We feel proud of presenting the newest works of two great masterworks from our R
 
 A 61 minute long form piece, divided into three seamless expanses of driftscape, created entirely with keyboards and medicine drum by ambient master Steve Brand.
 
-_The original inspiration for this long form piece was my readings from various esoteric sources, and the idea that although we may see ourselves as separate, isolated and alone, in fact we all are individual expressions of one unifying, all-encompasing source, and therefore linked to that source and ultimately to one another._
+> The original inspiration for this long form piece was my readings from various esoteric sources, and the idea that although we may see ourselves as separate, isolated and alone, in fact we all are individual expressions of one unifying, all-encompasing source, and therefore linked to that source and ultimately to one another.
 
 [Available on Steve Brand Bandcamp site](https://steve-brand.bandcamp.com/album/over-soul)
 

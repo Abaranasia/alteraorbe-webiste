@@ -14,10 +14,3 @@ His most prefered instruments are software synths like Reaktor, Kontakt, Alchemy
 Strongly influenced by the music of Oöphoi, Mathias Grassow, Thommas Köner, Vidna Obmana , Nik Parkin , Jeff Greinke, Alio Die, Viridian Sun, Lustmord, Zeit, Yen Pox, Nimh, Aglaia, Kenneth Newby and a lot more.
 
 His first album, **Cambrian Spirits**, was produced by Ran Kirlian, which is also featured in some of the tracks of this album. The album art was also created by his friend, while thematics and pictures comes from Vauxia's secondary passions: photography and paleontology.
-
-**Music released on Altera orbe**
-
-- [Cryogenia](https://vauxiaerrante.bandcamp.com/album/cryogenia) (AOREP009, 2014)
-- [Primigenia](https://vauxiaerrante.bandcamp.com/album/primigenia) (AOR0015, 2013)
-- [La Creation du Monde](https://vauxiaerrante.bandcamp.com/album/la-creation-du-monde) (AOREP003, 2013)
-- [Cambrian Spirits](https://vauxiaerrante.bandcamp.com/album/cambrian-spirits) (AOR0009, 2012)

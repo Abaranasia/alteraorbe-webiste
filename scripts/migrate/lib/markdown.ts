@@ -1,6 +1,6 @@
 /** WordPress HTML normalisation and HTML → Markdown conversion. */
 import TurndownService from 'turndown';
-import { decodeEntities, findTables } from './html.ts';
+import { decodeEntities, findTables, textContent } from './html.ts';
 
 export function isClassicContent(html: string): boolean {
   return !/<!--\s*wp:/.test(html);
@@ -135,6 +135,57 @@ function tableToMarkdown(tableHtml: string): string {
 const IMAGE_MD = String.raw`!\[[^\]]*\]\((?:<[^>]*>|[^)\s]*)\)`;
 const LEADING_IMAGE = new RegExp(String.raw`^(${IMAGE_MD}|\[${IMAGE_MD}\]\([^)\s]*\))[ \t]*(?=\S)`);
 
+// --- Italic reviews ----------------------------------------------------------
+
+/** Shorter runs of italic paragraphs (captions, one-line taglines) keep their emphasis. */
+const MIN_ITALIC_QUOTE_LENGTH = 200;
+
+const PARAGRAPH = /<p\b[^>]*>([\s\S]*?)<\/p>/gi;
+const ITALIC_PARAGRAPH =
+  /^(?:\s|<br\s*\/?>)*((?:<a\b[^>]*>\s*)?<img\b[^>]*>(?:\s*<\/a>)?)?\s*<(em|i)\b[^>]*>([\s\S]*?)<\/\2>(?:\s|<br\s*\/?>)*$/i;
+
+type ItalicParagraph = { image: string; text: string };
+
+/** `<p><em>…</em></p>` (optionally after a leading image) split into its image and its de-italicised text. */
+function wholeItalicParagraph(inner: string): ItalicParagraph | undefined {
+  const match = ITALIC_PARAGRAPH.exec(inner);
+  if (!match || /<\/?(?:em|i)\b/i.test(match[3])) return undefined;
+  return { image: match[1] ?? '', text: match[3].trim() };
+}
+
+/**
+ * Reviews and artist statements pasted into WordPress are often italic from the first to the last
+ * paragraph. Runs of paragraphs that are entirely italic become one `<blockquote>` (styled in
+ * regular type by the site) instead of pages set completely in italics.
+ */
+export function blockquoteItalicRuns(html: string): string {
+  const paragraphs = [...html.matchAll(PARAGRAPH)].map((m) => ({
+    start: m.index,
+    end: m.index + m[0].length,
+    italic: wholeItalicParagraph(m[1]),
+  }));
+  let out = '';
+  let cursor = 0;
+  for (let i = 0; i < paragraphs.length; ) {
+    if (!paragraphs[i].italic) {
+      i += 1;
+      continue;
+    }
+    let j = i + 1;
+    while (j < paragraphs.length && paragraphs[j].italic && html.slice(paragraphs[j - 1].end, paragraphs[j].start).trim() === '') j += 1;
+    const run = paragraphs.slice(i, j);
+    const italics = run.map((p) => p.italic as ItalicParagraph);
+    if (italics.reduce((sum, p) => sum + textContent(p.text).length, 0) >= MIN_ITALIC_QUOTE_LENGTH) {
+      const images = italics.filter((p) => p.image).map((p) => `<p>${p.image}</p>`);
+      const quote = italics.map((p) => `<p>${p.text}</p>`).join('\n');
+      out += html.slice(cursor, run[0].start) + [...images, `<blockquote>\n${quote}\n</blockquote>`].join('\n');
+      cursor = run[run.length - 1].end;
+    }
+    i = j;
+  }
+  return out + html.slice(cursor);
+}
+
 export function htmlToMarkdown(html: string): string {
   const placeholders: string[] = [];
   let prepared = html.replace(/&nbsp;| /g, ' ');
@@ -143,7 +194,7 @@ export function htmlToMarkdown(html: string): string {
     placeholders.push(tableToMarkdown(table));
     prepared = prepared.replace(table, `<p>${token}</p>`);
   }
-  let md = turndown.turndown(prepared);
+  let md = turndown.turndown(blockquoteItalicRuns(prepared));
   placeholders.forEach((value, idx) => {
     md = md.replace(`MDTABLEPLACEHOLDER${idx}X`, value);
   });

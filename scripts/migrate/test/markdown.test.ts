@@ -97,3 +97,29 @@ test('htmlToMarkdown: images inside headings stay inline', () => {
 test('htmlToMarkdown: lists', () => {
   assert.equal(htmlToMarkdown('<ul><li>Gaze (AOR0011, 2012)</li><li>Two</li></ul>'), '- Gaze (AOR0011, 2012)\n- Two');
 });
+
+const LONG_A = 'Spanish label Altera Orbe keeps on growing, with a brand new name on their roster and a debut that drifts through ambient realms, drones and slowly evolving layers of warm analogue texture that never quite settle.';
+const LONG_B = 'The album launches with a sublimely drifting and sorrowfully cascading primordial soundscape that meanders towards the sky.';
+
+test('htmlToMarkdown: a run of fully italic paragraphs becomes one regular-type blockquote', () => {
+  const md = htmlToMarkdown(
+    `<p><strong>Review by A</strong></p>\n<p><em>${LONG_A}</em></p>\n<p><em>${LONG_B}</em></p>\n<p><em>A. Reviewer (Dec 09, 2012)</em></p>\n<p>Back to normal.</p>`,
+  );
+  assert.equal(md, `**Review by A**\n\n> ${LONG_A}\n>\n> ${LONG_B}\n>\n> A. Reviewer (Dec 09, 2012)\n\nBack to normal.`);
+});
+
+test('htmlToMarkdown: <i> counts as italic and a leading image stays outside the blockquote', () => {
+  const md = htmlToMarkdown(`<p><a href="/r/"><img src="a.jpg" alt=""></a><i>${LONG_A}</i></p>`);
+  assert.equal(md, `[![](a.jpg)](/r/)\n\n> ${LONG_A}`);
+});
+
+test('htmlToMarkdown: inline emphasis and short italic paragraphs are left alone', () => {
+  assert.equal(htmlToMarkdown('<p><em>Short caption</em></p>'), '_Short caption_');
+  assert.equal(htmlToMarkdown(`<p>Some <em>${LONG_A}</em> text</p>`), `Some _${LONG_A}_ text`);
+  assert.equal(htmlToMarkdown(`<p><em>${LONG_A}</em> and <em>${LONG_B}</em></p>`), `_${LONG_A}_ and _${LONG_B}_`);
+});
+
+test('htmlToMarkdown: italic paragraphs separated by other content do not merge into one run', () => {
+  const md = htmlToMarkdown(`<p><em>${LONG_A}</em></p><p>Plain.</p><p><em>Short.</em></p>`);
+  assert.equal(md, `> ${LONG_A}\n\nPlain.\n\n_Short._`);
+});

@@ -15,12 +15,7 @@ His main tools include analogue and digital synthesizers and sequencers, softwar
 - [Mindglide on Soundcloud](https://soundcloud.com/mindglide)
 - Mindglide facebook page
 
-**Music released on Altera Orbe**
-
-- [Radiance (the soundscapes of science)](/releases/mindglide-radiance/) \[ AOR0020, 2009, remasteres 2012\]
-- [Down the light](/releases/mindglide-down-the-light/) \[AOR0012, 2007, remastered 2011\]
-
-**Other albums**
+## Other albums
 
 - [Present Absence](https://mindglide.bandcamp.com/album/present-absence) \[2015\]
 - [Cosmogenia (the faces of the universe)](https://mindglide.bandcamp.com/album/cosmogenia) \[2012\]

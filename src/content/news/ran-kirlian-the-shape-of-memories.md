@@ -18,7 +18,7 @@ Ran Kirlian just released a new album entitled The Shape of Memories. It is a de
 
 In Ran Kirlian words:
 
-_"This album was conceived as a long-form piece by combining smooth textures and minimal melodic weight with field recordings of a rainy autum afternoon, and it ended as a melancholic picture of the passing of time thru our memories. It has been described by many listeners as one of the most delicated works I've ever done. "_
+> "This album was conceived as a long-form piece by combining smooth textures and minimal melodic weight with field recordings of a rainy autum afternoon, and it ended as a melancholic picture of the passing of time thru our memories. It has been described by many listeners as one of the most delicated works I've ever done. "
 
 Here you can listen to a sampler of The Shape of Memories:
 

@@ -13,11 +13,7 @@ He considers that his main inspiration sources come from natural energies such a
 
 His main tools include sequencers, loops, analog and digital synthesizer and several software instruments.
 
-**Music released on Altera orbe:**
-
-- Flightpath Vol.1 \[recorded in 2008 and remastered in 2012, AOR0014\]
-
-**Other albums**
+## Other albums
 
 - Deep Skies \[2011\]
 - Flightpath Vol.3 \[2010\]

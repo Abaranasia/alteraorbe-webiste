@@ -7,6 +7,7 @@ import { pathToFileURL } from 'node:url';
 import { buildRedirects } from './redirects.ts';
 import { loadRouteSources, parseFrontmatterTags, siteRoutes } from './routes.ts';
 import legacyRedirects from '../data/redirects.json' with { type: 'json' };
+import { SITE_REDIRECTS } from '../data/site.ts';
 
 const CONTENT = new URL('../content/', import.meta.url);
 
@@ -113,4 +114,10 @@ test('the real content resolves every legacy redirect target', () => {
   const routes = siteRoutes(loadRouteSources(CONTENT));
   assert.ok(routes.has('/search/') && routes.has('/news/page/2/'));
   assert.doesNotThrow(() => buildRedirects(legacyRedirects, routes));
+});
+
+test('hand-written site redirects send /releases/ to the catalog and resolve against real routes', () => {
+  const routes = siteRoutes(loadRouteSources(CONTENT));
+  const { redirects } = buildRedirects({ ...legacyRedirects, ...SITE_REDIRECTS }, routes);
+  assert.equal(redirects['/releases/'], '/catalog/');
 });

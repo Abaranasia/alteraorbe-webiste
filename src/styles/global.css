@@ -289,10 +289,20 @@ hr {
 
 .prose blockquote {
   margin: var(--space-l) 0;
-  padding: var(--space-xs) var(--space-l);
+  padding: var(--space-s) var(--space-l);
   border-left: 3px solid var(--brand);
-  color: var(--text-muted);
-  font-style: italic;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--surface-2);
+  color: var(--text);
+  font-style: normal;
+}
+
+.prose blockquote > :first-child {
+  margin-top: 0;
+}
+
+.prose blockquote > :last-child {
+  margin-bottom: 0;
 }
 
 .prose table {
