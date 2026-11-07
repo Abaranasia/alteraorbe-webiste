@@ -18,7 +18,7 @@ import {
 } from './release.ts';
 import { EMPTY_OVERRIDES, aliasNames, applyTextReplacements, type Overrides } from './overrides.ts';
 import { extractReleaseYear, sentencesOf, yearsInListItem, type YearResult } from './years.ts';
-import { extractArtistLinks } from './artist.ts';
+import { extractArtistLinks, normalizeArtistBio } from './artist.ts';
 import { assetPathFor, relativeRef, resolveImage, urlToArchivePath } from './images.ts';
 import { classifyHref, rewriteHtmlUrls } from './links.ts';
 import { buildRedirects, pagePermalink, postPermalink, type RedirectConflict, type RedirectEntry } from './redirects.ts';
@@ -268,7 +268,7 @@ export function migrate(options: MigrateOptions): MigrationResult {
         }),
         legacyUrl: entry.legacyUrl,
       };
-      bodyHtml = rest;
+      bodyHtml = normalizeArtistBio(rest);
     } else if (entry.kind === 'news') {
       const featured = site.featuredImageOf(entry.post.id);
       const firstImage = extractCover(html).src;

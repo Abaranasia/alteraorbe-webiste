@@ -19,20 +19,11 @@ Besides these studio activities he has made several performances & live events a
 
 At the moment Landru is settled in the proximities of Barcelona where his new studio Atavachron is located. He is currently working in a new ambient project and a collaborative album with one of the most famous ambient artists in Spain: Ran Kirlian.
 
-Influences
+## Influences
 
 It is nearly impossible to summarize in a short list all the artists that have influenced Landru’s music during all this years. Moreover, the musical styles and the personal tendencies are not static and they are continuously evolving, as is the personal inclination towards one style or another or the improvement in technical knowledge. However, to name a few: Pet Shop Boys, Electronic, New Order, Faithless, The Future Sound of London, Aphex Twin, The Shamen, Orbital, Enigma, Kraftwerk, Nacho Sotomayor, The Crystal Method, Blank & Jones, Robert Rich, Steve Roach, Alio Die, Brian Eno…
 
-**Music released on Altera Orbe**
-
-- [OBSCVIRIA](https://rankirlian.bandcamp.com/album/oscviria) ( in collaboration with Ran Kirlian, Woomh - AOREP012, 2019)
-- [Rust](https://landru.bandcamp.com/album/rust) (Woomh - AOREP004 , 2014)
-- [Facets](https://landru.bandcamp.com/album/facets) ( AOR0025, 2014)
-- [Scotoma](https://landru.bandcamp.com/album/scotoma) ( AOR0013, 2013)
-- [Fimbria](https://landru.bandcamp.com/album/fimbria) ( AOR0007, 2012)
-- [Waterfront](https://landru.bandcamp.com/album/waterfront) (in collaboration with Ran Kirlian, AOR0006, 2012)
-
-**Other albums**
+## Other albums
 
 - [Unda](https://landru.bandcamp.com/album/unda) (Lepysma, 2019)
 - [Boira](https://landru.bandcamp.com/album/boira) (Lepysma, 2016)

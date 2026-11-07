@@ -18,7 +18,7 @@ legacyUrl: "/2016/12/31/ran-kirlian-ethernautica-i/"
 
 Ran Kirlian just released his newest album, **Ethernautica I**, a drifting electronic journey based on a large format piece that combines ambient soundworlds with classic electronic flavours.This album is the opening volume on a series of live recordingsthat will be released during next months in a similar shape.
 
-_"This and other pieces that will follow in this series were originally created as an inspirational source for my own as well as for meditative purposes. Some of these pieces may sound a bit raw and unpredictible, so I've decided to release these recordings for free."_
+> "This and other pieces that will follow in this series were originally created as an inspirational source for my own as well as for meditative purposes. Some of these pieces may sound a bit raw and unpredictible, so I've decided to release these recordings for free."
 
 All music composed, performed, mixed and produced by Ran Kirlian.
 

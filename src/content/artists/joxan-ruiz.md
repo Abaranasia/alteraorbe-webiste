@@ -13,11 +13,6 @@ He uses to mix sounds of native and exotic flutes with ethereal drones and loops
 
 The combination of atmospheres and tribal ambient music marks the core of his recordings, sometimes playing flutes in the forest and picking up the essence and texture of each sound wave. This means that improvisation is developed to build work lines for his compositions, creating and combining different sound sources.
 
-Influences: Carlos Nakai, Jorge Reyes, Coyote Oldman, Harold Budd, Robert Fripp, Pablo Salcedo, Michael Stearns, Steve Roach, Jonn Serrie
+## Influences
 
-**Music released on Altera Orbe**
-
-- Gaze (AOR0011, 2012)
-- Nostromo Diaries (Woomh EP - AOREP002, 2012)
-- Blue Radiance (Woomh EP - AOREP005, 2013)
-- Space Between ( AOR0019, 2013)
+Carlos Nakai, Jorge Reyes, Coyote Oldman, Harold Budd, Robert Fripp, Pablo Salcedo, Michael Stearns, Steve Roach, Jonn Serrie

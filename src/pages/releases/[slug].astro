@@ -66,7 +66,7 @@ const description = excerpt(
       <p class="artists">
         <ArtistCredits credits={credits} />
       </p>
-      <dl class="facts">
+      <dl class="facts" data-pagefind-ignore>
         <div>
           <dt>Catalog number</dt>
           <dd>{catalogNumber}</dd>
@@ -112,6 +112,7 @@ const description = excerpt(
 </BaseLayout>
 
 <style>
+  /* Narrow screens: tracklist and tags come before the (often long) description. */
   .release {
     display: grid;
     gap: var(--space-xl);
@@ -119,8 +120,8 @@ const description = excerpt(
     grid-template-areas:
       'cover'
       'head'
-      'description'
-      'aside';
+      'aside'
+      'description';
   }
 
   .cover {

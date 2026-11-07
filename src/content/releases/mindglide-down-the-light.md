@@ -50,6 +50,6 @@ Down the Light, is the first album by ambient artist Mindglide , recorded back i
 
 In Mindglide's words:
 
-_Down the light is my first electronic music album, a work free of all standards and prejudices, an intimate feeling converted in to the music that approaches me to the cosmos, my primal roots. It is inspired by the contemplation of landscapes where light writes the history of the universe throughout its existence, traveling in all directions through space and time and showing us the great spectacle of creation. A landscape of infinite magnificence, where everything is part of life._
+> Down the light is my first electronic music album, a work free of all standards and prejudices, an intimate feeling converted in to the music that approaches me to the cosmos, my primal roots. It is inspired by the contemplation of landscapes where light writes the history of the universe throughout its existence, traveling in all directions through space and time and showing us the great spectacle of creation. A landscape of infinite magnificence, where everything is part of life.
 
 All music composed, performed, produced and recorded by Mindglide between february and september 2007. Remastered and mixed in Abstrack Studios, Valencia (Spain) 2012.

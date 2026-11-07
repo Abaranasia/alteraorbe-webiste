@@ -25,7 +25,7 @@ With this awesome album Corbacho portrays a very personal and introspective jour
 
 In Max words:
 
-_More than two years ago I started this project from a Eastern concept that has always been present in my work: the analogy that exists between the mind as an ocean, with constantly changing waves at the surface, and the inner stillness and silence at the depths. It is from this seed that brings me to the concept of "Oceanic", the word from which I have been developed each of the parts that make up the album. During the creation of these pieces, I tried to go as deep as I could into this bottomless ocean depths. The Ocean Inside is the record of that dive into the depths, the witness that what matters is not how deep you can go, if not the experience of that moment._
+> More than two years ago I started this project from a Eastern concept that has always been present in my work: the analogy that exists between the mind as an ocean, with constantly changing waves at the surface, and the inner stillness and silence at the depths. It is from this seed that brings me to the concept of "Oceanic", the word from which I have been developed each of the parts that make up the album. During the creation of these pieces, I tried to go as deep as I could into this bottomless ocean depths. The Ocean Inside is the record of that dive into the depths, the witness that what matters is not how deep you can go, if not the experience of that moment.
 
 <iframe src="https://w.soundcloud.com/player/?url=http%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F72180489" scrolling="no" width="100%" height="166" frameborder="no"></iframe>
 
