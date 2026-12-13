@@ -7,8 +7,10 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
+
+env:
+  NODE_VERSION: 24
+  PNPM_VERSION: 11
 
 concurrency:
   group: pages
@@ -21,10 +23,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
         with:
-          version: 11
+          version: ${{ env.PNPM_VERSION }}
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: ${{ env.NODE_VERSION }}
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
@@ -37,12 +39,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: withastro/action@v5
         with:
-          node-version: 24
-          package-manager: pnpm@11
+          node-version: ${{ env.NODE_VERSION }}
+          package-manager: pnpm@${{ env.PNPM_VERSION }}
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
