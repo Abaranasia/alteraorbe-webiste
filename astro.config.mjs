@@ -16,7 +16,7 @@ const { redirects, skipped } = buildRedirects(
 for (const { from, to, reason } of skipped) console.warn(`[redirects] skipped ${from} -> ${to} (${reason})`);
 
 export default defineConfig({
-  site: 'https://alteraorbe.es',
+  site: 'https://alteraorbe.com',
   output: 'static',
   trailingSlash: 'always',
   redirects,
