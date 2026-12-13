@@ -2,7 +2,7 @@
  * Audits every external http(s) URL referenced by the built site. Needs network access, so it
  * is a separate command and not part of the build.
  *
- *   pnpm build && pnpm check:external [--dist dist] [--site https://alteraorbe.es]
+ *   pnpm build && pnpm check:external [--dist dist] [--site https://alteraorbe.com]
  *
  * Polite by design: at most 6 requests in flight, requests to the same domain at least 1s apart,
  * 15s timeout, HEAD first with GET as fallback, one retry for 5xx and network errors.
@@ -42,7 +42,7 @@ const HEADERS = {
 const { values } = parseArgs({
   options: {
     dist: { type: 'string', default: 'dist' },
-    site: { type: 'string', default: 'https://alteraorbe.es' },
+    site: { type: 'string', default: 'https://alteraorbe.com' },
   },
 });
 const dist = values.dist as string;

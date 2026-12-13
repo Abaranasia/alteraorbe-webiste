@@ -9,7 +9,7 @@ export const GET: APIRoute = async (context) => {
   return rss({
     title: `${SITE.name} · News`,
     description: SITE.description,
-    site: context.site ?? 'https://alteraorbe.es',
+    site: context.site ?? 'https://alteraorbe.com',
     trailingSlash: true,
     items: news.map((post) => ({
       title: post.data.title,

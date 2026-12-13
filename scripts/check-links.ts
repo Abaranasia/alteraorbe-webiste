@@ -2,7 +2,7 @@
  * Crawls the built site and verifies that every internal href/src/srcset (and same-origin
  * og:image / canonical URL) resolves to a file in dist/, including #fragment targets.
  *
- *   pnpm build && pnpm check:links [--dist dist] [--site https://alteraorbe.es]
+ *   pnpm build && pnpm check:links [--dist dist] [--site https://alteraorbe.com]
  *
  * Exits with code 1 when a broken link is found.
  */
@@ -14,7 +14,7 @@ import { collectIds, extractRefs, listFiles, resolveRef } from './lib/link-check
 const { values } = parseArgs({
   options: {
     dist: { type: 'string', default: 'dist' },
-    site: { type: 'string', default: 'https://alteraorbe.es' },
+    site: { type: 'string', default: 'https://alteraorbe.com' },
   },
 });
 const dist = values.dist as string;
